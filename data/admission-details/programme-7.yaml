@@ -1,0 +1,111 @@
+id: programme-7-details
+programIds:
+  - programme-7
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Campus
+    text: Wollongong
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: Three years full-time
+    status: needs-review
+    sourceIds: []
+  - label: CRICOS
+    text: 075271A
+    status: needs-review
+    sourceIds: []
+  - label: International application closing dates
+    text: "UOW recommends applying at least four months before the intake. Planning
+      dates calculated from the published starts: Autumn 2027 — 1 November 2026;
+      Spring 2027 — 26 March 2027; Summer 2027 — 29 July 2027. These are
+      recommended planning dates, not fixed application closing deadlines."
+    status: needs-review
+    sourceIds: []
+  - label: Course structure
+    text: Not inspected
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: 2027 teaching starts
+    text: "Autumn: 1 March 2027; Spring: 26 July 2027; Summer: 29 November 2027"
+    status: needs-review
+    sourceIds: []
+  - label: Route caveat
+    text: Domestic application dates shown on the same page are not international
+      deadlines.
+    status: needs-review
+    sourceIds: []
+  - label: Application processing fee
+    text: Not verified for this undergraduate programme. The current international
+      application guide checked does not specify an application processing fee;
+      this must not be interpreted as free.
+    status: needs-review
+    sourceIds: []
+  - label: Application process
+    text: Check course requirements and dates, prepare academic and English
+      documents, apply via UOW Apply when eligible or an authorised agent,
+      respond to assessment requests, then review and accept an offer.
+    status: needs-review
+    sourceIds: []
+  - label: Application route
+    text: Application route depends on residence and individual circumstances. An
+      authorised representative can advise; direct application is available in
+      eligible cases.
+    status: needs-review
+    sourceIds: []
+  - label: Listed intake
+    text: Autumn 2026
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: English
+    text: IELTS 6.0 overall; reading 6, writing 6, listening 5, speaking 5
+    status: needs-review
+    sourceIds: []
+  - label: Indian board requirements
+    text: Not extracted
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: Not verified for 2027 international entry. Programme page discusses IB
+      admission but does not publish an extractable programme-specific IB
+      minimum.
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Estimated total tuition
+    text: Not listed
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://www.uow.edu.au/study/courses/bachelor-of-economics-and-finance/
+    linkedFrom: null
+    checkedAt: 2026-12-01
+    updatedAt: null
+    applicability: Bachelor of Economics and Finance
+    passage: Programme page recorded in the original explorer research.

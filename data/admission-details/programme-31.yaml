@@ -1,0 +1,71 @@
+id: programme-31-details
+programIds:
+  - programme-31
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: 4 years full-time
+    status: needs-review
+    sourceIds: []
+  - label: Degree structure
+    text: Named double major in Economics and Psychology.
+    status: needs-review
+    sourceIds: []
+  - label: Application steps
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Teaching intake
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: 15 Oct 2026
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: 19 Mar 2027 (IB Diploma route)
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: English requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: CBSE requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Tuition
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://www.ntu.edu.sg/admissions/undergraduate/undergraduate-programme/bachelor-of-social-sciences-%28hons%29-in-double-major---economics-and-psychology
+    linkedFrom: null
+    checkedAt: 2026-12-04
+    updatedAt: null
+    applicability: "Bachelor of Social Sciences (Honours): Economics and Psychology"
+    passage: Programme page recorded in the original explorer research.

@@ -1,0 +1,12 @@
+id: explorer-simon-fraser-university
+name: Simon Fraser University
+country: Canada
+city: Canada
+programs:
+  - id: programme-51
+    name: BA Economics major + Criminology minor
+    degree: Bachelor’s
+    subjects:
+      - Economics
+      - Criminology
+    url: https://www.sfu.ca/students/calendar/2026/fall/programs/economics/major/bachelor-of-arts.html

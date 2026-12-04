@@ -1,0 +1,71 @@
+id: programme-38-details
+programIds:
+  - programme-38
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: Check route full-time
+    status: needs-review
+    sourceIds: []
+  - label: Degree structure
+    text: Singapore teaching centre; University of London award.
+    status: needs-review
+    sourceIds: []
+  - label: Application steps
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Teaching intake
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: English requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: CBSE requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Tuition
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://www.sim.edu.sg/degrees-diplomas/programmes/programme-listing/bachelor-of-science-honours-economics-and-management
+    linkedFrom: null
+    checkedAt: 2026-12-04
+    updatedAt: null
+    applicability: BSc (Honours) in Economics and Management
+    passage: Programme page recorded in the original explorer research.

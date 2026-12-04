@@ -1,0 +1,77 @@
+id: programme-21-details
+programIds:
+  - programme-21
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: 3 years full-time
+    status: needs-review
+    sourceIds: []
+  - label: Degree structure
+    text: The Economics degree offers a dedicated Social Sciences minor that
+      includes Behavioural Economics and Psychology and Economic Behaviour.
+    status: needs-review
+    sourceIds: []
+  - label: Application steps
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Teaching intake
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: 1 Oct 2026 (Studielink)
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: 1 Apr 2027 (non-EU; bachelor’s application, not minor enrolment)
+    status: needs-review
+    sourceIds: []
+  - label: Planning note
+    text: Social Sciences is the official minor name. It is an alternative to the
+      Criminology minor, not a Psychology credential.
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: English requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: CBSE requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Tuition
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://students.uu.nl/en/leg/economics-and-business-economics/my-study/electives/optional-course-profile-dedicated-minors
+    linkedFrom: null
+    checkedAt: 2026-12-04
+    updatedAt: null
+    applicability: BSc Economics and Business Economics + Social Sciences minor
+    passage: Programme page recorded in the original explorer research.

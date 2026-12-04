@@ -1,0 +1,72 @@
+id: programme-35-details
+programIds:
+  - programme-35
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: 4 years full-time
+    status: needs-review
+    sourceIds: []
+  - label: Degree structure
+    text: SMU lists Psychology as a second-major option. Apply to Economics; the
+      second major is declared during the degree.
+    status: needs-review
+    sourceIds: []
+  - label: Application steps
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Teaching intake
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: 16 Nov 2026
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: 19 Mar 2027 (IB Diploma route)
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: English requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: CBSE requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Tuition
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://economics.smu.edu.sg/bachelor-science-economics/curriculum/multi-disciplinary-learning
+    linkedFrom: null
+    checkedAt: 2026-12-04
+    updatedAt: null
+    applicability: BSc in Economics + second major in Psychology
+    passage: Programme page recorded in the original explorer research.

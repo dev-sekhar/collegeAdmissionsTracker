@@ -1,0 +1,12 @@
+id: explorer-leuphana-university-of-luneburg
+name: Leuphana University of Lüneburg
+country: Germany
+city: Lüneburg, Germany
+programs:
+  - id: programme-20
+    name: BSc Economics + Psychology and Society minor
+    degree: Bachelor’s
+    subjects:
+      - Economics
+      - Psychology
+    url: https://www.leuphana.de/en/college/bachelor/economics-major/curriculum.html

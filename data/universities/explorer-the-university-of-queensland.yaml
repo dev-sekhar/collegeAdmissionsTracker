@@ -1,0 +1,23 @@
+id: explorer-the-university-of-queensland
+name: The University of Queensland
+country: Australia
+city: QLD
+programs:
+  - id: programme-0
+    name: Bachelor of Economics
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://study.uq.edu.au/study-options/programs/bachelor-economics-2467
+  - id: programme-1
+    name: Bachelor of Advanced Finance and Economics (Honours)
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://study.uq.edu.au/study-options/programs/bachelor-advanced-finance-and-economics-honours-2140
+  - id: programme-4
+    name: Bachelors of Mathematics / Economics
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://study.uq.edu.au/study-options/programs/bachelors-mathematics-economics-2498

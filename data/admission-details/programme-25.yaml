@@ -1,0 +1,77 @@
+id: programme-25-details
+programIds:
+  - programme-25
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: 3 years (standard) full-time
+    status: needs-review
+    sourceIds: []
+  - label: Degree structure
+    text: Interdisciplinary degree including Philosophy, with input from Warwick’s
+      Behavioural Science Group.
+    status: needs-review
+    sourceIds: []
+  - label: Application steps
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Teaching intake
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: 12 May 2026 (form opens); 1 Sep 2026 (submissions open)
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: 13 Jan 2027, 18:00 UK time (equal consideration)
+    status: needs-review
+    sourceIds: []
+  - label: Planning note
+    text: There is no separate Behavioural Sciences award in this entry. Warwick
+      flags changes for 2027; check the final structure.
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: English requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: CBSE requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: 38 (typical offer; Maths and English requirements apply)
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Tuition
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://warwick.ac.uk/study/undergraduate/courses/ba-bsc-economics-psychology-philosophy/
+    linkedFrom: null
+    checkedAt: 2026-12-04
+    updatedAt: null
+    applicability: BA/BSc Economics, Psychology and Philosophy
+    passage: Programme page recorded in the original explorer research.

@@ -1,0 +1,71 @@
+id: programme-27-details
+programIds:
+  - programme-27
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: 4 years (Honours) full-time
+    status: needs-review
+    sourceIds: []
+  - label: Degree structure
+    text: Economics is the primary major; apply through Humanities and Sciences.
+    status: needs-review
+    sourceIds: []
+  - label: Application steps
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Teaching intake
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: 16 Dec 2026
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: 17 Feb 2027 (IB Diploma route)
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: English requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: CBSE requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Tuition
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://fass.nus.edu.sg/ecs/undergraduate-overview/
+    linkedFrom: null
+    checkedAt: 2026-12-04
+    updatedAt: null
+    applicability: Economics major (Humanities and Sciences)
+    passage: Programme page recorded in the original explorer research.

@@ -1,0 +1,11 @@
+id: explorer-london-school-of-economics-and-political-science
+name: London School of Economics and Political Science
+country: United Kingdom
+city: United Kingdom
+programs:
+  - id: programme-44
+    name: BSc Economics
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://www.lse.ac.uk/study-at-lse/Undergraduate/BSc-Economics

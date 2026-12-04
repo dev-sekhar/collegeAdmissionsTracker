@@ -1,0 +1,12 @@
+id: explorer-carleton-university
+name: Carleton University
+country: Canada
+city: Canada
+programs:
+  - id: programme-49
+    name: Bachelor of Economics + Criminology and Criminal Justice minor
+    degree: Bachelor’s
+    subjects:
+      - Economics
+      - Criminology
+    url: https://calendar.carleton.ca/undergrad/undergradprograms/economics/

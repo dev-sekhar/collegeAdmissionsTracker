@@ -1,0 +1,11 @@
+id: explorer-monash-university
+name: Monash University
+country: Australia
+city: Australia
+programs:
+  - id: programme-58
+    name: Bachelor of Economics
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://www.monash.edu/study/courses/find-a-course/economics-b2031

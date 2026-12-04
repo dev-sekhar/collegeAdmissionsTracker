@@ -1,0 +1,118 @@
+id: programme-4-details
+programIds:
+  - programme-4
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: 4 years full-time
+    status: needs-review
+    sourceIds: []
+  - label: Campus
+    text: St Lucia
+    status: needs-review
+    sourceIds: []
+  - label: CRICOS
+    text: 088350F
+    status: needs-review
+    sourceIds: []
+  - label: Course structure
+    text: Not inspected
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: 30 Nov 2026 (Semester 1) • standard direct deadlines
+    status: needs-review
+    sourceIds: []
+  - label: Published intake year
+    text: "2027"
+    status: needs-review
+    sourceIds: []
+  - label: Teaching starts
+    text: 22 February 2027; 26 July 2027
+    status: needs-review
+    sourceIds: []
+  - label: Apply directly to UQ · semester 1
+    text: 30 November of the preceding year → 30 November 2026 for 2027 entry
+    status: needs-review
+    sourceIds: []
+  - label: Apply directly to UQ · semester 2
+    text: 31 May of the commencement year → 31 May 2027
+    status: needs-review
+    sourceIds: []
+  - label: Route caveat
+    text: Students completing Year 12 in Australia are directed to QTAC; these
+      direct-UQ closing rules must not be applied to that route.
+    status: needs-review
+    sourceIds: []
+  - label: Application processing fee
+    text: AUD 150 per direct application, non-refundable; separate from tuition.
+      QTAC fees are separate.
+    status: needs-review
+    sourceIds: []
+  - label: Application process
+    text: Check entry requirements and programme dates; create a UQ application,
+      choose preferences, upload certified records, submit and pay. Track the
+      application and respond to requests or an offer.
+    status: needs-review
+    sourceIds: []
+  - label: Application route
+    text: Apply directly or through an approved agent if not completing Australian
+      senior schooling. Australian Year 12 and IB-in-Australia applicants use
+      QTAC. Programme-specific rules take priority. Applicants from certain
+      countries must use an approved agent; the UQ application system indicates
+      when this is required.
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: English
+    text: IELTS 6.5 overall; at least 6 in every component
+    status: needs-review
+    sourceIds: []
+  - label: Prerequisites (Australian equivalents)
+    text: English and Mathematical Methods; Specialist Mathematics recommended.
+      Indian subject equivalence not yet checked.
+    status: needs-review
+    sourceIds: []
+  - label: Indian board minimum scores
+    text: Not extracted — qualification selector needs further verification
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: "Not confirmed for 2027. Reference: 36.5 — lowest adjusted IB offer score
+      for Semester 1, 2026; this is an adjusted admissions score, not a raw IBDP
+      total."
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Indicative annual tuition
+    text: AUD 56,800 (2027)
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://study.uq.edu.au/study-options/programs/bachelors-mathematics-economics-2498
+    linkedFrom: null
+    checkedAt: 2026-12-01
+    updatedAt: null
+    applicability: Bachelors of Mathematics / Economics
+    passage: Programme page recorded in the original explorer research.

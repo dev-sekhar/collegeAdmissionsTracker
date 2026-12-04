@@ -1,0 +1,13 @@
+id: explorer-durham-university
+name: Durham University
+country: United Kingdom
+city: Durham, United Kingdom
+programs:
+  - id: programme-17
+    name: "BA (Hons) Combined Honours in Social Sciences: Economics and Sociology
+      pathway"
+    degree: Bachelor’s
+    subjects:
+      - Economics
+      - Criminology
+    url: https://dur.ac.uk/study/courses/combined-honours-in-social-sciences-lmv0/

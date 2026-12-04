@@ -1,4 +1,5 @@
 node_modules/
+apps/admissions/data/catalogue.generated.json*
 .next/
 .vercel/
 discovery-request*.json

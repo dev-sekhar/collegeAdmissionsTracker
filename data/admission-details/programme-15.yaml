@@ -1,0 +1,99 @@
+id: programme-15-details
+programIds:
+  - programme-15
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: 4 years full-time
+    status: needs-review
+    sourceIds: []
+  - label: Degree structure
+    text: One 120-credit Honours BA with two majors. Both departments permit double
+      majors; confirm this exact pairing and declaration sequence for Fall 2027.
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: 24 Mar 2027 (general international guaranteed-consideration date; confirm
+      pathway)
+    status: needs-review
+    sourceIds: []
+  - label: Application route
+    text: Ask York whether to apply to Criminology first (OUAC code YFZ) and add
+      Economics later. Later transfer into Criminology is competitive. Use
+      MyFile for supporting documents.
+    status: needs-review
+    sourceIds: []
+  - label: Teaching starts
+    text: September 2027 (Fall intake).
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline
+    text: "24 March 2027: published international deadline for guaranteed
+      consideration for most programmes. Apply earlier for the President’s
+      scholarship."
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: English requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: Economics lists 28 for consideration and Math AA HL/SL or Math AI HL. This
+      is not a confirmed combined-pathway entry score.
+    status: needs-review
+    sourceIds: []
+  - label: India / CBSE
+    text: York accepts AISSCE and assesses five academic subjects. Economics
+      requires Grade XII Mathematics; CBSE Applied Mathematics 241 equivalency
+      is unconfirmed. Check English proof separately.
+    status: needs-review
+    sourceIds: []
+  - label: President’s International Scholarship of Excellence
+    text: "Competitive C$45,000/year, renewable up to C$180,000. Student deadline:
+      28 January 2027, 10:29 am IST. School nomination and reference: 5 February
+      2027, 10:29 am IST. At most two nominees per school."
+    status: needs-review
+    sourceIds: []
+  - label: Scholarship planning
+    text: Aim to apply for admission by 15 January if pursuing the award (planning
+      target, not an official deadline). Allow 4–5 business days for the York
+      reference number.
+    status: needs-review
+    sourceIds: []
+  - label: Acceptance deposit / study permit
+    text: "Fall 2027: C$3,000 tuition credit before issue of the Provincial
+      Attestation Letter for undergraduate applicants who need one. York states
+      it can refund the deposit on documented study-permit refusal."
+    status: needs-review
+    sourceIds: []
+  - label: Tuition and housing
+    text: Confirm fees, housing eligibility and dates for the specific offer. Do not
+      assume scholarship funding.
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://www.yorku.ca/laps/sosc/crim/degree-options-requirements/
+    linkedFrom: null
+    checkedAt: 2026-12-04
+    updatedAt: null
+    applicability: "Honours BA: Criminology + Economics (double-major pathway)"
+    passage: Programme page recorded in the original explorer research.

@@ -1,0 +1,82 @@
+id: programme-17-details
+programIds:
+  - programme-17
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: Three years full-time.
+    status: needs-review
+    sourceIds: []
+  - label: Formal course title
+    text: BA (Hons) Combined Honours in Social Sciences (UCAS LMV0). This is not a
+      named Economics and Criminology joint degree.
+    status: needs-review
+    sourceIds: []
+  - label: Proposed subject route
+    text: Economics plus Sociology, with Criminology modules through Sociology.
+      Durham lists both subject areas. Confirm the precise 2027 module
+      combination, access and timetable before applying.
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: 12 May 2026 (form opens); 1 Sep 2026 (submissions open)
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: 13 Jan 2027, 18:00 UK time (equal consideration)
+    status: needs-review
+    sourceIds: []
+  - label: Teaching starts
+    text: 28 September 2027, as published on UCAS.
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline
+    text: 13 January 2027 is the UCAS equal-consideration deadline for this course.
+    status: needs-review
+    sourceIds: []
+  - label: Application route
+    text: Apply via UCAS using LMV0. Durham requests your intended subject choices
+      before considering the application.
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: English requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: See the official entry requirements for the selected subject combination;
+      check the Economics Mathematics requirement separately.
+    status: needs-review
+    sourceIds: []
+  - label: CBSE / Applied Mathematics
+    text: Confirm Durham’s Mathematics equivalency for the exact subject combination
+      and transcript. CBSE Applied Mathematics 241 equivalency is not verified.
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Tuition
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://dur.ac.uk/study/courses/combined-honours-in-social-sciences-lmv0/
+    linkedFrom: null
+    checkedAt: 2026-12-04
+    updatedAt: null
+    applicability: "BA (Hons) Combined Honours in Social Sciences: Economics and
+      Sociology pathway"
+    passage: Programme page recorded in the original explorer research.

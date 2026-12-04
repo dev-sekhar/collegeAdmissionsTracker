@@ -1,0 +1,11 @@
+id: explorer-university-of-cambridge
+name: University of Cambridge
+country: United Kingdom
+city: United Kingdom
+programs:
+  - id: programme-46
+    name: Economics BA (Honours)
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://www.undergraduate.study.cam.ac.uk/courses/economics-ba-hons

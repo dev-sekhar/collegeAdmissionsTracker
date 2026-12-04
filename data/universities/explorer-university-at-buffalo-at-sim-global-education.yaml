@@ -1,0 +1,17 @@
+id: explorer-university-at-buffalo-at-sim-global-education
+name: University at Buffalo at SIM Global Education
+country: Singapore
+city: Singapore
+programs:
+  - id: programme-40
+    name: BA in Economics
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://www.sim.edu.sg/degrees-diplomas/programmes/programme-listing/bachelor-of-arts-economics
+  - id: programme-41
+    name: BS in Business Administration / BA in Economics
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://www.sim.edu.sg/degrees-diplomas/programmes/programme-listing/bachelor-of-science-business-administration-and-bachelor-of-arts-economics

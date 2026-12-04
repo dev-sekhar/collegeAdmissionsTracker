@@ -1,0 +1,11 @@
+id: explorer-university-of-oxford
+name: University of Oxford
+country: United Kingdom
+city: United Kingdom
+programs:
+  - id: programme-47
+    name: BA Economics and Management
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/economics-and-management

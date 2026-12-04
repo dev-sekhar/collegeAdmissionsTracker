@@ -1,0 +1,11 @@
+id: explorer-university-of-luxembourg
+name: University of Luxembourg
+country: Luxembourg
+city: Luxembourg
+programs:
+  - id: programme-42
+    name: Bachelor en sciences économiques (Bachelor in Economics)
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://www.uni.lu/fdef-en/study-programs/bachelor-en-sciences-economiques/

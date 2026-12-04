@@ -1,0 +1,109 @@
+id: programme-2-details
+programIds:
+  - programme-2
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Campus
+    text: Adelaide City
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: 3 years full-time
+    status: needs-review
+    sourceIds: []
+  - label: India · State Board Examinations
+    text: "Published minimum score: 85"
+    status: needs-review
+    sourceIds: []
+  - label: CRICOS
+    text: 115695H
+    status: needs-review
+    sourceIds: []
+  - label: Course structure
+    text: Not inspected
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Teaching starts
+    text: February / July — year-specific dates not confirmed
+    status: needs-review
+    sourceIds: []
+  - label: Application closing date
+    text: Not extracted from this programme page
+    status: needs-review
+    sourceIds: []
+  - label: Application processing fee
+    text: AUD 150 per application, non-refundable; separate from tuition.
+    status: needs-review
+    sourceIds: []
+  - label: Application process
+    text: Choose the degree, check entry requirements and dates, prepare academic
+      records, English evidence and passport, then submit through the required
+      route. Complete offer conditions before acceptance.
+    status: needs-review
+    sourceIds: []
+  - label: Application route
+    text: For undergraduate coursework, citizens of India and the other listed
+      regions must use an authorised agent regardless of current residence.
+      Select an agent from the university directory.
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: India · CBSE / CISCE
+    text: "Published minimum score: 75"
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: "Published minimum score: 28"
+    status: needs-review
+    sourceIds: []
+  - label: English
+    text: IELTS 6.5 overall; at least 6 in every component
+    status: needs-review
+    sourceIds: []
+  - label: Prerequisites
+    text: No admission prerequisite listed; see programme notes for mathematics
+      preparation
+    status: needs-review
+    sourceIds: []
+  - label: Entry caveat
+    text: Published minimums do not guarantee admission. Score calculation and
+      qualification applicability require checking.
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Indicative annual tuition
+    text: AUD 54,300 — applicable fee year needs confirmation
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://adelaide.edu.au/study/degrees/bachelor-of-economics-advanced-analysis/int/
+    linkedFrom: null
+    checkedAt: 2026-12-01
+    updatedAt: null
+    applicability: Bachelor of Economics majoring in Advanced Analysis
+    passage: Programme page recorded in the original explorer research.

@@ -1,0 +1,12 @@
+id: explorer-university-of-ottawa
+name: University of Ottawa
+country: Canada
+city: Canada
+programs:
+  - id: programme-50
+    name: Honours BSocSc in Economics + Criminology minor
+    degree: Bachelor’s
+    subjects:
+      - Economics
+      - Criminology
+    url: https://catalogue.uottawa.ca/en/undergrad/honours-bsocsc-economics/

@@ -1,0 +1,125 @@
+# Curated official-source research; missing dates are not inferred.
+programId: suss-public-safety
+dataType: real
+cycle: 2027
+intake:
+  month: 7
+  year: 2027
+sources:
+  - id: calendar
+    url: https://www.suss.edu.sg/admissions/application-process/how-to-apply/full-time-undergraduate-application-guide
+    passage: "July 2027 intake: apply 19 November 2026–19 March 2027; interviews 18
+      January–8 June; outcomes February–July; acceptance windows end 24 May and
+      16 June; matriculation 14 June–23 July; teaching begins 10 August."
+    checkedAt: 2026-11-18
+  - id: test-submission
+    url: https://www.suss.edu.sg/admissions/application-process/eligibility/full-time-undergraduate-admission-criteria
+    checkedAt: 2026-11-18
+    passage: The full-time undergraduate criteria require applicable standardised
+      and English test results to reach SUSS by 31 March of the admission year.
+      Apply the rule to the explicitly published July 2027 intake; it is not a
+      test requirement for every applicant.
+routes:
+  - id: full-time
+    label: "Full-time undergraduate: verify international eligibility"
+    stages:
+      - type: opening
+        status: verified
+        deadline:
+          kind: date
+          date: 2026-11-19
+        wording: Applications open for the intake named July 2027.
+        sourceIds:
+          - calendar
+      - type: application
+        status: verified
+        deadline:
+          kind: date
+          date: 2027-03-19
+        wording: Submit the application and required supporting documents according to
+          the application guide.
+        sourceIds:
+          - calendar
+      - type: documents
+        status: verified
+        deadline:
+          kind: relative
+          rule: Supporting documents must accompany the application
+        wording: Submit supporting document copies with the application, which closes 19
+          March 2027. This does not replace separately requested documents.
+        sourceIds:
+          - calendar
+      - type: tests
+        status: verified
+        deadline:
+          kind: date
+          date: 2027-03-31
+        wording: Where required, submit standardised and English test results by 31
+          March of the admission year (2027 for this intake). Test requirements
+          depend on qualification and language background.
+        sourceIds:
+          - test-submission
+          - calendar
+      - type: interview
+        status: verified
+        deadline:
+          kind: window
+          start: 2027-01-18
+          end: 2027-06-08
+        wording: Published selection period, not an individual interview appointment.
+        sourceIds:
+          - calendar
+      - type: decision
+        status: not-verified
+        deadline: null
+        wording: Outcome notifications are expected February–July. No fixed individual
+          date is published.
+        sourceIds:
+          - calendar
+      - type: acceptance
+        status: verified
+        deadline:
+          kind: relative
+          rule: "Offer-dependent: first window ends 24 May; second window ends 16 June
+            2027"
+        wording: The calendar assigns the first window to offers before 24 May, and the
+          second to offers made 1–16 June. For any offer outside these stated
+          groups, follow the individual offer instructions rather than assuming
+          a window.
+        sourceIds:
+          - calendar
+      - type: deposit
+        status: not-verified
+        deadline: null
+        wording: A 2027 deadline for this stage has not been verified. Follow the
+          institution’s applicant instructions; no date is assumed.
+        sourceIds: []
+      - type: enrolment
+        status: verified
+        deadline:
+          kind: window
+          start: 2027-06-14
+          end: 2027-07-23
+        wording: Published matriculation window. Teaching starts 10 August 2027; the
+          institution calls this the July intake.
+        sourceIds:
+          - calendar
+      - type: appeal
+        status: verified
+        deadline:
+          kind: window
+          start: 2027-04-01
+          end: 2027-05-28
+        wording: Published appeal period; applicants must already have a known admission
+          outcome.
+        sourceIds:
+          - calendar
+dateReview:
+  checkedAt: 2026-11-18
+  sourceIds:
+    - calendar
+    - test-submission
+  notes: Reviewed the official sources for this 2027 programme/intake and listed
+    applicant categories. Missing stage dates remain unverified; teaching starts
+    and approximate outcome periods are not treated as deadlines. NUS page
+    status conflicts remain flagged for review.
