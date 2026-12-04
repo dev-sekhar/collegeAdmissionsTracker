@@ -1,0 +1,23 @@
+id: explorer-adelaide-university
+name: Adelaide University
+country: Australia
+city: SA
+programs:
+  - id: programme-2
+    name: Bachelor of Economics majoring in Advanced Analysis
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://adelaide.edu.au/study/degrees/bachelor-of-economics-advanced-analysis/int/
+  - id: programme-5
+    name: Bachelor of Economics
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://adelaide.edu.au/study/degrees/bachelor-of-economics/int/
+  - id: programme-8
+    name: Bachelor of Economics (Honours)
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://adelaide.edu.au/study/degrees/bachelor-of-economics-honours/int/

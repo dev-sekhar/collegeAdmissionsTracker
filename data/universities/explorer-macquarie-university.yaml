@@ -1,0 +1,11 @@
+id: explorer-macquarie-university
+name: Macquarie University
+country: Australia
+city: NSW
+programs:
+  - id: programme-6
+    name: Bachelor of Economics
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://www.mq.edu.au/study/find-a-course/courses/bachelor-of-economics?utm_source=study_australia&utm_medium=referral

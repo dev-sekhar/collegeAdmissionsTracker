@@ -1,0 +1,11 @@
+id: explorer-bond-university
+name: Bond University
+country: Australia
+city: QLD
+programs:
+  - id: programme-9
+    name: Bachelor of Policy, Philosophy and Economics
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://bond.edu.au/program/bachelor-of-policy-philosophy-and-economics

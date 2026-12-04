@@ -1,0 +1,115 @@
+id: programme-45-details
+programIds:
+  - programme-45
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: 3 years full-time
+    status: needs-review
+    sourceIds: []
+  - label: Degree structure
+    text: "Three-year Economics BSc (Econ). Economics stays the core:
+      microeconomics, macroeconomics, mathematics, statistics and econometrics."
+    status: needs-review
+    sourceIds: []
+  - label: Optional modules
+    text: "Year 2: 30 credits of optional modules. Year 3: 120 optional credits,
+      including at least two 30-credit modules with a research project. The
+      module list is indicative and may change."
+    status: needs-review
+    sourceIds: []
+  - label: Behavioural Sciences option
+    text: UCL lists Behavioural Economics (ECON0040) as an optional module. This is
+      not a named Behavioural Sciences or Psychology minor.
+    status: needs-review
+    sourceIds: []
+  - label: Crime-related content
+    text: UCL identifies the economics of health, education and crime as a topic
+      area. This is not a verified Criminology major, minor or joint degree.
+    status: needs-review
+    sourceIds: []
+  - label: Study Abroad option
+    text: Four years with a year abroad. Apply through the main Economics programme
+      (UCAS L100); selection and departmental approval apply.
+    status: needs-review
+    sourceIds: []
+  - label: Placement Year option
+    text: Four years with a placement in Year 3. Apply through the main Economics
+      programme (UCAS L100); an approved placement is not guaranteed.
+    status: needs-review
+    sourceIds: []
+  - label: Application steps
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Teaching intake
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: 12 May 2026 (form opens); 1 Sep 2026 (submissions open)
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: 13 Jan 2027, 18:00 UK time (equal consideration)
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline
+    text: 13 January 2027 at 18:00 UK time. TMUA required for the 2027 cycle; test
+      registration is separate.
+    status: needs-review
+    sourceIds: []
+  - label: English requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: CBSE requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: 39 overall, 19 across three HL subjects, Mathematics HL 7 (AA or AI), and
+      no HL grade below 5.
+    status: needs-review
+    sourceIds: []
+  - label: TMUA booking and test dates
+    text: TMUA required for 2027 entry. Book the January sitting by 21 December
+      2026, 23:30 IST (18:00 UK time). If needed, request access arrangements by
+      7 December 2026, 23:30 IST. Test window 4–8 January 2027, subject to
+      centre availability; fee in India £133. If you sat it in October, use that
+      result. UAT-UK automatically shares the same result with both
+      participating courses on your UCAS application.
+    status: needs-review
+    sourceIds: []
+  - label: Behavioural Economics module prerequisites
+    text: For eligible final-year Economics routes, the current catalogue lists
+      Microeconomics (ECON0013 or equivalent) as a prerequisite and Game Theory
+      (ECON0027) as a co-requisite. Recheck the catalogue for your cohort.
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Tuition
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://www.ucl.ac.uk/study/prospective-students/undergraduate/courses/economics-bsc-econ
+    linkedFrom: null
+    checkedAt: 2026-12-04
+    updatedAt: null
+    applicability: Economics BSc (Econ)
+    passage: Programme page recorded in the original explorer research.

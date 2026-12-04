@@ -1,0 +1,12 @@
+id: explorer-york-university
+name: York University
+country: Canada
+city: Toronto, ON · Keele campus
+programs:
+  - id: programme-15
+    name: "Honours BA: Criminology + Economics (double-major pathway)"
+    degree: Bachelor’s
+    subjects:
+      - Economics
+      - Criminology
+    url: https://www.yorku.ca/laps/sosc/crim/degree-options-requirements/

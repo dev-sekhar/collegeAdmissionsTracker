@@ -1,0 +1,11 @@
+id: explorer-university-of-bonn
+name: University of Bonn
+country: Germany
+city: Germany
+programs:
+  - id: programme-57
+    name: BSc Economics
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/economics-bsc

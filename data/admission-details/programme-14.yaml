@@ -1,0 +1,89 @@
+id: programme-14-details
+programIds:
+  - programme-14
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: 4 years full-time
+    status: needs-review
+    sourceIds: []
+  - label: Degree structure
+    text: Two degrees, 192 units in total (96 per component).
+    status: needs-review
+    sourceIds: []
+  - label: Application steps
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: 15 Dec 2026 (Semester 1); 15 May 2027 (Semester 2), direct route
+    status: needs-review
+    sourceIds: []
+  - label: July 2027 teaching start
+    text: 26 July 2027. Confirm the exact double degree is selectable and check
+      first-semester course availability.
+    status: needs-review
+    sourceIds: []
+  - label: Application and acceptance
+    text: "15 May 2027: direct Semester 2 applications (A$150 direct application
+      fee). 30 June 2027: standard overseas offer acceptance."
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: English requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: "31 indicative for 2027 (ATAR reference: 80). Not an offer guarantee."
+    status: needs-review
+    sourceIds: []
+  - label: India / CBSE
+    text: ANU maps ATAR 80 to an indicative 14.0 using its CBSE letter-grade
+      conversion. Confirm the calculation for the actual transcript.
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: No formal programme prerequisite. Mathematical Methods, NSW Mathematics
+      Advanced or equivalent is assumed knowledge; CBSE Applied Mathematics 241
+      equivalency is not confirmed.
+    status: needs-review
+    sourceIds: []
+  - label: May IB timing
+    text: Eligible July applicants may apply with predictions, but final May results
+      reach schools on 5 July. Confirm whether ANU can issue enrolment
+      documentation on predictions or extend acceptance in writing.
+    status: needs-review
+    sourceIds: []
+  - label: Indicative annual tuition
+    text: A$57,640 for international students in the 2027 catalogue. Actual fees
+      depend on courses and offer terms.
+    status: needs-review
+    sourceIds: []
+  - label: Scholarship
+    text: ANU lists a competitive 25% Chancellor’s International Scholarship
+      category for India, with automatic consideration for eligible applicants.
+      Confirm the July 2027 award terms.
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://programsandcourses.anu.edu.au/2027/program/bcrim-becon
+    linkedFrom: null
+    checkedAt: 2026-12-04
+    updatedAt: null
+    applicability: Bachelor of Criminology / Bachelor of Economics
+    passage: Programme page recorded in the original explorer research.

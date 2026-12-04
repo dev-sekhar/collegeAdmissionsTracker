@@ -1,0 +1,89 @@
+id: programme-18-details
+programIds:
+  - programme-18
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Degree structure
+    text: Double degree. Economics is a full degree component; select Criminology as
+      a major on the Arts side.
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: Four years is the standard duration; UNSW notes it can vary by
+      commencement intake before 2028.
+    status: needs-review
+    sourceIds: []
+  - label: Programme codes
+    text: UNSW 3574; UAC 424450; CRICOS 074886M.
+    status: needs-review
+    sourceIds: []
+  - label: Criminology and Psychology together
+    text: The 2027 handbook allows two 48-unit Arts majors and lists Criminology and
+      Studies in Psychology. Ask UNSW to check subject overlap and scheduling
+      for this exact combination. Studies in Psychology is not the accredited
+      Psychology pathway.
+    status: needs-review
+    sourceIds: []
+  - label: Application steps
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Teaching intake
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: 2027 intakes open; exact dates To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Admission planning
+    text: Confirm admission requirements and the applicable start term, duration and
+      fees for the intended intake.
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: English requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: CBSE requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Tuition
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://www.unsw.edu.au/study/undergraduate/bachelor-of-economics-arts
+    linkedFrom: null
+    checkedAt: 2026-12-04
+    updatedAt: null
+    applicability: Bachelor of Economics / Bachelor of Arts
+    passage: Programme page recorded in the original explorer research.

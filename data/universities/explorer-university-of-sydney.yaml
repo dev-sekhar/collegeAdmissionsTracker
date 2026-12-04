@@ -1,0 +1,39 @@
+id: explorer-university-of-sydney
+name: University of Sydney
+country: Australia
+city: NSW
+programs:
+  - id: programme-3
+    name: Bachelor of Economics
+    degree: Bachelor’s
+    subjects:
+      - Economics
+      - Criminology
+      - Psychology
+    url: https://www.sydney.edu.au/courses/courses/uc/bachelor-of-economics.html
+  - id: programme-10
+    name: "Bachelor of Economics (Dual Degree: Sciences Po, France)"
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://www.sydney.edu.au/courses/courses/uc/bachelor-of-economics-dual-degree-sciences-po-france0.html
+  - id: programme-11
+    name: Bachelor of Economics and Bachelor of Laws
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://www.sydney.edu.au/courses/courses/uc/bachelor-of-economics-and-bachelor-of-laws.html
+  - id: programme-12
+    name: Bachelor of Economics and Bachelor of Arts
+    degree: Bachelor’s
+    subjects:
+      - Economics
+      - Criminology
+      - Psychology
+    url: https://www.sydney.edu.au/courses/courses/uc/bachelor-of-economics-and-bachelor-of-arts.html
+  - id: programme-13
+    name: Bachelor of Economics (Honours)
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://www.sydney.edu.au/courses/courses/uc/bachelor-of-economics-honours.html

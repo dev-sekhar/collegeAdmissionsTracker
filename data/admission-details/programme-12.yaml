@@ -1,0 +1,116 @@
+id: programme-12-details
+programIds:
+  - programme-12
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Entry route
+    text: Combined school-leaver degree in economics and arts.
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: 4 years full-time
+    status: needs-review
+    sourceIds: []
+  - label: Criminology option (2027 handbook)
+    text: "Combined degree: 72-credit-point Economics programme plus Criminology as
+      the 48-credit-point Arts major. A separate minor is also required."
+    status: needs-review
+    sourceIds: []
+  - label: Criminology and Psychology together
+    text: "Under the 2027 combined-degree rules: 72 credit points in Economics
+      (including an embedded major), Criminology as the 48-credit-point Arts
+      major, and Psychological Science as the 36-credit-point shared-pool minor.
+      The separate Psychology programme is not this minor."
+    status: needs-review
+    sourceIds: []
+  - label: CRICOS
+    text: Not inspected
+    status: needs-review
+    sourceIds: []
+  - label: Course structure
+    text: Not inspected
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: Generally 2 years before classes; exact date To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: 1 Dec 2026 (Semester 1); 29 May 2027 (Semester 2), standard direct dates;
+      may close earlier
+    status: needs-review
+    sourceIds: []
+  - label: Teaching starts
+    text: February / August — 2027 guide; 2028 not confirmed
+    status: needs-review
+    sourceIds: []
+  - label: 2028 admission dates
+    text: Not verified — 2027 reference information is not a confirmed 2028
+      requirement
+    status: needs-review
+    sourceIds: []
+  - label: Application processing fee
+    text: AUD 150, non-refundable; the published policy covers applications made
+      within one year (two semesters or four research periods). Exemptions may
+      apply. Separate from tuition.
+    status: needs-review
+    sourceIds: []
+  - label: Application process
+    text: Check programme and English requirements and any additional selection;
+      gather academic, identity and English evidence, submit through the
+      applicable route, pay any required fee, and track the outcome.
+    status: needs-review
+    sourceIds: []
+  - label: Application route
+    text: Use the programme-specific application instructions. Australian Year 12
+      applicants and IB students studying in Australia generally use UAC.
+      Honours and the joint Sciences Po degree require their own additional
+      criteria.
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline
+    text: Not extracted
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: CBSE requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: 31 — indicative 2027 international guide score; not confirmed for 2028.
+    status: needs-review
+    sourceIds: []
+  - label: English requirements
+    text: Not inspected
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Estimated total tuition
+    text: Not listed
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://www.sydney.edu.au/courses/courses/uc/bachelor-of-economics-and-bachelor-of-arts.html
+    linkedFrom: null
+    checkedAt: 2026-12-01
+    updatedAt: null
+    applicability: Bachelor of Economics and Bachelor of Arts
+    passage: Programme page recorded in the original explorer research.

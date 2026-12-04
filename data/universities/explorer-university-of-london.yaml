@@ -1,0 +1,13 @@
+id: explorer-university-of-london
+name: University of London
+country: United Kingdom
+city: United Kingdom
+programs:
+  - id: programme-43
+    name: BSc Economics (independent / teaching-centre study)
+    degree: Bachelor’s
+    subjects:
+      - Economics
+      - Psychology
+      - Behavioural Sciences
+    url: https://www.london.ac.uk/study/courses/undergraduate/bsc-economics

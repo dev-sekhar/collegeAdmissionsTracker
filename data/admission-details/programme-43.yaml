@@ -1,0 +1,74 @@
+id: programme-43-details
+programIds:
+  - programme-43
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: 3–6 years full-time
+    status: needs-review
+    sourceIds: []
+  - label: Degree structure
+    text: University of London award with LSE academic direction, not an on-campus
+      LSE degree. Behavioural Economics and Elements of Social and Applied
+      Psychology are listed electives; check availability, prerequisites and
+      whether both fit your route. Neither is a named minor.
+    status: needs-review
+    sourceIds: []
+  - label: Application steps
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Teaching intake
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: 9 Dec 2026
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: 7 Apr 2027 (May intake; check study mode)
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: English requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: CBSE requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Tuition
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://www.london.ac.uk/study/courses/undergraduate/bsc-economics
+    linkedFrom: null
+    checkedAt: 2026-12-04
+    updatedAt: null
+    applicability: BSc Economics (independent / teaching-centre study)
+    passage: Programme page recorded in the original explorer research.

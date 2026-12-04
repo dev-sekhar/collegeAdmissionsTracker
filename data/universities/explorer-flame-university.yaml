@@ -1,0 +1,12 @@
+id: explorer-flame-university
+name: FLAME University
+country: India
+city: Pune, India
+programs:
+  - id: programme-19
+    name: Economics major + Psychology minor
+    degree: Bachelor’s
+    subjects:
+      - Economics
+      - Psychology
+    url: https://www.flame.edu.in/academics/ug/program-structure/major-minor-combinations

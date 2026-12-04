@@ -1,0 +1,19 @@
+id: explorer-university-of-warwick
+name: University of Warwick
+country: United Kingdom
+city: Coventry, England
+programs:
+  - id: programme-25
+    name: BA/BSc Economics, Psychology and Philosophy
+    degree: Bachelor’s
+    subjects:
+      - Economics
+      - Psychology
+      - Behavioural Sciences
+    url: https://warwick.ac.uk/study/undergraduate/courses/ba-bsc-economics-psychology-philosophy/
+  - id: programme-48
+    name: BSc Economics
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://warwick.ac.uk/study/undergraduate/courses/bsc-economics/
