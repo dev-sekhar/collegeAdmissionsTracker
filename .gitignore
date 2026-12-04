@@ -1,4 +1,6 @@
 node_modules/
+.next/
+.vercel/
 discovery-request*.json
 data/runs/
 data/latest.json
