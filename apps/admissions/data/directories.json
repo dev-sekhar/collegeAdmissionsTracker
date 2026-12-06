@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://www.whed.net/",
+    "label": "Worldwide: recognised institutions (WHED)"
+  },
+  {
+    "url": "https://www.studyaustralia.gov.au/en_in/plan-your-studies/find-a-course",
+    "label": "Australia: Study Australia course finder"
+  },
+  {
+    "url": "https://www.educanada.ca/programs-programmes/template-gabarit/programsearch-rechercheprogramme.aspx?lang=eng",
+    "label": "Canada: EduCanada programme search"
+  },
+  {
+    "url": "https://www.daad.de/en/studying-in-germany/universities/the-right-degree-programme/",
+    "label": "Germany: DAAD degree search guidance"
+  },
+  {
+    "url": "https://studyinindia.gov.in/",
+    "label": "India: Study in India courses"
+  },
+  {
+    "url": "https://mesr.gouvernement.lu/en/demarches/reconnaissance-academique/diplomes-nationaux/liste-des-formations-d-enseignement-superieur-reconnues.html",
+    "label": "Luxembourg: government register of accredited programmes"
+  },
+  {
+    "url": "https://www.studyinnl.org/dutch-education/studies?type=Bachelor",
+    "label": "Netherlands: Study in NL Studyfinder"
+  },
+  {
+    "url": "https://www.studywithnewzealand.govt.nz/en/study-options/courses-and-programmes",
+    "label": "New Zealand: official course finder"
+  },
+  {
+    "url": "https://www.moe.gov.sg/post-secondary/overview/autonomous-universities",
+    "label": "Singapore: Ministry of Education autonomous universities"
+  },
+  {
+    "url": "https://www.sim.edu.sg/degrees-diplomas/programmes/programme-listing",
+    "label": "Singapore: SIM programme catalogue"
+  },
+  {
+    "url": "https://www.ucas.com/explore/search/courses-beta?query=Economics",
+    "label": "United Kingdom: UCAS Economics course search"
+  }
+]

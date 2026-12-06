@@ -1,0 +1,15 @@
+import {ExternalLink} from './ui';
+import {isQS,parseRank} from '../lib/model.mjs';
+
+export default function CountrySummary({courses,countries,selected,onChange,rankings}) {
+  const groups=new Map();
+  const rankNumber=name=>{const qs=rankings(name).find(isQS);return qs?parseRank(qs.label).sort:Infinity;};
+  const rows=courses.filter(c=>selected.includes(c.country)).sort((a,b)=>countries.indexOf(a.country)-countries.indexOf(b.country)||a.pathway-b.pathway||rankNumber(a.u)-rankNumber(b.u)||a.u.localeCompare(b.u)||a.n.localeCompare(b.n));
+  for(const c of rows){const key=c.country+'|'+c.u;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(c);}
+  return <section className="panel country-summary" aria-labelledby="country-summary-title">
+    <h2 id="country-summary-title">Country summaries</h2>
+    <fieldset className="summary-country-picker"><legend>Countries</legend><div id="summary-country-chips">{countries.map(country=><label className="summary-chip" key={country}><input type="checkbox" checked={selected.includes(country)} onChange={()=>onChange(selected.includes(country)?selected.filter(c=>c!==country):[...selected,country])}/><span className="summary-chip-face"><span className="summary-chip-check" aria-hidden="true">✓</span>{country}</span></label>)}</div></fieldset>
+    <p className="muted">2027 entry planning. These are application dates, not teaching or offer-acceptance dates. For study abroad, dates refer to international applicants where identified. Indicative and typical IB scores do not guarantee admission.</p>
+    {!selected.length?<p>Select at least one country to view its programmes.</p>:<div className="summary-scroll" tabIndex={0} role="region" aria-label="Application summary table"><table className="details-table summary-table"><caption>{rows.length} programmes in {selected.length===1?selected[0]:selected.length+' countries'}</caption><colgroup>{['university','programme','start','end','ib'].map(key=><col key={key} className={'summary-'+key}/>)}</colgroup><thead><tr>{['University','Programme name','Application start date','Application end date','Minimum IBDP score'].map(label=><th key={label} scope="col">{label}</th>)}</tr></thead>{[...groups].map(([key,programmes])=>{const c=programmes[0],qs=rankings(c.u).find(isQS);return <tbody className="summary-university-group" key={key}>{programmes.map((entry,i)=><tr key={entry.id}>{i===0?<th scope="rowgroup" rowSpan={programmes.length} className="summary-university-name">{c.u}<span className="summary-university-country">{c.country}</span>{qs?<span className="summary-qs" title={'QS '+qs.year}><ExternalLink url={qs.url}>QS #{qs.label}</ExternalLink></span>:null}</th>:null}<td className="summary-programme-name"><ExternalLink url={entry.official}>{entry.n}</ExternalLink>{entry.summary.links.map(([label,url],i)=><ExternalLink key={label+i} className="summary-source" url={url}>{label}</ExternalLink>)}</td>{[entry.summary.start,entry.summary.end,entry.summary.ib].map((v,i)=><td key={i} className={v==='To be verified'?'summary-pending':''}>{v}</td>)}</tr>)}</tbody>;})}</table></div>}
+  </section>;
+}
