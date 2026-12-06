@@ -1,0 +1,77 @@
+id: programme-26-details
+programIds:
+  - programme-26
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: Varies by entry qualification full-time
+    status: needs-review
+    sourceIds: []
+  - label: Degree structure
+    text: Economics is an Arts major concentration and Psychology a Science major
+      concentration in the multi-track BA & Sc.
+    status: needs-review
+    sourceIds: []
+  - label: Application steps
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Teaching intake
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: 1 Oct 2026
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: 15 Jan 2027 (overseas high schools)
+    status: needs-review
+    sourceIds: []
+  - label: Planning note
+    text: This is a concentration pairing, not a named direct-entry joint degree.
+      Confirm declaration steps and requirements.
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: English requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: CBSE requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Tuition
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://www.mcgill.ca/basc/programs/multi-trackjoint-honours
+    linkedFrom: null
+    checkedAt: 2026-12-04
+    updatedAt: null
+    applicability: "BA & Sc: Economics and Psychology (multi-track)"
+    passage: Programme page recorded in the original explorer research.

@@ -1,0 +1,12 @@
+id: explorer-university-college-london
+name: University College London
+country: United Kingdom
+city: London, United Kingdom
+programs:
+  - id: programme-45
+    name: Economics BSc (Econ)
+    degree: Bachelor’s
+    subjects:
+      - Economics
+      - Behavioural Sciences
+    url: https://www.ucl.ac.uk/study/prospective-students/undergraduate/courses/economics-bsc-econ

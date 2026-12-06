@@ -1,0 +1,12 @@
+id: explorer-university-of-glasgow
+name: University of Glasgow
+country: United Kingdom
+city: Glasgow, Scotland
+programs:
+  - id: programme-23
+    name: Economics and Psychology (joint honours)
+    degree: Bachelor’s
+    subjects:
+      - Economics
+      - Psychology
+    url: https://www.gla.ac.uk/undergraduate/degrees/economics/

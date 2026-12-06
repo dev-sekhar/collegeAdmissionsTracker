@@ -1,0 +1,11 @@
+id: explorer-university-of-wollongong
+name: University of Wollongong
+country: Australia
+city: NSW + 1 other campus
+programs:
+  - id: programme-7
+    name: Bachelor of Economics and Finance
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://www.uow.edu.au/study/courses/bachelor-of-economics-and-finance/

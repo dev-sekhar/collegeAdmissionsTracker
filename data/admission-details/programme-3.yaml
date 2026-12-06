@@ -1,0 +1,137 @@
+id: programme-3-details
+programIds:
+  - programme-3
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: Three years full-time
+    status: needs-review
+    sourceIds: []
+  - label: CRICOS
+    text: 003336G
+    status: needs-review
+    sourceIds: []
+  - label: Criminology option (2027 handbook)
+    text: Economics is the 72-credit-point core. Criminology can be chosen as a
+      36-credit-point minor or a 48-credit-point second major.
+    status: needs-review
+    sourceIds: []
+  - label: Psychology option (2027 handbook)
+    text: The 72-credit-point Economics core stays in place. Psychological Science
+      can be chosen as a 36-credit-point minor or 48-credit-point second major,
+      as an alternative to the Criminology option. This is not a Bachelor of
+      Psychology.
+    status: needs-review
+    sourceIds: []
+  - label: Course structure
+    text: Not inspected
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: Generally 2 years before classes; exact date To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: 1 Dec 2026 (Semester 1); 29 May 2027 (Semester 2), standard direct dates;
+      may close earlier
+    status: needs-review
+    sourceIds: []
+  - label: Teaching starts
+    text: February / August 2027
+    status: needs-review
+    sourceIds: []
+  - label: Application closing dates
+    text: Not verified from the course page or admission guide
+    status: needs-review
+    sourceIds: []
+  - label: Application options available
+    text: Sydney Student currently lists Semester 1 and Semester 2 for 2027 and 2028
+      at Camperdown/Darlington. Checked 1 December 2026; availability may
+      change.
+    status: needs-review
+    sourceIds: []
+  - label: Application process
+    text: Choose the applicable international applicant category, then the entry
+      year and semester to begin the online application. A missing year or
+      semester means the intake is unavailable or closed. Places are limited;
+      starting an application does not guarantee an offer.
+    status: needs-review
+    sourceIds: []
+  - label: Application route
+    text: Domestic applicants apply through UAC. International students currently
+      completing Australian Year 12 (in Australia or overseas), or IB in
+      Australia, also apply through UAC. Other international applicants use the
+      appropriate Sydney Student route.
+    status: needs-review
+    sourceIds: []
+  - label: International applicant category
+    text: Separate routes are provided for applicants exempt and not exempt from the
+      Australian Government enrolment limit. A new international student
+      commencing their first Sydney degree is listed in the non-exempt category;
+      other circumstances must be checked against the portal rules.
+    status: needs-review
+    sourceIds: []
+  - label: Application processing fee
+    text: AUD 150, non-refundable; the published policy covers applications made
+      within one year (two semesters or four research periods). Exemptions may
+      apply. Separate from tuition.
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline
+    text: Not extracted
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: English
+    text: IELTS 7.0 overall; minimum 6.0 in each component
+    status: needs-review
+    sourceIds: []
+  - label: India · CBSE
+    text: 87 — indicative 2027 guide score; score calculation rules apply
+    status: needs-review
+    sourceIds: []
+  - label: India · Indian School Certificate
+    text: 85 — indicative 2027 guide score; score calculation rules apply
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: 31 — indicative IB Diploma entry score in the 2027 international admission
+      guide; other admission criteria and places apply.
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Indicative annual tuition
+    text: AUD 59,100 — indicative Year 1 fee for 2027; subject to annual increases
+    status: needs-review
+    sourceIds: []
+  - label: Application fee waivers
+    text: The portal lists current Sydney students; applicants with full
+      scholarships or sponsorships and supporting financial guarantee; and
+      eligible recruitment-event applicants with a signed waiver form.
+      Eligibility and required evidence must be checked.
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://www.sydney.edu.au/courses/courses/uc/bachelor-of-economics.html
+    linkedFrom: null
+    checkedAt: 2026-12-01
+    updatedAt: null
+    applicability: Bachelor of Economics
+    passage: Programme page recorded in the original explorer research.

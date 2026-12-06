@@ -1,0 +1,13 @@
+id: explorer-unsw-sydney
+name: UNSW Sydney
+country: Australia
+city: Kensington, NSW
+programs:
+  - id: programme-18
+    name: Bachelor of Economics / Bachelor of Arts
+    degree: Bachelor’s
+    subjects:
+      - Economics
+      - Criminology
+      - Psychology
+    url: https://www.unsw.edu.au/study/undergraduate/bachelor-of-economics-arts

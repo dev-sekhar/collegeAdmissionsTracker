@@ -1,0 +1,12 @@
+id: explorer-mcgill-university
+name: McGill University
+country: Canada
+city: Montréal, Québec
+programs:
+  - id: programme-26
+    name: "BA & Sc: Economics and Psychology (multi-track)"
+    degree: Bachelor’s
+    subjects:
+      - Economics
+      - Psychology
+    url: https://www.mcgill.ca/basc/programs/multi-trackjoint-honours

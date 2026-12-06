@@ -1,0 +1,19 @@
+id: explorer-australian-national-university
+name: Australian National University
+country: Australia
+city: Canberra, ACT
+programs:
+  - id: programme-14
+    name: Bachelor of Criminology / Bachelor of Economics
+    degree: Bachelor’s
+    subjects:
+      - Economics
+      - Criminology
+    url: https://programsandcourses.anu.edu.au/2027/program/bcrim-becon
+  - id: programme-22
+    name: Bachelor of Economics / Bachelor of Science (Psychology)
+    degree: Bachelor’s
+    subjects:
+      - Economics
+      - Psychology
+    url: https://programsandcourses.anu.edu.au/2027/program/BECON-BSPSY

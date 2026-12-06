@@ -1,0 +1,116 @@
+id: programme-13-details
+programIds:
+  - programme-13
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Entry route
+    text: Graduate-entry honours year for high-achieving Bachelor of Economics or
+      equivalent graduates.
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: 1 year full-time
+    status: needs-review
+    sourceIds: []
+  - label: Econometrics honours subject area
+    text: "One year full-time: five honours-level coursework units and a research
+      thesis of approximately 15,000 words."
+    status: needs-review
+    sourceIds: []
+  - label: CRICOS
+    text: Not inspected
+    status: needs-review
+    sourceIds: []
+  - label: Course structure
+    text: Not inspected
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Teaching starts
+    text: Not verified for 2028
+    status: needs-review
+    sourceIds: []
+  - label: 2028 admission dates
+    text: Not verified — 2027 reference information is not a confirmed 2028
+      requirement
+    status: needs-review
+    sourceIds: []
+  - label: Application processing fee
+    text: AUD 150, non-refundable; the published policy covers applications made
+      within one year (two semesters or four research periods). Exemptions may
+      apply. Separate from tuition.
+    status: needs-review
+    sourceIds: []
+  - label: Application process
+    text: Check programme and English requirements and any additional selection;
+      gather academic, identity and English evidence, submit through the
+      applicable route, pay any required fee, and track the outcome.
+    status: needs-review
+    sourceIds: []
+  - label: Application route
+    text: Use the programme-specific application instructions. Australian Year 12
+      applicants and IB students studying in Australia generally use UAC.
+      Honours and the joint Sciences Po degree require their own additional
+      criteria.
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline
+    text: Not extracted
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: CBSE requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: Not applicable for direct school-leaver entry — a prior bachelor degree is
+      required.
+    status: needs-review
+    sourceIds: []
+  - label: Econometrics eligibility
+    text: An honours subject area, not a separate direct-entry school-leaver degree.
+      Specific academic prerequisites and 2028 availability are not verified on
+      this page.
+    status: needs-review
+    sourceIds: []
+  - label: English requirements
+    text: Not inspected
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Estimated total tuition
+    text: Not listed
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://www.sydney.edu.au/courses/courses/uc/bachelor-of-economics-honours.html
+    linkedFrom: null
+    checkedAt: 2026-12-01
+    updatedAt: null
+    applicability: Bachelor of Economics (Honours)
+    passage: Programme page recorded in the original explorer research.

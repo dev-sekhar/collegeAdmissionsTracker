@@ -1,0 +1,11 @@
+id: explorer-university-of-british-columbia
+name: University of British Columbia
+country: Canada
+city: Canada
+programs:
+  - id: programme-52
+    name: Bachelor of International Economics
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://www.arts.ubc.ca/degree-planning/degree-requirements/bachelor-of-international-economics/

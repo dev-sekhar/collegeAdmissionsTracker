@@ -1,0 +1,71 @@
+id: programme-47-details
+programIds:
+  - programme-47
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: 3 years full-time
+    status: needs-review
+    sourceIds: []
+  - label: Degree structure
+    text: Named combined degree. Oxford has an earlier UCAS deadline.
+    status: needs-review
+    sourceIds: []
+  - label: Application steps
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Teaching intake
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: 12 May 2026 (form opens); 1 Sep 2026 (submissions open)
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: 15 Oct 2026, 18:00 UK time (early UCAS deadline)
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: English requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: CBSE requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Tuition
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/economics-and-management
+    linkedFrom: null
+    checkedAt: 2026-12-04
+    updatedAt: null
+    applicability: BA Economics and Management
+    passage: Programme page recorded in the original explorer research.

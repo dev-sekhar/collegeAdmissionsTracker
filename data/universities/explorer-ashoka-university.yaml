@@ -1,0 +1,17 @@
+id: explorer-ashoka-university
+name: Ashoka University
+country: India
+city: India
+programs:
+  - id: programme-53
+    name: Undergraduate Economics major
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://www.ashoka.edu.in/programme/undergraduate-in-economics-2/
+  - id: programme-54
+    name: Economics and Finance major
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://www.ashoka.edu.in/courses/economics-and-finance-major/

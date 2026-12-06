@@ -1,0 +1,94 @@
+id: programme-16-details
+programIds:
+  - programme-16
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: Three years full-time.
+    status: needs-review
+    sourceIds: []
+  - label: Degree structure
+    text: English-taught BSc Economics and Business Economics. Utrecht lists
+      Introduction to Criminology for Economics students as a regular minor in
+      the degree’s optional course profile.
+    status: needs-review
+    sourceIds: []
+  - label: Criminology minor
+    text: 30 ECTS across one academic year. Three compulsory courses and one
+      elective; start in Period 1 and complete the research course in Period 4.
+    status: needs-review
+    sourceIds: []
+  - label: Application steps
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Teaching intake
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: 1 Oct 2026 (Studielink)
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: 1 Apr 2027 (non-EU; bachelor’s application, not minor enrolment)
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline
+    text: 1 April 2027 for non-EU applicants for the September 2027 intake. This is
+      the bachelor’s application deadline, not the deadline to enrol in the
+      minor.
+    status: needs-review
+    sourceIds: []
+  - label: Minor enrolment
+    text: Apply to the bachelor’s programme first. Students register separately for
+      the minor and its courses through Osiris. The currently posted minor
+      enrolment dates refer to 2026, not future cohorts.
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: English requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Language of instruction
+    text: The bachelor’s programme is taught in English. The teaching language for
+      the minor’s individual courses has not been verified.
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: See the university’s international diploma and mathematics requirements;
+      no single programme-specific IB points threshold verified here.
+    status: needs-review
+    sourceIds: []
+  - label: CBSE / Applied Mathematics
+    text: Check Utrecht’s diploma assessment and mathematics requirements for the
+      actual transcript. CBSE Applied Mathematics 241 equivalency is not
+      confirmed.
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Tuition
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://www.uu.nl/en/bachelors/economics-and-business-economics/study-programme
+    linkedFrom: null
+    checkedAt: 2026-12-04
+    updatedAt: null
+    applicability: BSc Economics and Business Economics + Criminology minor
+    passage: Programme page recorded in the original explorer research.

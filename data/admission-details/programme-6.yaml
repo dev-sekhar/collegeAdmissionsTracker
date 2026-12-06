@@ -1,0 +1,95 @@
+id: programme-6-details
+programIds:
+  - programme-6
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: 3 years full-time
+    status: needs-review
+    sourceIds: []
+  - label: CRICOS
+    text: Not inspected
+    status: needs-review
+    sourceIds: []
+  - label: Course structure
+    text: Not inspected
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application processing fee
+    text: Not confirmed for 2027/2028. The official 2026 international guide
+      describes direct online applications as free; treat that as reference
+      information only.
+    status: needs-review
+    sourceIds: []
+  - label: Application process
+    text: Choose the programme, check qualification and English requirements,
+      prepare certified supporting documents, apply through the appropriate
+      route, then accept an offer if issued.
+    status: needs-review
+    sourceIds: []
+  - label: Application route
+    text: Current Australian Year 12 applicants, IB students in Australia and New
+      Zealand NCEA Level 3 applicants must use UAC. Other international
+      applicants apply online or through an authorised agent; some circumstances
+      require an agent.
+    status: needs-review
+    sourceIds: []
+  - label: Listed intake
+    text: 27 July 2026
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline
+    text: Not extracted
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: CBSE requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: Not verified for international applicants. A domestic 2027 guide was
+      found, but its scores must not be treated as an Indian-applicant minimum.
+    status: needs-review
+    sourceIds: []
+  - label: English requirements
+    text: Not inspected
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Estimated total tuition
+    text: AUD 140,700
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://www.mq.edu.au/study/find-a-course/courses/bachelor-of-economics?utm_source=study_australia&utm_medium=referral
+    linkedFrom: null
+    checkedAt: 2026-12-01
+    updatedAt: null
+    applicability: Bachelor of Economics
+    passage: Programme page recorded in the original explorer research.

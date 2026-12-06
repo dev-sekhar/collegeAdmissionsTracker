@@ -1,0 +1,105 @@
+id: programme-10-details
+programIds:
+  - programme-10
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Entry route
+    text: School-leaver dual degree; joint selection by Sydney and Sciences Po. Two
+      years in France followed by two in Sydney.
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: 4 years (2 + 2) full-time
+    status: needs-review
+    sourceIds: []
+  - label: CRICOS
+    text: Not inspected
+    status: needs-review
+    sourceIds: []
+  - label: Course structure
+    text: Not inspected
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Teaching starts
+    text: August in France — 2027 guide; 2028 not confirmed
+    status: needs-review
+    sourceIds: []
+  - label: 2028 admission dates
+    text: Not verified — 2027 reference information is not a confirmed 2028
+      requirement
+    status: needs-review
+    sourceIds: []
+  - label: Application processing fee
+    text: AUD 150, non-refundable; the published policy covers applications made
+      within one year (two semesters or four research periods). Exemptions may
+      apply. Separate from tuition.
+    status: needs-review
+    sourceIds: []
+  - label: Application process
+    text: Check programme and English requirements and any additional selection;
+      gather academic, identity and English evidence, submit through the
+      applicable route, pay any required fee, and track the outcome.
+    status: needs-review
+    sourceIds: []
+  - label: Application route
+    text: Use the programme-specific application instructions. Australian Year 12
+      applicants and IB students studying in Australia generally use UAC.
+      Honours and the joint Sciences Po degree require their own additional
+      criteria.
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline
+    text: Not extracted
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: CBSE requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: 31 — indicative 2027 international guide score; additional joint selection
+      applies. Not confirmed for 2028.
+    status: needs-review
+    sourceIds: []
+  - label: English requirements
+    text: Not inspected
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Estimated total tuition
+    text: Not listed
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://www.sydney.edu.au/courses/courses/uc/bachelor-of-economics-dual-degree-sciences-po-france0.html
+    linkedFrom: null
+    checkedAt: 2026-12-01
+    updatedAt: null
+    applicability: "Bachelor of Economics (Dual Degree: Sciences Po, France)"
+    passage: Programme page recorded in the original explorer research.

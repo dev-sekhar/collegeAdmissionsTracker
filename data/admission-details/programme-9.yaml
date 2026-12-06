@@ -1,0 +1,106 @@
+id: programme-9-details
+programIds:
+  - programme-9
+coverage: partial
+summary: Imported from the existing explorer research. Review the programme
+  sources before relying on this information.
+requirements:
+  - label: Programme structure
+    text: 240 credit points
+    status: needs-review
+    sourceIds: []
+  - label: Duration
+    text: 2 years full-time
+    status: needs-review
+    sourceIds: []
+  - label: Programme code
+    text: HS-20047
+    status: needs-review
+    sourceIds: []
+  - label: CRICOS
+    text: 0101956 — the Study Australia listing omits the leading zero
+    status: needs-review
+    sourceIds: []
+  - label: Programme focus
+    text: Policy, law, politics, philosophy and economics
+    status: needs-review
+    sourceIds: []
+  - label: Course structure
+    text: 240 credit points
+    status: needs-review
+    sourceIds: []
+  - label: Application opening (summary)
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline (summary)
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Application processing fee
+    text: No application or assessment fee for the published direct application
+      process. Tuition and acceptance payments are separate.
+    status: needs-review
+    sourceIds: []
+  - label: Application process
+    text: Apply through the secure online form or an authorised representative.
+      Upload the required documents, track the application and review any offer
+      before accepting.
+    status: needs-review
+    sourceIds: []
+  - label: Application route
+    text: International full-degree applicants can apply directly or through a
+      representative in their country. Programme-specific requirements must also
+      be met.
+    status: needs-review
+    sourceIds: []
+  - label: Listed intake
+    text: September 2026; January 2027; May 2027
+    status: needs-review
+    sourceIds: []
+  - label: Application deadline
+    text: Not extracted
+    status: needs-review
+    sourceIds: []
+  - label: Admissions tests
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Mathematics
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: CBSE requirements
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Entry requirements / dates / fees
+    text: Not extracted from the readable university overview; further linked
+      sections need checking
+    status: needs-review
+    sourceIds: []
+  - label: Minimum IBDP score
+    text: 25 — published IB Diploma aggregate entry score. Specific intake-year and
+      international qualification applicability still need confirmation.
+    status: needs-review
+    sourceIds: []
+  - label: English requirements
+    text: Not inspected
+    status: needs-review
+    sourceIds: []
+  - label: Scholarships
+    text: To be verified
+    status: needs-review
+    sourceIds: []
+  - label: Estimated total tuition
+    text: AUD 150,240
+    status: needs-review
+    sourceIds: []
+sources:
+  - id: programme-page
+    url: https://bond.edu.au/program/bachelor-of-policy-philosophy-and-economics
+    linkedFrom: null
+    checkedAt: 2026-12-01
+    updatedAt: null
+    applicability: Bachelor of Policy, Philosophy and Economics
+    passage: Programme page recorded in the original explorer research.

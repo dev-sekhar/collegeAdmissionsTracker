@@ -1,0 +1,12 @@
+id: explorer-university-of-strathclyde
+name: University of Strathclyde
+country: United Kingdom
+city: Glasgow, Scotland
+programs:
+  - id: programme-24
+    name: BA Economics & Psychology
+    degree: Bachelor’s
+    subjects:
+      - Economics
+      - Psychology
+    url: https://www.strath.ac.uk/courses/undergraduate/economicspsychology/

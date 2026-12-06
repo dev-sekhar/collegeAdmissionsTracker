@@ -1,0 +1,11 @@
+id: explorer-university-of-auckland
+name: University of Auckland
+country: New Zealand
+city: New Zealand
+programs:
+  - id: programme-59
+    name: Bachelor of Commerce major in Economics
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://study.auckland.ac.nz/ords/r/uoa/catalogue/plan?p7_code=ECON-BCom

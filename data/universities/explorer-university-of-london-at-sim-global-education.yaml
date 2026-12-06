@@ -1,0 +1,29 @@
+id: explorer-university-of-london-at-sim-global-education
+name: University of London at SIM Global Education
+country: Singapore
+city: Singapore
+programs:
+  - id: programme-36
+    name: BSc (Honours) in Economics
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://www.sim.edu.sg/degrees-diplomas/programmes/programme-listing/bachelor-of-science-honours-economics
+  - id: programme-37
+    name: BSc (Honours) in Economics and Politics
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://www.sim.edu.sg/degrees-diplomas/programmes/programme-listing/bachelor-of-science-honours-economics-and-politics
+  - id: programme-38
+    name: BSc (Honours) in Economics and Management
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://www.sim.edu.sg/degrees-diplomas/programmes/programme-listing/bachelor-of-science-honours-economics-and-management
+  - id: programme-39
+    name: BSc (Honours) in Economics and Finance
+    degree: Bachelor’s
+    subjects:
+      - Economics
+    url: https://www.sim.edu.sg/degrees-diplomas/programmes/programme-listing/bachelor-of-science-honours-economics-and-finance
