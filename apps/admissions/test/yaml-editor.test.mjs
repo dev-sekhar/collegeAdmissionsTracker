@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { parse } from 'yaml';
+import { currentCatalogue, editProgramme } from '../lib/yaml-editor.mjs';
+
+test('shared YAML lock, durable edits and hiding preserve both programme records', () => {
+  const root = mkdtempSync(join(tmpdir(), 'atlas-editor-'));
+  const oldRoot = process.env.ADMISSIONS_YAML_ROOT;
+  const oldEnabled = process.env.ADMISSIONS_YAML_EDITOR;
+  process.env.ADMISSIONS_YAML_ROOT = root;
+  process.env.ADMISSIONS_YAML_EDITOR = '1';
+  try {
+    const folder = join(root, 'universities');
+    mkdirSync(folder);
+    const file = join(folder, 'test.yaml');
+    writeFileSync(file, 'programs:\n  - id: demo-first\n    name: First\n  - id: demo-second\n    name: Second\n');
+    const catalogue = {
+      pathwayLabels: ['Direct'],
+      courses: ['first', 'second'].map(id => ({
+        id, yamlProgrammeId: 'demo-' + id, yamlFile: 'test.yaml', country: 'Australia', u: 'Sample University',
+        n: id, pathway: 0, subjects: ['Economics'], groups: [[], [], [], [], []],
+        summary: { links: [], end: 'To be verified' },
+      })),
+    };
+    const edit = (id, action, payload) => editProgramme(catalogue, {id, action, ...payload});
+    const first = edit('first', 'acquire');
+    assert.throws(() => edit('second', 'acquire'), {status: 423});
+    assert.throws(() => edit('second', 'release', {token: first.token}), {status: 409});
+    assert.throws(() => edit('first', 'save', {token: first.token, fields: {n:'Renamed'}}), {status: 400});
+    edit('first', 'save', {token: first.token, fields: {end:'15 January 2028'}});
+    assert.equal(currentCatalogue(catalogue).courses[0].summary.end, '15 January 2028');
+    assert.equal(currentCatalogue(catalogue).courses[0].n, 'first');
+    const second = edit('second', 'acquire');
+    assert.throws(() => edit('second', 'hide', {token:second.token, reason:'   '}), {status: 400});
+    edit('second', 'hide', {token:second.token, reason:'Requires a completed degree'});
+    assert.deepEqual(currentCatalogue(catalogue).courses.map(c => c.id), ['first']);
+    const {programs} = parse(readFileSync(file, 'utf8'));
+    assert.equal(programs[0].editorial.fields.end, '15 January 2028');
+    assert.equal(programs[1].name, 'Second');
+    assert.equal(programs[1].editorial.hiddenReason, 'Requires a completed degree');
+    const next = edit('first', 'acquire');
+    edit('first', 'release', {token: next.token});
+    assert.throws(() => edit('first', 'renew', {token: next.token}), {status: 409});
+    const stale = edit('first', 'acquire');
+    writeFileSync(file, readFileSync(file, 'utf8') + '\n# external edit\n');
+    assert.throws(() => edit('first', 'save', {token: stale.token, fields: {end:'stale'}}), {status: 409});
+  } finally {
+    if (oldRoot === undefined) delete process.env.ADMISSIONS_YAML_ROOT;
+    else process.env.ADMISSIONS_YAML_ROOT = oldRoot;
+    if (oldEnabled === undefined) delete process.env.ADMISSIONS_YAML_EDITOR;
+    else process.env.ADMISSIONS_YAML_EDITOR = oldEnabled;
+    rmSync(root, { recursive: true, force: true });
+  }
+});

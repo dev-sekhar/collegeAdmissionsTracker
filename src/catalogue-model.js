@@ -24,13 +24,24 @@ function deadline(value,where){
   else if(value.kind==='relative'){keys(value,['kind','rule'],where);text(value.rule,`${where}.rule`);}
   else throw Error(`${where}: unsupported deadline kind`);
 }
+function validateEditorial(editorial) {
+  keys(editorial, ['fields', 'hiddenReason'], 'program.editorial');
+  if (editorial.hiddenReason !== undefined) text(editorial.hiddenReason, 'editorial.hiddenReason');
+  if (editorial.fields === undefined) return;
+  requireThat(editorial.fields && typeof editorial.fields === 'object' && !Array.isArray(editorial.fields), 'editorial.fields: expected a mapping');
+  const fields = ['country', 's', 'd', 'mode', 'pathway', 'subjects', 'crimPsychTogether', 'official', 'start', 'end', 'ib', 'sources'];
+  for (const [key, value] of Object.entries(editorial.fields)) {
+    requireThat((fields.includes(key) || /^row:[0-3]:[0-9]+:.+$/u.test(key)) && typeof value === 'string' && value.length <= 4000, 'editorial.fields: invalid editable field');
+  }
+}
+
 export function compileCatalogue(universityDocuments,admissionDocuments,applicantPolicies=[],admissionDetails=[]){
   const universities=[];const programs=[];const admissions=[];
   for(const [index,doc] of universityDocuments.entries()){
     const where=`university[${index}]`;keys(doc,['id','name','country','city','programs','qsRanking'],where);id(doc.id,where);text(doc.name,where);text(doc.country,where);text(doc.city,where);list(doc.programs,`${where}.programs`);
     if(doc.qsRanking)validateRanking(doc.qsRanking);
     universities.push({id:doc.id,name:doc.name,country:countryName(doc.country),city:doc.city,...(doc.qsRanking?{qsRanking:doc.qsRanking}:{})});
-    for(const program of doc.programs){keys(program,['id','name','degree','subjects','url','notes','teachingLanguages'],`${where}.program`);id(program.id,'program');text(program.name,'program.name');requireThat(['Bachelor’s','Master’s','PhD'].includes(program.degree),'program.degree: unsupported level');list(program.subjects,'program.subjects');program.subjects.forEach(subject=>text(subject,'program.subject'));unique(program.subjects.map(s=>s.toLowerCase()),'program.subjects');if(program.teachingLanguages!==undefined){list(program.teachingLanguages,'program.teachingLanguages');program.teachingLanguages.forEach(language=>text(language,'program.teachingLanguage'));unique(program.teachingLanguages.map(language=>language.trim().toLowerCase()),'program.teachingLanguages');}if(program.url)officialUrl(program.url);if(program.notes)text(program.notes,'program.notes');programs.push({...program,universityId:doc.id});}
+    for(const program of doc.programs){keys(program,['id','name','degree','subjects','url','notes','teachingLanguages','editorial'],`${where}.program`);id(program.id,'program');text(program.name,'program.name');requireThat(['Bachelor’s','Master’s','PhD'].includes(program.degree),'program.degree: unsupported level');list(program.subjects,'program.subjects');program.subjects.forEach(subject=>text(subject,'program.subject'));unique(program.subjects.map(s=>s.toLowerCase()),'program.subjects');if(program.teachingLanguages!==undefined){list(program.teachingLanguages,'program.teachingLanguages');program.teachingLanguages.forEach(language=>text(language,'program.teachingLanguage'));unique(program.teachingLanguages.map(language=>language.trim().toLowerCase()),'program.teachingLanguages');}if(program.url)officialUrl(program.url);if(program.notes)text(program.notes,'program.notes');if(program.editorial!==undefined)validateEditorial(program.editorial);programs.push({...program,universityId:doc.id});}
   }
   unique(universities.map(item=>item.id),'universities');unique(programs.map(item=>item.id),'programs');
   for(const [index,doc] of admissionDocuments.entries()){

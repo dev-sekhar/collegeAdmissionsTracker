@@ -2,19 +2,23 @@ import { readdir, readFile, writeFile, rename } from 'node:fs/promises';
 import { parseDocument } from 'yaml';
 import { compileCatalogue, intakeLabel, statusLabels } from '../../../src/catalogue-model.js';
 
-async function documents(folder) {
+const universityFiles = new Map();
+
+async function documents(folder, indexFiles = false) {
   const entries = await readdir(folder, { withFileTypes: true });
   const result = [];
   for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
     const file = new URL(encodeURIComponent(entry.name), folder);
     if (entry.isSymbolicLink()) throw new Error('Catalogue symlinks are not supported');
-    if (entry.isDirectory()) result.push(...await documents(new URL(file.href + '/')));
+    if (entry.isDirectory()) result.push(...await documents(new URL(file.href + '/'), indexFiles));
     else if (/\.ya?ml$/i.test(entry.name)) {
       const source = await readFile(file, 'utf8');
       if (Buffer.byteLength(source) > 200000) throw new Error(file.pathname + ': file exceeds 200 KB');
       const document = parseDocument(source, { uniqueKeys: true, strict: true });
       if (document.errors.length) throw new Error(file.pathname + ': ' + document.errors[0].message);
-      result.push(document.toJS({ maxAliasCount: 0 }));
+      const data = document.toJS({ maxAliasCount: 0 });
+      if (indexFiles) universityFiles.set(data.id, entry.name);
+      result.push(data);
     }
   }
   return result;
@@ -22,7 +26,7 @@ async function documents(folder) {
 
 const dataRoot = new URL('../../../data/', import.meta.url);
 const input = await Promise.all(['universities', 'admissions', 'applicant-rules', 'admission-details']
-  .map(name => documents(new URL(name + '/', dataRoot))));
+  .map(name => documents(new URL(name + '/', dataRoot), name === 'universities')));
 const yaml = compileCatalogue(...input);
 const snapshot = JSON.parse(await readFile(new URL('../data/catalogue.json', import.meta.url), 'utf8'));
 const normalizeUrl = url => url ? new URL(url).origin + new URL(url).pathname.replace(/\/$/, '') : '';
@@ -65,6 +69,8 @@ for (const programme of yaml.programs.filter(p => p.degree === 'Bachelor’s')) 
     summary: { start: 'To be verified', end: 'To be verified', ib: 'To be verified', links: [] },
   };
   course.yamlProgrammeId = programme.id;
+  course.yamlFile = universityFiles.get(programme.universityId);
+  if (programme.editorial) course.editorial = programme.editorial;
   sourceProgrammeIds.add(programme.id);
   if (existing && programme.id === existing.id) {
     Object.assign(course, { u: university.name, n: programme.name, country: university.country,
