@@ -1,0 +1,149 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { editableFields } from '../lib/editorial.mjs';
+
+async function editRequest(id, action, payload = {}, keepalive = false) {
+  const response = await fetch('/api/programme-editor', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id, action, ...payload }), keepalive,
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error || 'Shared editing is unavailable.');
+  return result;
+}
+
+export default function ProgrammeEditor({ course, pathwayLabels, editable, onStatus, children }) {
+  const router = useRouter();
+  const [lease, setLease] = useState(null);
+  const [draft, setDraft] = useState({});
+  const [reason, setReason] = useState('');
+  const [hiding, setHiding] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState('');
+  const [undo, setUndo] = useState(null);
+  const [activeField, setActiveField] = useState(null);
+  const writing = useRef(false);
+  const mounted = useRef(false);
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
+  const token = lease?.token;
+  useEffect(() => {
+    if (!token) return;
+    const release = () => editRequest(course.id, 'release', { token }, true).catch(() => {});
+    const interval = setInterval(() => {
+      editRequest(course.id, 'renew', { token }).catch(error => setError(error.message));
+    }, 60_000);
+    window.addEventListener('pagehide', release);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('pagehide', release);
+      if (!writing.current) release();
+    };
+  }, [course.id, token]);
+
+  async function perform(action, target) {
+    if (writing.current) return;
+    writing.current = true;
+    setPending(true);
+    setError('');
+    try {
+      if (action === 'acquire') {
+        const result = await editRequest(course.id, action);
+        if (!mounted.current) {
+          await editRequest(course.id, 'release', { token: result.token }, true);
+          return;
+        }
+        setLease(result);
+        setActiveField(target ?? null);
+        setHiding(target === undefined);
+        setDraft(result.values);
+        return;
+      }
+      if (action === 'revert') {
+        const lock = await editRequest(course.id, 'acquire');
+        try {
+          await editRequest(course.id, 'revert', { token: lock.token, undo });
+        } finally {
+          await editRequest(course.id, 'release', { token: lock.token }, true).catch(() => {});
+        }
+        setUndo(null);
+        onStatus('Change reverted.');
+        router.refresh();
+        return;
+      }
+      const value = draft[target];
+      const unchanged = action === 'save' && value === lease.values[target];
+      const fields = action === 'save' ? { [target]: value } : undefined;
+      const result = await editRequest(course.id, unchanged ? 'release' : action, { token, fields, reason }, true);
+      cancel();
+      if (!unchanged) {
+        if (result.undo) setUndo(result.undo);
+        onStatus(action === 'save' ? 'Change saved to YAML.' : 'Programme hidden from the catalogue.');
+        router.refresh();
+      }
+    } catch (error) {
+      if (!mounted.current && token) await editRequest(course.id, 'release', { token }, true).catch(() => {});
+      setError(error.message);
+      if (action === 'acquire') router.refresh();
+    } finally {
+      writing.current = false;
+      setPending(false);
+    }
+  }
+
+  const values = editableFields(course, pathwayLabels);
+  function field(key, label, display = values[key]) {
+    if (!editable) return display;
+    const value = lease ? draft[key] : values[key];
+    const update = event => {
+      const next = event.target.value;
+      setDraft(previous => ({ ...previous, [key]: next }));
+    };
+    if (lease && activeField === key && !hiding) {
+      const events = {
+        onBlur: () => perform('save', key),
+        onKeyDown: event => {
+          if (event.key === 'Escape' && !writing.current) {
+            event.preventDefault();
+            cancel();
+          }
+        },
+      };
+      return key === 'pathway'
+        ? <select autoFocus aria-label={label} value={value} disabled={pending} onChange={update} {...events}>
+          {pathwayLabels.map(option => <option key={option}>{option}</option>)}
+        </select>
+        : <textarea autoFocus className="inline-value" aria-label={label} maxLength={4000}
+          value={value} readOnly={pending} onChange={update} {...events}/>;
+    }
+    return <button type="button" className="inline-field" aria-label={'Edit ' + label}
+      disabled={pending || hiding} onClick={() => lease ? setActiveField(key) : perform('acquire', key)}>
+      {lease && value !== lease.values[key] ? value || 'Add value' : display || 'Add value'}
+    </button>;
+  }
+
+  function cancel() {
+    if (token) editRequest(course.id, 'release', { token }, true).catch(() => {});
+    setLease(null);
+    setDraft({});
+    setReason('');
+    setHiding(false);
+    setActiveField(null);
+    setError('');
+  }
+
+  const actions = editable && <div className="review-controls programme-actions">
+    {hiding ? <form onSubmit={event => { event.preventDefault(); perform('hide'); }}>
+      <label>Reason for hiding<textarea autoFocus className="inline-value" required maxLength={1600}
+        value={reason} readOnly={pending} onChange={event => setReason(event.target.value)}/></label>
+      <button type="submit" disabled={pending || !reason.trim()}>Confirm hide</button>
+      <button type="button" disabled={pending} onClick={cancel}>Cancel</button>
+    </form> : <>
+      {undo && <button type="button" disabled={pending || Boolean(lease)} onClick={() => perform('revert')}>Revert last change</button>}
+      <button type="button" disabled={pending} onClick={() => lease ? setHiding(true) : perform('acquire')}>Hide programme</button>
+    </>}
+    {error && <p role="status">{error}</p>}
+  </div>;
+
+  return children(field, actions);
+}
