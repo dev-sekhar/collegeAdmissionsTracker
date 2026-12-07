@@ -1,7 +1,7 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { detailKey, metadataFields } from '../lib/editorial.mjs';
+import { editableFields } from '../lib/editorial.mjs';
 
 async function editRequest(id, action, payload = {}, keepalive = false) {
   const response = await fetch('/api/programme-editor', {
@@ -13,7 +13,7 @@ async function editRequest(id, action, payload = {}, keepalive = false) {
   return result;
 }
 
-export default function ProgrammeEditor({ course, pathwayLabels, sectionTitles, onStatus }) {
+export default function ProgrammeEditor({ course, pathwayLabels, editable, onStatus, children }) {
   const router = useRouter();
   const [lease, setLease] = useState(null);
   const [draft, setDraft] = useState({});
@@ -21,6 +21,9 @@ export default function ProgrammeEditor({ course, pathwayLabels, sectionTitles, 
   const [hiding, setHiding] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
+  const [activeField, setActiveField] = useState(null);
+  const mounted = useRef(false);
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   const token = lease?.token;
   useEffect(() => {
     if (!token) return;
@@ -36,19 +39,26 @@ export default function ProgrammeEditor({ course, pathwayLabels, sectionTitles, 
     };
   }, [course.id, token]);
 
-  async function perform(action) {
+  async function perform(action, target) {
     setPending(true);
     setError('');
     try {
       if (action === 'acquire') {
         const result = await editRequest(course.id, action);
+        if (!mounted.current) {
+          await editRequest(course.id, 'release', { token: result.token }, true);
+          return;
+        }
         setLease(result);
+        setActiveField(target ?? null);
+        setHiding(target === undefined);
         setDraft(result.values);
         return;
       }
       const fields = Object.fromEntries(Object.entries(draft).filter(([key, value]) => value !== lease.values[key]));
       await editRequest(course.id, action, { token, fields, reason });
       setLease(null);
+      setActiveField(null);
       setDraft({});
       setHiding(false);
       setReason('');
@@ -64,36 +74,52 @@ export default function ProgrammeEditor({ course, pathwayLabels, sectionTitles, 
     }
   }
 
-  function field(key, label) {
-    return <label key={key}>{label}{key === 'pathway'
-      ? <select value={draft[key]} onChange={event => setDraft({...draft, [key]:event.target.value})}>
-        {pathwayLabels.map(option => <option key={option}>{option}</option>)}
-      </select>
-      : <textarea className="inline-value" maxLength={4000} value={draft[key]}
-        onChange={event => setDraft({...draft, [key]:event.target.value})}/>}</label>;
+  const values = editableFields(course, pathwayLabels);
+  function field(key, label, display = values[key]) {
+    if (!editable) return display;
+    const value = lease ? draft[key] : values[key];
+    const update = event => {
+      const next = event.target.value;
+      setDraft(previous => ({ ...previous, [key]: next }));
+    };
+    if (lease && activeField === key && !hiding) {
+      return key === 'pathway'
+        ? <select autoFocus aria-label={label} value={value} disabled={pending} onChange={update}>
+          {pathwayLabels.map(option => <option key={option}>{option}</option>)}
+        </select>
+        : <textarea autoFocus className="inline-value" aria-label={label} maxLength={4000}
+          value={value} readOnly={pending} onChange={update}/>;
+    }
+    return <button type="button" className="inline-field" aria-label={'Edit ' + label}
+      disabled={pending || hiding} onClick={() => lease ? setActiveField(key) : perform('acquire', key)}>
+      {lease && value !== lease.values[key] ? value || 'Add value' : display || 'Add value'}
+    </button>;
   }
 
-  return <div className="detail-section">
-    {!lease ? <button disabled={pending} onClick={() => perform('acquire')}>Edit programme</button>
-      : <form onSubmit={event => { event.preventDefault(); perform(hiding ? 'hide' : 'save'); }}>
-        <fieldset disabled={pending}>
-          <legend>{hiding ? 'Hide programme' : 'Edit programme details'}</legend>
-          {hiding ? <label>Reason for hiding<textarea className="inline-value" required maxLength={1600}
-            value={reason} onChange={event => setReason(event.target.value)}/></label>
-            : <>
-              {metadataFields.map(([key, label]) => field(key, label))}
-              {course.groups.slice(0, 4).map((rows, section) => rows.length > 0 &&
-                <details key={section}><summary>{sectionTitles[section]}</summary>
-                  {rows.map(([label], index) => field(detailKey(section, index, label), label))}
-                </details>)}
-            </>}
-          <div className="review-controls">
-            <button type="submit" disabled={hiding && !reason.trim()}>{hiding ? 'Confirm hide' : 'Save changes'}</button>
-            <button type="button" onClick={() => setHiding(!hiding)}>{hiding ? 'Back to editing' : 'Hide programme'}</button>
-            <button type="button" onClick={() => { setLease(null); setDraft({}); setReason(''); setHiding(false); setError(''); }}>Cancel</button>
-          </div>
-        </fieldset>
-      </form>}
+  function cancel() {
+    setLease(null);
+    setDraft({});
+    setReason('');
+    setHiding(false);
+    setActiveField(null);
+    setError('');
+  }
+
+  const actions = editable && <div className="review-controls programme-actions">
+    {hiding ? <form onSubmit={event => { event.preventDefault(); perform('hide'); }}>
+      <label>Reason for hiding<textarea autoFocus className="inline-value" required maxLength={1600}
+        value={reason} readOnly={pending} onChange={event => setReason(event.target.value)}/></label>
+      <button type="submit" disabled={pending || !reason.trim()}>Confirm hide</button>
+      <button type="button" disabled={pending} onClick={cancel}>Cancel</button>
+    </form> : <>
+      {lease && <>
+        <button type="button" disabled={pending} onClick={() => perform('save')}>Save changes</button>
+        <button type="button" disabled={pending} onClick={cancel}>Cancel</button>
+      </>}
+      <button type="button" disabled={pending} onClick={() => lease ? setHiding(true) : perform('acquire')}>Hide programme</button>
+    </>}
     {error && <p role="status">{error}</p>}
   </div>;
+
+  return children(field, actions);
 }

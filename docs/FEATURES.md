@@ -118,8 +118,8 @@ Manual review at http://127.0.0.1:4180/ then compare an original Australian or C
 
 ## Shared programme editing preview
 
-- Open **All programmes**, choose a university, then open **Further details** and select **Edit programme**. The university and programme names are fixed.
+- Open **All programmes** and choose a university. In **Overview** or **Further details**, click a value to edit it in place. Other values stay in reading mode until selected. The university and programme names are fixed.
 - A single preview server allows only one editor per university YAML file. Other editors see a lock message, including when selecting another programme in the same file. Saving, cancelling or leaving releases the lock. An abandoned lock expires within five minutes.
 - Saved entries are stored as editorial overrides in the existing programme YAML record. Reload the preview in another browser to see them.
-- **Hide programme** requires a reason. The programme is excluded from summaries and lists, and its YAML record is retained with the reason.
+- **Hide programme** is available in both tabs and requires a reason. The programme is excluded from summaries and lists, and its YAML record is retained with the reason.
 - The no-login editor is available on the loopback preview only. To run it, set `ADMISSIONS_YAML_EDITOR=1` before starting the Next app. Use `ADMISSIONS_YAML_ROOT` to point to a separate copy of the data for testing. The hosted app reads the YAML included in its build.
