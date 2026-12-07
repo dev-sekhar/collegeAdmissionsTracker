@@ -1,8 +1,12 @@
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash, createHmac, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { lstatSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseDocument } from 'yaml';
 import { applyEditorial, editableFields, parseSources, validLink } from './editorial.mjs';
+
+const undoSecret = globalThis[Symbol.for('admissions.yaml.undoSecret')] ??= randomBytes(32);
+const signUndo = (id, key, value, previous) => createHmac('sha256', undoSecret)
+  .update(JSON.stringify([id, key, value, previous])).digest('hex');
 
 const duration = 5 * 60 * 1000;
 const leases = globalThis[Symbol.for('admissions.yaml.leases')] ??= new Map();
@@ -74,16 +78,32 @@ export function editProgramme(catalogue, request) {
     leases.set(file, { token, revision, id: course.id, expires: now + duration });
     return { token, values: editableFields(current, catalogue.pathwayLabels) };
   }
-  if (!['save', 'hide'].includes(request.action)) throw fail(400, 'Unknown edit action.');
+  if (!['save', 'hide', 'revert'].includes(request.action)) throw fail(400, 'Unknown edit action.');
   if (revision !== active.revision) {
     leases.delete(file);
     throw fail(409, 'The YAML changed during editing. Reopen editing to review the latest version.');
   }
   const editorial = { ...record.editorial };
+  let undo;
   if (request.action === 'hide') {
     const reason = typeof request.reason === 'string' ? request.reason.trim() : '';
     if (!reason || reason.length > 1600) throw fail(400, 'Enter a reason of up to 1,600 characters.');
     editorial.hiddenReason = reason;
+  } else if (request.action === 'revert') {
+    const { key, value, previous, signature } = request.undo ?? {};
+    const allowed = editableFields(course, catalogue.pathwayLabels);
+    if (!Object.hasOwn(allowed, key) || typeof value !== 'string' ||
+      (previous !== null && (typeof previous !== 'string' || previous.length > 4000))) {
+      throw fail(400, 'Invalid change to revert.');
+    }
+    if (typeof signature !== 'string' || !/^[0-9a-f]{64}$/.test(signature) ||
+      !timingSafeEqual(Buffer.from(signature, 'hex'), Buffer.from(signUndo(course.id, key, value, previous), 'hex'))) {
+      throw fail(400, 'Invalid change to revert.');
+    }
+    if (editorial.fields?.[key] !== value) throw fail(409, 'This field changed since your save. Reload to see the current value.');
+    editorial.fields = { ...editorial.fields };
+    if (previous === null) delete editorial.fields[key];
+    else editorial.fields[key] = previous;
   } else {
     const allowed = editableFields(course, catalogue.pathwayLabels);
     const fields = request.fields;
@@ -97,9 +117,18 @@ export function editProgramme(catalogue, request) {
         throw fail(400, 'Enter each source as a label, a vertical bar, and an HTTP or HTTPS URL.');
       }
     }
+    const [change] = Object.entries(fields);
+    if (change && Object.keys(fields).length === 1) {
+      const [key, value] = change;
+      const previous = editorial.fields?.[key] ?? null;
+      undo = { key, value, previous, signature: signUndo(course.id, key, value, previous) };
+    }
     editorial.fields = { ...editorial.fields, ...fields };
   }
-  doc.setIn(['programs', index, 'editorial'], editorial);
+  if (editorial.fields && !Object.keys(editorial.fields).length) delete editorial.fields;
+  const path = ['programs', index, 'editorial'];
+  if (Object.keys(editorial).length) doc.setIn(path, editorial);
+  else doc.deleteIn(path);
   const output = doc.toString();
   if (Buffer.byteLength(output) > 200000) throw fail(400, 'The YAML file would exceed 200 KB.');
   const temporary = file + '.' + randomUUID() + '.tmp';
@@ -110,5 +139,5 @@ export function editProgramme(catalogue, request) {
     rmSync(temporary, { force: true });
   }
   leases.delete(file);
-  return {};
+  return undo ? { undo } : {};
 }

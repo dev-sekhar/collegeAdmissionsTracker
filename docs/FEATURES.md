@@ -125,3 +125,5 @@ Manual review at http://127.0.0.1:4180/ then compare an original Australian or C
 - The no-login editor is available on the loopback preview only. To run it, set `ADMISSIONS_YAML_EDITOR=1` before starting the Next app. Use `ADMISSIONS_YAML_ROOT` to point to a separate copy of the data for testing. The hosted app reads the YAML included in its build.
 
 - When several admission stages share the same missing-date placeholder, Further details shows one expandable message per intake and applicant route. Open it to view or edit the stages.
+
+- An inline change saves when you leave the field. Press Escape to discard the open edit, or use **Revert last change** to restore the previous saved value while the programme card stays open.

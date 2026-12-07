@@ -21,7 +21,9 @@ export default function ProgrammeEditor({ course, pathwayLabels, editable, onSta
   const [hiding, setHiding] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
+  const [undo, setUndo] = useState(null);
   const [activeField, setActiveField] = useState(null);
+  const writing = useRef(false);
   const mounted = useRef(false);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   const token = lease?.token;
@@ -35,11 +37,13 @@ export default function ProgrammeEditor({ course, pathwayLabels, editable, onSta
     return () => {
       clearInterval(interval);
       window.removeEventListener('pagehide', release);
-      release();
+      if (!writing.current) release();
     };
   }, [course.id, token]);
 
   async function perform(action, target) {
+    if (writing.current) return;
+    writing.current = true;
     setPending(true);
     setError('');
     try {
@@ -55,21 +59,34 @@ export default function ProgrammeEditor({ course, pathwayLabels, editable, onSta
         setDraft(result.values);
         return;
       }
-      const fields = Object.fromEntries(Object.entries(draft).filter(([key, value]) => value !== lease.values[key]));
-      await editRequest(course.id, action, { token, fields, reason });
-      setLease(null);
-      setActiveField(null);
-      setDraft({});
-      setHiding(false);
-      setReason('');
-      if (action === 'save' || action === 'hide') {
-        onStatus(action === 'save' ? 'Changes saved to YAML.' : 'Programme hidden from the catalogue.');
+      if (action === 'revert') {
+        const lock = await editRequest(course.id, 'acquire');
+        try {
+          await editRequest(course.id, 'revert', { token: lock.token, undo });
+        } finally {
+          await editRequest(course.id, 'release', { token: lock.token }, true).catch(() => {});
+        }
+        setUndo(null);
+        onStatus('Change reverted.');
+        router.refresh();
+        return;
+      }
+      const value = draft[target];
+      const unchanged = action === 'save' && value === lease.values[target];
+      const fields = action === 'save' ? { [target]: value } : undefined;
+      const result = await editRequest(course.id, unchanged ? 'release' : action, { token, fields, reason }, true);
+      cancel();
+      if (!unchanged) {
+        if (result.undo) setUndo(result.undo);
+        onStatus(action === 'save' ? 'Change saved to YAML.' : 'Programme hidden from the catalogue.');
         router.refresh();
       }
     } catch (error) {
+      if (!mounted.current && token) await editRequest(course.id, 'release', { token }, true).catch(() => {});
       setError(error.message);
       if (action === 'acquire') router.refresh();
     } finally {
+      writing.current = false;
       setPending(false);
     }
   }
@@ -83,12 +100,21 @@ export default function ProgrammeEditor({ course, pathwayLabels, editable, onSta
       setDraft(previous => ({ ...previous, [key]: next }));
     };
     if (lease && activeField === key && !hiding) {
+      const events = {
+        onBlur: () => perform('save', key),
+        onKeyDown: event => {
+          if (event.key === 'Escape' && !writing.current) {
+            event.preventDefault();
+            cancel();
+          }
+        },
+      };
       return key === 'pathway'
-        ? <select autoFocus aria-label={label} value={value} disabled={pending} onChange={update}>
+        ? <select autoFocus aria-label={label} value={value} disabled={pending} onChange={update} {...events}>
           {pathwayLabels.map(option => <option key={option}>{option}</option>)}
         </select>
         : <textarea autoFocus className="inline-value" aria-label={label} maxLength={4000}
-          value={value} readOnly={pending} onChange={update}/>;
+          value={value} readOnly={pending} onChange={update} {...events}/>;
     }
     return <button type="button" className="inline-field" aria-label={'Edit ' + label}
       disabled={pending || hiding} onClick={() => lease ? setActiveField(key) : perform('acquire', key)}>
@@ -97,6 +123,7 @@ export default function ProgrammeEditor({ course, pathwayLabels, editable, onSta
   }
 
   function cancel() {
+    if (token) editRequest(course.id, 'release', { token }, true).catch(() => {});
     setLease(null);
     setDraft({});
     setReason('');
@@ -112,10 +139,7 @@ export default function ProgrammeEditor({ course, pathwayLabels, editable, onSta
       <button type="submit" disabled={pending || !reason.trim()}>Confirm hide</button>
       <button type="button" disabled={pending} onClick={cancel}>Cancel</button>
     </form> : <>
-      {lease && <>
-        <button type="button" disabled={pending} onClick={() => perform('save')}>Save changes</button>
-        <button type="button" disabled={pending} onClick={cancel}>Cancel</button>
-      </>}
+      {undo && <button type="button" disabled={pending || Boolean(lease)} onClick={() => perform('revert')}>Revert last change</button>}
       <button type="button" disabled={pending} onClick={() => lease ? setHiding(true) : perform('acquire')}>Hide programme</button>
     </>}
     {error && <p role="status">{error}</p>}

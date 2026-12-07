@@ -30,7 +30,15 @@ test('shared YAML lock, durable edits and hiding preserve both programme records
     assert.throws(() => edit('second', 'acquire'), {status: 423});
     assert.throws(() => edit('second', 'release', {token: first.token}), {status: 409});
     assert.throws(() => edit('first', 'save', {token: first.token, fields: {n:'Renamed'}}), {status: 400});
-    edit('first', 'save', {token: first.token, fields: {end:'15 January 2028'}});
+    const change = edit('first', 'save', {token: first.token, fields: {end:'15 January 2028'}});
+    const undoLock = edit('first', 'acquire');
+    assert.throws(() => edit('first', 'revert', {
+      token: undoLock.token, undo: {...change.undo, previous: 'tampered'},
+    }), {status: 400});
+    edit('first', 'revert', {token: undoLock.token, undo: change.undo});
+    assert.equal(currentCatalogue(catalogue).courses[0].summary.end, 'To be verified');
+    const editAgain = edit('first', 'acquire');
+    edit('first', 'save', {token: editAgain.token, fields: {end:'15 January 2028'}});
     assert.equal(currentCatalogue(catalogue).courses[0].summary.end, '15 January 2028');
     assert.equal(currentCatalogue(catalogue).courses[0].n, 'first');
     const second = edit('second', 'acquire');
