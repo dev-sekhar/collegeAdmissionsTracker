@@ -1,0 +1,63 @@
+programId: programme-55
+dataType: real
+cycle: 2027
+intake:
+  month: 9
+  year: 2027
+sources:
+- id: official-deadline
+  url: https://www.eur.nl/en/bachelor/international-bachelor-economics-and-business-economics/application
+  checkedAt: '2026-12-08'
+  passage: 'Numerus-fixus cutoff: 23:59 CET. Complete both Studielink and the EUR Admission
+    Portal; submitting one alone is not sufficient.'
+routes:
+- id: published-applicant-route
+  label: All applicants to International Bachelor Economics and Business Economics
+  stages:
+  - type: opening
+    status: verified
+    deadline:
+      kind: date
+      date: '2026-10-01'
+    wording: Official opening for this application route.
+    sourceIds:
+    - official-deadline
+  - type: application
+    status: verified
+    deadline:
+      kind: date
+      date: '2027-01-15'
+    wording: 'Numerus-fixus cutoff: 23:59 CET. Complete both Studielink and the EUR Admission
+      Portal; submitting one alone is not sufficient.'
+    sourceIds:
+    - official-deadline
+  - type: documents
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: tests
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: interview
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: acceptance
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: deposit
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: enrolment
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []

@@ -1,0 +1,60 @@
+programId: programme-59
+dataType: real
+cycle: 2027
+intake:
+  month: 3
+  year: 2027
+sources:
+- id: official-deadline
+  url: https://www.auckland.ac.nz/en/study/applications-and-admissions/how-to-apply/undergraduate-application-closing-dates.html
+  checkedAt: '2026-12-08'
+  passage: Published 2027 Semester One BCom application deadline. Semester Two’s general international
+    cutoff is 8 June 2027 where the exact option is offered.
+routes:
+- id: published-applicant-route
+  label: International applicants to Semester One Bachelor of Commerce
+  stages:
+  - type: opening
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: application
+    status: verified
+    deadline:
+      kind: date
+      date: '2026-12-08'
+    wording: Published 2027 Semester One BCom application deadline. Semester Two’s general
+      international cutoff is 8 June 2027 where the exact option is offered.
+    sourceIds:
+    - official-deadline
+  - type: documents
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: tests
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: interview
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: acceptance
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: deposit
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: enrolment
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []

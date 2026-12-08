@@ -1,0 +1,63 @@
+programId: programme-16
+dataType: real
+cycle: 2027
+intake:
+  month: 9
+  year: 2027
+sources:
+- id: official-deadline
+  url: https://www.uu.nl/en/bachelors/economics-and-business-economics/application-and-admission
+  checkedAt: '2026-12-08'
+  passage: Non-EU deadline applies to the bachelor’s application, not to registration for
+    the minor. Utrecht publishes 1 May for the EU route.
+routes:
+- id: published-applicant-route
+  label: International applicants (non-EU) to the Bachelor’s degree
+  stages:
+  - type: opening
+    status: verified
+    deadline:
+      kind: date
+      date: '2026-10-01'
+    wording: Official opening for this application route.
+    sourceIds:
+    - official-deadline
+  - type: application
+    status: verified
+    deadline:
+      kind: date
+      date: '2027-04-01'
+    wording: Non-EU deadline applies to the bachelor’s application, not to registration for
+      the minor. Utrecht publishes 1 May for the EU route.
+    sourceIds:
+    - official-deadline
+  - type: documents
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: tests
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: interview
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: acceptance
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: deposit
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: enrolment
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []

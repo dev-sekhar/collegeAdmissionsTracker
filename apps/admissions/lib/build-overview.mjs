@@ -53,7 +53,8 @@ export function buildOverview(programme, details, cycles, sourceCourse) {
         const url = requirementSource(item);
         if (url) evidence[id] = url;
       };
-      const ibRoutes = routes.filter(route => /\b(?:ib|ibdp|international baccalaureate)\b/i.test(route.id + ' ' + route.label));
+      const ibRoutes = routes.filter(route => !/(?:non-ib|excluding ib|ib exemptions)/i.test(route.id + ' ' + route.label)
+        && /\b(?:ib|ibdp|international baccalaureate)\b/i.test(route.id + ' ' + route.label));
       const sourceRoute = ibRoutes.length === 1 ? ibRoutes[0] : routes.length === 1 && /^(?:all applicants|international applicants)\b/i.test(routes[0].label) ? routes[0] : null;
       const stageRows = (sourceRoute?.stages ?? []).filter(stage => stagesInOverview.includes(stage.type) &&
         (stage.deadline || ['opening','application'].includes(stage.type)));
@@ -61,7 +62,11 @@ export function buildOverview(programme, details, cycles, sourceCourse) {
         const deadline = stage.deadline;
         const source = intake.cycle?.sources.find(item => stage.sourceIds.includes(item.id));
         if (source) evidence[stage.type] = source.url;
-        return row(stage.type, labels[stage.type], deadline?.date ?? (deadline?.start ? deadline.start + ' \u2013 ' + deadline.end : deadline?.rule ?? ''),
+        const ucasDate = stage.type === 'application' && stage.sourceIds.includes('ucas-key-date');
+        const title = ucasDate
+          ? (deadline.date.endsWith('-10-15') ? 'UCAS early deadline · 18:00 UK time' : 'UCAS equal consideration · 18:00 UK time')
+          : labels[stage.type];
+        return row(stage.type, title, deadline?.date ?? (deadline?.start ? deadline.start + ' \u2013 ' + deadline.end : deadline?.rule ?? ''),
           deadline && stage.status !== 'verified' ? statusLabels[stage.status] : '');
       });
       for (const stage of ['opening','application']) {

@@ -117,7 +117,7 @@ function validateApplicantPolicies(policies,universities,programs,admissions){
     }
   }
 }
-const officialHosts=['nus.edu.sg','ntu.edu.sg','smu.edu.sg','suss.edu.sg','sim.edu.sg','kaplan.com.sg','buffalo.edu','uva.nl','eur.nl','tilburguniversity.edu','rug.nl','maastrichtuniversity.nl','uu.nl','vu.nl','universiteitleiden.nl','uq.edu.au','adelaide.edu.au','sydney.edu.au','mq.edu.au','uow.edu.au','bond.edu.au','anu.edu.au','yorku.ca','dur.ac.uk','unsw.edu.au','flame.edu.in','leuphana.de','gla.ac.uk','strath.ac.uk','warwick.ac.uk','mcgill.ca','uni.lu','london.ac.uk','lse.ac.uk','ucl.ac.uk','cam.ac.uk','ox.ac.uk','carleton.ca','uottawa.ca','sfu.ca','ubc.ca','ashoka.edu.in','uni-bonn.de','monash.edu','auckland.ac.nz'];
+const officialHosts=['ucas.com','nus.edu.sg','ntu.edu.sg','smu.edu.sg','suss.edu.sg','sim.edu.sg','kaplan.com.sg','buffalo.edu','uva.nl','eur.nl','tilburguniversity.edu','rug.nl','maastrichtuniversity.nl','uu.nl','vu.nl','universiteitleiden.nl','uq.edu.au','adelaide.edu.au','sydney.edu.au','mq.edu.au','uow.edu.au','bond.edu.au','anu.edu.au','yorku.ca','dur.ac.uk','unsw.edu.au','flame.edu.in','leuphana.de','gla.ac.uk','strath.ac.uk','warwick.ac.uk','mcgill.ca','uni.lu','london.ac.uk','lse.ac.uk','ucl.ac.uk','cam.ac.uk','ox.ac.uk','carleton.ca','uottawa.ca','sfu.ca','ubc.ca','ashoka.edu.in','uni-bonn.de','monash.edu','auckland.ac.nz'];
 function validateRanking(ranking){
   keys(ranking,['edition','rank','status','institution','url','checkedAt','notes'],'qsRanking');
   requireThat(Number.isInteger(ranking.edition)&&ranking.edition>=2027&&ranking.edition<=2100,'qsRanking: invalid edition');

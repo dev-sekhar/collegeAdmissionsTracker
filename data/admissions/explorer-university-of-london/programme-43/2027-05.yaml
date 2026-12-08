@@ -1,0 +1,63 @@
+programId: programme-43
+dataType: real
+cycle: 2027
+intake:
+  month: 5
+  year: 2027
+sources:
+- id: official-deadline
+  url: https://www.london.ac.uk/study/courses/undergraduate/bsc-economics
+  checkedAt: '2026-12-08'
+  passage: This is the University of London application window for May, not SIM. The published
+    registration date is 5 May 2027.
+routes:
+- id: published-applicant-route
+  label: All applicants to the University of London May 2027 route
+  stages:
+  - type: opening
+    status: verified
+    deadline:
+      kind: date
+      date: '2026-12-09'
+    wording: Official opening for this application route.
+    sourceIds:
+    - official-deadline
+  - type: application
+    status: verified
+    deadline:
+      kind: date
+      date: '2027-04-07'
+    wording: This is the University of London application window for May, not SIM. The published
+      registration date is 5 May 2027.
+    sourceIds:
+    - official-deadline
+  - type: documents
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: tests
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: interview
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: acceptance
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: deposit
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: enrolment
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []

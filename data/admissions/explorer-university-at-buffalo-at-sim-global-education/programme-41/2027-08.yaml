@@ -1,0 +1,58 @@
+programId: programme-41
+dataType: real
+cycle: 2027
+intake:
+  month: 8
+  year: 2027
+sources:
+- id: official-deadline
+  url: https://www.sim.edu.sg/degrees-diplomas/programmes/programme-listing/bachelor-of-science-business-administration-and-bachelor-of-arts-economics
+  checkedAt: '2026-12-08'
+  passage: August 2027 intake. The local application cutoff is different.
+routes:
+- id: published-applicant-route
+  label: International applicants to the University at Buffalo programme at SIM
+  stages:
+  - type: opening
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: application
+    status: verified
+    deadline:
+      kind: date
+      date: '2027-06-28'
+    wording: August 2027 intake. The local application cutoff is different.
+    sourceIds:
+    - official-deadline
+  - type: documents
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: tests
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: interview
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: acceptance
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: deposit
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: enrolment
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []

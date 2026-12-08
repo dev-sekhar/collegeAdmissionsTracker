@@ -4,56 +4,70 @@ cycle: 2027
 intake:
   month: null
   year: 2027
-sources: []
+sources:
+- id: official-deadline
+  url: https://www.ucas.com/explore/courses/5fab4bcb-b22e-abfc-ce4f-815c5a640676/economics-and-management?studyYear=2027
+  checkedAt: '2026-12-08'
+  passage: 'UCAS early deadline: 18:00 UK time. Entrance tests and their booking deadlines
+    are separate.'
+- id: official-opening
+  url: https://www.ucas.com/discover/advice-for-parents-carers-and-guardians/key-dates-and-the-application-journey
+  checkedAt: '2026-12-08'
+  passage: The form can be started from 12 May 2026; submissions open 1 September 2026.
+- id: ucas-key-date
+  url: https://www.ucas.com/events/2027-entry-deadline-for-the-universities-of-oxford-and-cambridge-and-most-courses-in-medicine-veterinary-medicine-science-and-dentistry-475536
+  checkedAt: '2026-12-08'
+  passage: 'UCAS early deadline: 18:00 UK time. Entrance tests and their booking deadlines
+    are separate.'
 routes:
-  - id: programme-route
-    label: Applicant route to be verified
-    stages:
-      - type: opening
-        status: not-verified
-        deadline: null
-        wording: See the preserved explorer research and sources. No structured deadline
-          was verified during migration.
-        sourceIds: []
-      - type: application
-        status: not-verified
-        deadline: null
-        wording: See the preserved explorer research and sources. No structured deadline
-          was verified during migration.
-        sourceIds: []
-      - type: documents
-        status: not-verified
-        deadline: null
-        wording: See the preserved explorer research and sources. No structured deadline
-          was verified during migration.
-        sourceIds: []
-      - type: tests
-        status: not-verified
-        deadline: null
-        wording: See the preserved explorer research and sources. No structured deadline
-          was verified during migration.
-        sourceIds: []
-      - type: interview
-        status: not-verified
-        deadline: null
-        wording: See the preserved explorer research and sources. No structured deadline
-          was verified during migration.
-        sourceIds: []
-      - type: acceptance
-        status: not-verified
-        deadline: null
-        wording: See the preserved explorer research and sources. No structured deadline
-          was verified during migration.
-        sourceIds: []
-      - type: deposit
-        status: not-verified
-        deadline: null
-        wording: See the preserved explorer research and sources. No structured deadline
-          was verified during migration.
-        sourceIds: []
-      - type: enrolment
-        status: not-verified
-        deadline: null
-        wording: See the preserved explorer research and sources. No structured deadline
-          was verified during migration.
-        sourceIds: []
+- id: published-applicant-route
+  label: All applicants using the main UCAS scheme
+  stages:
+  - type: opening
+    status: verified
+    deadline:
+      kind: date
+      date: '2026-09-01'
+    wording: The form can be started from 12 May 2026; submissions open 1 September 2026.
+    sourceIds:
+    - official-opening
+  - type: application
+    status: verified
+    deadline:
+      kind: date
+      date: '2026-10-15'
+    wording: 'UCAS early deadline: 18:00 UK time. Entrance tests and their booking deadlines
+      are separate.'
+    sourceIds:
+    - official-deadline
+    - ucas-key-date
+  - type: documents
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: tests
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: interview
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: acceptance
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: deposit
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: enrolment
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []

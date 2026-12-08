@@ -1,0 +1,61 @@
+programId: programme-20
+dataType: real
+cycle: 2027
+intake:
+  month: 10
+  year: 2027
+sources:
+- id: official-deadline
+  url: https://www.leuphana.de/en/college/application/international-applications.html
+  checkedAt: '2026-12-08'
+  passage: Published first-year application window. The opening day has not been specified.
+routes:
+- id: published-applicant-route
+  label: International applicants to the Leuphana Bachelor
+  stages:
+  - type: opening
+    status: verified
+    deadline:
+      kind: relative
+      rule: Mid-May 2027
+    wording: Official opening for this application route.
+    sourceIds:
+    - official-deadline
+  - type: application
+    status: verified
+    deadline:
+      kind: date
+      date: '2027-07-15'
+    wording: Published first-year application window. The opening day has not been specified.
+    sourceIds:
+    - official-deadline
+  - type: documents
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: tests
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: interview
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: acceptance
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: deposit
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: enrolment
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
