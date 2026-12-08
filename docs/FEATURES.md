@@ -153,4 +153,4 @@ Manual review at http://127.0.0.1:4180/ then compare an original Australian or C
 
 - The Monash Bachelor of Economics record uses the 2027 guide for its published intakes, entry scores and applicable prerequisite levels. Narrow tables show the IB subject once, with compact SL and HL grade columns.
 
-- Prerequisites and application steps can include an optional source URL. The link appears beside the saved entry and preserves document page anchors.
+- Use **+ Source** beside a prerequisite or application step to attach a URL. The link appears beside the saved entry and preserves document page anchors.

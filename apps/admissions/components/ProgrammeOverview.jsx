@@ -131,9 +131,16 @@ export default function ProgrammeOverview({ course, editor, actions, hideControl
   function source(section, row) {
     const url = base?.evidence?.[row.id];
     const recorded = base?.[section].find(item => item.id === row.id);
-    if (row.sourceUrl) return <ExternalLink className="overview-evidence" url={row.sourceUrl}>Source document</ExternalLink>;
-    if (!url || recorded?.value !== row.value) return null;
-    return <ExternalLink className="overview-evidence" url={url}>Official source</ExternalLink>;
+    const recordedUrl = recorded?.value === row.value ? url : null;
+    const link = row.sourceUrl || recordedUrl;
+    const canEdit = editor && section !== 'dates' && !work;
+    if (!link && !canEdit) return null;
+    return <div className="overview-entry-source">
+      {link && <ExternalLink className="overview-evidence" url={link}>{row.sourceUrl ? 'Source document' : 'Official source'}</ExternalLink>}
+      {canEdit && <button type="button" className="entry-source-action" disabled={busy}
+        aria-label={(row.sourceUrl ? 'Edit source for ' : 'Add source for ') + row.title}
+        onClick={() => start({section,id:row.id,field:'value',focusSource:true})}>{row.sourceUrl ? 'Edit source' : '+ Source'}</button>}
+    </div>;
   }
   function writeRows(section, next) {
     const updated = { ...scope, route, intake, [section]:next };
@@ -185,7 +192,7 @@ export default function ProgrammeOverview({ course, editor, actions, hideControl
           ...(link === undefined ? {} : {sourceUrl:link}),
         } : item));
       };
-      if (formatted) return <FormattedFieldEditor value={value} label={label.replace(/^Edit /,'')} limit={1600} sourceUrl={row.sourceUrl ?? ''}
+      if (formatted) return <FormattedFieldEditor value={value} label={label.replace(/^Edit /,'')} limit={1600} sourceUrl={row.sourceUrl ?? ''} focusSource={work.focusSource}
         onSave={update} onCancel={cancel} disabled={busy}/>;
       if (isDate) return <CalendarInput value={value} title={label} onSave={update} onCancel={cancel}/>;
       return <input className="overview-input" autoFocus defaultValue={value} aria-label={label} maxLength={field === 'title' ? 160 : 1600}

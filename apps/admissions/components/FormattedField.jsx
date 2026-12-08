@@ -34,7 +34,7 @@ export function FormattedValue({ value, label, onEdit, disabled }) {
   </div>;
 }
 
-export default function FormattedFieldEditor({ value, label, limit, onSave, onCancel, onDraftChange, sourceUrl, disabled }) {
+export default function FormattedFieldEditor({ value, label, limit, onSave, onCancel, onDraftChange, sourceUrl, focusSource, disabled }) {
   const id = useId();
   const root = useRef(null);
   const [draft,setDraft] = useState(() => readField(value));
@@ -47,7 +47,7 @@ export default function FormattedFieldEditor({ value, label, limit, onSave, onCa
   const pasteInvalid = useRef(false);
 
   useEffect(() => {
-    if (!onDraftChange) root.current?.querySelector('textarea, input:not([type=radio])')?.focus();
+    if (!onDraftChange) root.current?.querySelector(focusSource ? 'input[type=url]' : 'textarea, input:not([type=radio])')?.focus();
   }, []);
 
   function serialise(data) {
