@@ -1,0 +1,64 @@
+'use client';
+import { useLayoutEffect, useRef, useState } from 'react';
+import ProgrammeDetails from './ProgrammeDetails';
+import ProgrammeEditor from './ProgrammeEditor';
+import ProgrammeOverview from './ProgrammeOverview';
+
+export default function ProgrammeList({ programmes, sectionTitles, pathwayLabels, editable, view, onStatus }) {
+  const [collapsed,setCollapsed] = useState(() => new Set());
+  const list = useRef(null);
+  const focusAfterToggle = useRef(null);
+  const anyExpanded = programmes.some(course => !collapsed.has(course.id));
+  const anyCollapsed = programmes.some(course => collapsed.has(course.id));
+
+  function setCards(ids, collapse) {
+    setCollapsed(previous => {
+      const next = new Set(previous);
+      for (const id of ids) {
+        if (collapse) next.add(id);
+        else next.delete(id);
+      }
+      return next;
+    });
+  }
+
+  function toggleCard(id, collapse) {
+    focusAfterToggle.current = id;
+    setCards([id], collapse);
+  }
+
+  useLayoutEffect(() => {
+    const id = focusAfterToggle.current;
+    if (!id) return;
+    focusAfterToggle.current = null;
+    list.current?.querySelector(`[data-programme-disclosure="${CSS.escape(id)}"]`)?.focus({preventScroll:true});
+  }, [collapsed]);
+
+  return <>
+    <div className="programme-list-controls" role="group" aria-label="Programme cards">
+      <button type="button" disabled={!anyExpanded} onClick={() => setCards(programmes.map(course => course.id),true)}>Collapse all programmes</button>
+      <button type="button" disabled={!anyCollapsed} onClick={() => setCards(programmes.map(course => course.id),false)}>Expand all programmes</button>
+    </div>
+    <div className="programmes" ref={list}>{programmes.map(course => {
+      const expanded = !collapsed.has(course.id);
+      const collapse = () => toggleCard(course.id,true);
+      return <ProgrammeEditor key={course.id} course={course} pathwayLabels={pathwayLabels} editable={editable}
+        overviewVisible={view === 'overview'} cardExpanded={expanded} onStatus={onStatus}>
+        {(field, actions, editor, hideControl) => !expanded
+          ? <article className="programme-overview programme-collapsed">
+            <div className="programme-title-row">
+              <h3><button type="button" className="programme-disclosure" aria-expanded="false"
+                data-programme-disclosure={course.id} onClick={() => toggleCard(course.id,false)}>{course.n}</button></h3>
+              {hideControl}
+            </div>
+            {actions}
+          </article>
+          : view === 'overview'
+            ? <ProgrammeOverview course={course} editor={editor} actions={actions} hideControl={hideControl}
+              onCollapse={collapse}/>
+            : <ProgrammeDetails course={course} sectionTitles={sectionTitles} field={field} actions={actions}
+              hideControl={hideControl} onCollapse={collapse}/>}
+      </ProgrammeEditor>;
+    })}</div>
+  </>;
+}

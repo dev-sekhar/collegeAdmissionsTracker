@@ -3,9 +3,7 @@ import {useEffect,useState} from 'react';
 import CountrySummary from './CountrySummary';
 import HiddenProgrammes from './HiddenProgrammes';
 import HiddenProgrammeDetails from './HiddenProgrammeDetails';
-import ProgrammeDetails from './ProgrammeDetails';
-import ProgrammeEditor from './ProgrammeEditor';
-import ProgrammeOverview from './ProgrammeOverview';
+import ProgrammeList from './ProgrammeList';
 import RankingEditor from './RankingEditor';
 import {ExternalLink,SelectField,ViewButton} from './ui';
 import {countLabel,groupByCountry,filterCourses,rankingsFor,parseRank,isQS,storageKeys} from '../lib/model.mjs';
@@ -51,11 +49,9 @@ export default function Explorer({catalogue,directories,editable}) {
       setSelected(universityKey({country:hiddenCourse.country,name:hiddenCourse.u}));
       setUniversityView('overview');
       setEditStatus('Programme restored to the catalogue.');
-    }}/>:!current?<h2>No matching programmes</h2>:<><h2>{current}</h2>{hydrated?<RankingEditor key={current} name={current} entries={rankings(current)} ranks={qsRanks} onSave={next=>persist(storageKeys.rankings,{...savedRanks,[current]:next},setSavedRanks)}/>:null}<p className="muted">{programmes[0]?.country}</p><div className="atlas-views" role="group" aria-label="University programme views">{['overview','details'].map(v=><ViewButton key={v} active={universityView===v} onClick={()=>setUniversityView(v)}>{v==='overview'?'Overview':'Further details'}</ViewButton>)}</div><div className="programmes">{programmes.map(course => <ProgrammeEditor key={course.id} course={course} pathwayLabels={pathwayLabels} editable={editable} overviewVisible={universityView === 'overview'} onStatus={setEditStatus}>
-    {(field, actions, editor, hideControl) => universityView === 'overview'
-      ? <ProgrammeOverview course={course} editor={editor} actions={actions} hideControl={hideControl} onDetails={() => setUniversityView('details')}/>
-      : <ProgrammeDetails course={course} sectionTitles={detailSectionTitles} field={field} actions={actions} hideControl={hideControl}/>}
-  </ProgrammeEditor>)}</div><p className="note">Intake dates are teaching start dates, not application deadlines. Some listings still refer to 2026. University details take precedence; directory information fills gaps without repeated entries. Missing requirements and dates remain unverified.</p></>}</section></div>}
+    }}/>:!current?<h2>No matching programmes</h2>:<><h2>{current}</h2>{hydrated?<RankingEditor key={current} name={current} entries={rankings(current)} ranks={qsRanks} onSave={next=>persist(storageKeys.rankings,{...savedRanks,[current]:next},setSavedRanks)}/>:null}<p className="muted">{programmes[0]?.country}</p><div className="atlas-views" role="group" aria-label="University programme views">{['overview','details'].map(v=><ViewButton key={v} active={universityView===v} onClick={()=>setUniversityView(v)}>{v==='overview'?'Overview':'Further details'}</ViewButton>)}</div><ProgrammeList programmes={programmes} sectionTitles={detailSectionTitles} pathwayLabels={pathwayLabels}
+    editable={editable} view={universityView} onStatus={setEditStatus}/>
+  <p className="note">Intake dates are teaching start dates, not application deadlines. Some listings still refer to 2026. University details take precedence; directory information fills gaps without repeated entries. Missing requirements and dates remain unverified.</p></>}</section></div>}
   {(storageError||editStatus)?<p role="status">{storageError||editStatus}</p>:null}
   <details id="directory-sources" className="panel"><summary>Programme directories and worldwide coverage</summary><p>These external national catalogues and institution registers expand your search beyond indexed entries. They do not import or verify results automatically. WHED lists recognised institutions, not individual degree combinations.</p><ul>{directories.map(d=><li key={d.url}><ExternalLink url={d.url}>{d.label}</ExternalLink></li>)}</ul></details>
   <footer className="muted">Default ranks: QS World University Rankings 2027 · hover over a rank for its edition; ranking edits are saved in this browser.<br/>Research snapshot preserved from the standalone prototype. Reference dates and unverified requirements remain labelled.</footer>
