@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';
 import { ExternalLink } from './ui';
+import { validLink } from '../lib/editorial.mjs';
 import FormattedFieldEditor, { FormattedValue } from './FormattedField';
 
 const sections = { dates:'Key dates', prerequisites:'Prerequisites', steps:'How to apply' };
@@ -55,7 +56,9 @@ function NewEntry({ section, onSave, onCancel, busy }) {
     if (formatted && details === null) return;
     const value = formatted ? details : String(values.get('value') ?? '').trim();
     if ((section === 'intakes' ? !value : !title) || (date && !value)) return;
-    onSave(title, value);
+    const sourceUrl = String(values.get('sourceUrl') ?? '').trim();
+    if (sourceUrl && !validLink(sourceUrl)) return;
+    onSave(title, value, sourceUrl);
   }}>
     {section === 'intakes' && <label>Intake month<input autoFocus type="month" name="value" required/></label>}
     <label>{({ routes:'Curriculum', intakes:'University label (optional)', dates:'Milestone', prerequisites:'Requirement', steps:'Step' })[section]}
@@ -64,7 +67,31 @@ function NewEntry({ section, onSave, onCancel, busy }) {
     {date && <label>Date<input type="date" name="value" required/></label>}
     {formatted && <FormattedFieldEditor value="" label="Details" limit={1600} disabled={busy}
       onDraftChange={setDetails} onCancel={onCancel}/>}
+    {section === 'steps' && <label>Source URL (optional)<input type="url" name="sourceUrl" maxLength={2000}
+      placeholder="https://university.edu/guide.pdf#page=12"
+      onChange={event => {
+        const value = event.target.value.trim();
+        event.target.setCustomValidity(value && !validLink(value) ? 'Enter a valid HTTP or HTTPS URL.' : '');
+      }}/></label>}
     <div className="review-controls"><button type="submit" disabled={busy || details === null}>Add</button><button type="button" disabled={busy} onClick={onCancel}>Cancel</button></div>
+  </form>;
+}
+
+function SectionSourceEditor({ value, onSave, onCancel, busy }) {
+  return <form className="overview-add-form" onSubmit={event => {
+    event.preventDefault();
+    const url = String(new FormData(event.currentTarget).get('source') ?? '').trim();
+    if (!url || validLink(url)) onSave(url);
+  }}>
+    <label>Prerequisites source URL<input type="url" name="source" autoFocus
+      defaultValue={value} maxLength={2000} onChange={event => {
+        const url = event.target.value.trim();
+        event.target.setCustomValidity(url && !validLink(url) ? 'Enter a valid HTTP or HTTPS URL.' : '');
+      }}/></label>
+    <div className="review-controls">
+      <button type="submit" disabled={busy}>Save source</button>
+      <button type="button" disabled={busy} onClick={onCancel}>Cancel</button>
+    </div>
   </form>;
 }
 
@@ -122,14 +149,46 @@ export default function ProgrammeOverview({ course, editor, actions, hideControl
   function source(section, row) {
     const url = base?.evidence?.[row.id];
     const recorded = base?.[section].find(item => item.id === row.id);
-    if (!url || recorded?.value !== row.value) return null;
-    return <ExternalLink className="overview-evidence" url={url}>Official source</ExternalLink>;
+    const recordedUrl = recorded?.value === row.value ? url : null;
+    const link = row.sourceUrl || recordedUrl;
+    const canEdit = editor && section !== 'dates' && !work;
+    if (!link && !canEdit) return null;
+    return <div className="overview-entry-source">
+      {link && <ExternalLink className="overview-evidence" url={link}>{row.sourceUrl ? 'Source document' : 'Official source'}</ExternalLink>}
+      {canEdit && <button type="button" className="entry-source-action" disabled={busy}
+        aria-label={(row.sourceUrl ? 'Edit source for ' : 'Add source for ') + row.title}
+        onClick={() => start({section,id:row.id,field:'value',focusSource:true})}>{row.sourceUrl ? 'Edit source' : '+ Source'}</button>}
+    </div>;
+  }
+  function prerequisiteSource() {
+    const sources = rows('prerequisites').flatMap(row => {
+      const recorded = base?.prerequisites.find(item => item.id === row.id);
+      const url = row.sourceUrl || (recorded?.value === row.value ? base?.evidence?.[row.id] : null);
+      return url ? [url] : [];
+    });
+    const documents = [...new Set(sources.map(url => url.split('#')[0]))];
+    const official = documents.length === 1
+      ? (sources.every(url => url === sources[0]) ? sources[0] : documents[0])
+      : '';
+    const saved = scope?.prerequisiteSourceUrl;
+    const link = saved ?? official;
+    return <div className="overview-entry-source">
+      {link && <ExternalLink className="overview-evidence" url={link}>Source document</ExternalLink>}
+      {editor && !work && <button type="button" className="entry-source-action" disabled={busy}
+        onClick={() => start({section:'prerequisite-source'})}>{link ? 'Edit prerequisites source' : '+ Source'}</button>}
+      {editor?.active && work?.section === 'prerequisite-source' &&
+        <SectionSourceEditor value={link} busy={busy} onCancel={cancel} onSave={url => {
+          if (url === link) { cancel(); return; }
+          const updated = { ...scope,route,intake,prerequisiteSourceUrl:url };
+          save({ ...overrides, scopes:[...overrides.scopes.filter(item => item !== scope),updated] });
+        }}/>}
+    </div>;
   }
   function writeRows(section, next) {
     const updated = { ...scope, route, intake, [section]:next };
     return save({ ...overrides, scopes:[...overrides.scopes.filter(item => item !== scope), updated] });
   }
-  async function add(section, title, value) {
+  async function add(section, title, value, sourceUrl) {
     if (section === 'routes') {
       const match = routes.find(item => item.label.toLowerCase() === title.toLowerCase());
       if (match) { cancel(); setRoute(match.id); return; }
@@ -140,7 +199,7 @@ export default function ProgrammeOverview({ course, editor, actions, hideControl
       const label = formatMonth.format(new Date(value + '-01'));
       if (await save({ ...overrides, intakes:[...overrides.intakes,{ id:value, label:title ? title + ' \u00b7 ' + label : label }] })) setIntake(value);
     } else {
-      await writeRows(section,[...rows(section),{ id:crypto.randomUUID(), title,value,status:'' }]);
+      await writeRows(section,[...rows(section),{ id:crypto.randomUUID(), title,value,status:'', ...(sourceUrl ? {sourceUrl} : {}) }]);
     }
   }
   function addButton(section, label) {
@@ -149,7 +208,7 @@ export default function ProgrammeOverview({ course, editor, actions, hideControl
   }
   function form(section) {
     return editor?.active && work?.section === section && work.adding &&
-      <NewEntry section={section} onSave={(title,value) => add(section,title,value)} onCancel={cancel} busy={busy}/>;
+      <NewEntry section={section} onSave={(title,value,sourceUrl) => add(section,title,value,sourceUrl)} onCancel={cancel} busy={busy}/>;
   }
   function options(items, selected, choose, label, name) {
     return <fieldset className="overview-chips" aria-label={label}>
@@ -168,11 +227,15 @@ export default function ProgrammeOverview({ course, editor, actions, hideControl
     ) : row.id === unknownExam.id && field === 'value' ? value || 'Not verified' : value;
     const label = field === 'title' ? 'Edit label for ' + row.title : 'Edit ' + row.title;
     if (editor?.active && work?.section === section && work.id === row.id && work.field === field) {
-      const update = next => {
-        if (next === value) { cancel(); return; }
-        return writeRows(section,rows(section).map(item => item.id === row.id ? { ...item, [field]:next, status:field === 'value' ? '' : item.status } : item));
+      const update = (next, link) => {
+        if (next === value && (link === undefined || link === (row.sourceUrl ?? ''))) { cancel(); return; }
+        return writeRows(section,rows(section).map(item => item.id === row.id ? {
+          ...item, [field]:next, status:field === 'value' && next !== value ? '' : item.status,
+          ...(link === undefined ? {} : {sourceUrl:link}),
+        } : item));
       };
       if (formatted) return <FormattedFieldEditor value={value} label={label.replace(/^Edit /,'')} limit={1600}
+        sourceUrl={section === 'steps' ? row.sourceUrl ?? '' : undefined} focusSource={work.focusSource}
         onSave={update} onCancel={cancel} disabled={busy}/>;
       if (isDate) return <CalendarInput value={value} title={label} onSave={update} onCancel={cancel}/>;
       return <input className="overview-input" autoFocus defaultValue={value} aria-label={label} maxLength={field === 'title' ? 160 : 1600}
@@ -263,9 +326,9 @@ export default function ProgrammeOverview({ course, editor, actions, hideControl
     <div className="overview-columns">
       <section className="overview-block">
         {sectionHead('prerequisites',<span className="muted">{routes.find(item => item.id === route)?.label}</span>)}
+        {prerequisiteSource()}
         <dl className="overview-requirements">{rows('prerequisites').map(row => <div key={row.id}>
           <dt>{inline('prerequisites',row,'title')}</dt><dd>{inline('prerequisites',row,'value')}{row.status && !base?.prerequisiteNote && <small>{row.status}</small>}</dd>
-          {source('prerequisites',row)}
         </div>)}</dl>
         {base?.prerequisiteNote && rows('prerequisites').some(row => row.status) && <p className="muted">{base.prerequisiteNote}</p>}
         {form('prerequisites')}

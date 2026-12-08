@@ -133,6 +133,8 @@ section.hidden-view-status p { margin:5px 0 0; white-space:pre-wrap; }
 .programme-tabs [role=tab][aria-selected=true] { color:#19554e; border-bottom-color:#236259; font-weight:700; }
 .programme-tabs [role=tab]:hover { color:#19554e; }
 .overview-evidence { display:inline-block; color:var(--overview-accent); font-size:12px; }
+.overview-entry-source { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; margin-top:3px; }
+.entry-source-action { border:1px solid var(--overview-line); border-radius:5px; padding:2px 5px; background:var(--overview-wash); color:var(--overview-accent); font-size:12px; }
 
 .formatted-field-value { position:relative; }
 .formatted-field-hit-area { position:absolute; inset:0; width:100%; border:0; padding:0; background:transparent; }

@@ -24,6 +24,9 @@ test('overview edit schema accepts scoped rows and rejects unexpected fields and
   const scope = {route:'ibdp',intake:'2027-07',dates:[item]};
   const edits = {routes:[],intakes:[],scopes:[scope]};
   assert.equal(validOverview(JSON.stringify(edits)),true);
+  const withSource = sourceUrl => JSON.stringify({...edits, scopes:[{...scope, dates:[{...item,sourceUrl}]}]});
+  assert.equal(validOverview(withSource('https://www.monash.edu/guide.pdf#page=21')),true);
+  assert.equal(validOverview(withSource('javascript:alert(1)')),false);
   assert.equal(validOverview(JSON.stringify({...edits, scopes:[scope,scope]})),false);
   assert.equal(validOverview(JSON.stringify({...edits, scopes:[{...scope, dates:[item,item]}]})),false);
   assert.equal(validOverview(JSON.stringify({...edits, scopes:[{...scope, apply:{type:'direct'}}]})),false);
