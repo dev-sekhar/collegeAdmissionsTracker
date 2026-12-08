@@ -95,7 +95,15 @@
 .hidden-programmes { margin-top:12px; padding:12px 16px; border-color:#e5c1bf; border-radius:12px; background:#fbefee; color:#772e2d; font-size:.875rem; }
 .hidden-programmes summary { font-weight:600; }
 .hidden-programmes p { margin:6px 0; color:#754c4a; }
-.hidden-universities { list-style:none; padding:0; margin:8px 0 0; }
-.hidden-universities > li { padding:8px 0; border-top:1px solid #e5c1bf; }
-.hidden-universities > li p { margin:2px 0 4px; }
-.hidden-universities ul { padding-inline-start:18px; }
+.hidden-countries { display:grid; gap:8px; margin-top:8px; }
+.hidden-country,.hidden-university { padding:0; border:1px solid #e5c1bf; border-radius:7px; color:inherit; }
+.hidden-country { background:#f7e3e2; }
+.hidden-university { background:#f9e9e8; margin:0 7px 7px; }
+.hidden-country > summary,.hidden-university > summary { display:flex; align-items:baseline; gap:6px; padding:6px 8px; }
+.hidden-country > summary::before,.hidden-university > summary::before { content:"\25b8"; flex:0 0 .75em; }
+.hidden-country[open] > summary::before,.hidden-university[open] > summary::before { content:"\25be"; }
+.hidden-programmes summary span { color:inherit; margin:0; }
+.hidden-programmes summary .hidden-count { margin-inline-start:auto; text-align:right; font-weight:500; }
+.hidden-university > p { padding:0 8px; font-size:.8rem; }
+.hidden-programme-list { list-style:none; display:grid; gap:4px; margin:0; padding:0 7px 7px; }
+.hidden-programme-list li { background:#fff3f2; border-radius:4px; padding:5px 7px; overflow-wrap:anywhere; }
