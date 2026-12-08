@@ -4,13 +4,12 @@ import { useRouter } from 'next/navigation';
 import ProgrammeOverview from './ProgrammeOverview';
 import ProgrammeDetails from './ProgrammeDetails';
 import ProgrammeVisibilityButton from './ProgrammeVisibilityButton';
-import { ViewButton } from './ui';
+import ProgrammeTabs from './ProgrammeTabs';
 import { editableFields } from '../lib/editorial.mjs';
 import { editRequest } from '../lib/edit-request.mjs';
 
 export default function HiddenProgrammeDetails({ course, sectionTitles, pathwayLabels, onRestore }) {
   const router = useRouter();
-  const [overview,setOverview] = useState(true);
   const [pending,setPending] = useState(false);
   const [error,setError] = useState('');
   const values = editableFields(course,pathwayLabels);
@@ -36,12 +35,10 @@ export default function HiddenProgrammeDetails({ course, sectionTitles, pathwayL
       <p><strong>Reason for hiding</strong><br/>{course.hiddenReason}</p>
     </section>
     {error && <p className="hidden-view-status" role="alert">{error}</p>}
-    <div className="atlas-views" role="group" aria-label="Hidden programme views">
-      <ViewButton active={overview} onClick={() => setOverview(true)}>Overview</ViewButton>
-      <ViewButton active={!overview} onClick={() => setOverview(false)}>Further details</ViewButton>
-    </div>
-    {overview ? <ProgrammeOverview course={course} hideControl={control} onDetails={() => setOverview(false)}/>
+    <ProgrammeTabs programme={course.n}>{({active,navigation,panel}) => active === 'overview'
+      ? <ProgrammeOverview course={course} hideControl={control} navigation={navigation} panel={panel}/>
       : <ProgrammeDetails course={course} sectionTitles={sectionTitles}
-        field={(key,label,display = values[key]) => display} hideControl={control}/>}
+        field={(key,label,display = values[key]) => display} hideControl={control} navigation={navigation} panel={panel}/>}
+    </ProgrammeTabs>
   </>;
 }

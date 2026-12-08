@@ -74,7 +74,7 @@ function CalendarInput({ value, title, onSave, onCancel }) {
     onKeyDown={event => { if (event.key === 'Escape') onCancel(); }}/>;
 }
 
-export default function ProgrammeOverview({ course, editor, actions, hideControl, onCollapse, onDetails }) {
+export default function ProgrammeOverview({ course, editor, actions, hideControl, onCollapse, navigation, panel }) {
   const groupId = useId();
   const model = course.overview;
   const overrides = course.overviewEdit ? JSON.parse(course.overviewEdit) : emptyEdits;
@@ -208,11 +208,13 @@ export default function ProgrammeOverview({ course, editor, actions, hideControl
   return <article className="programme-overview admissions-overview">
     <header className="overview-programme-head">
       <p className="muted">Admissions Atlas / Programme overview</p>
-      <div className="programme-title-row"><h3><button type="button" className={onCollapse ? 'programme-disclosure' : undefined}
+      <div className="programme-title-row"><h3>{onCollapse ? <button type="button" className="programme-disclosure"
         aria-expanded={onCollapse ? true : undefined} data-programme-disclosure={onCollapse ? course.id : undefined}
-        onClick={onCollapse ?? onDetails}>{course.n}</button></h3>{hideControl}</div>
+        onClick={onCollapse}>{course.n}</button> : course.n}</h3>{hideControl}</div>
       <p>{[course.u, course.country, model.language && 'Taught in ' + model.language].filter(Boolean).join(' \u00b7 ')}</p>
     </header>
+    {navigation}
+    <div {...panel}>
     <section className="overview-block overview-route">
       <header className="overview-section-head"><h4>Applicant route</h4>{addButton('routes','Add an applicant route')}</header>
       <p className="muted">{application.type === 'agent' ? 'International · Indian citizen' : application.type === 'direct' ? 'International · Completing IB outside Australia' : 'International'}</p>
@@ -259,5 +261,6 @@ export default function ProgrammeOverview({ course, editor, actions, hideControl
       </section>
     </div>
     {actions}
+    </div>
   </article>;
 }
