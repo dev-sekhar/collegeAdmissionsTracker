@@ -59,6 +59,7 @@ export function buildOverview(programme, details, cycles, sourceCourse) {
       const steps = [];
       if (knownAdelaideAgentRoute) {
         Object.assign(apply, {type:'agent', url:agentDirectory, instructions:adelaideInstructions});
+        dates.find(item => item.id === 'application').title = 'Apply through agent by';
         steps.push(row('agent','Find an authorised agent','Choose one from Adelaide University\u2019s directory.'),
           row('intake','Confirm the ' + intake.label + ' intake','Ask the agent about the deadline and acceptance of predicted grades.'),
           row('documents','Send your documents to the agent','Prepare school records, English-language evidence, and your passport.'));
@@ -73,9 +74,20 @@ export function buildOverview(programme, details, cycles, sourceCourse) {
       } else if (find('Application process')) {
         steps.push(row('application','Review application instructions',find('Application process').text,'Needs review'));
       }
+      const prerequisitesForIntake = knownAdelaideAgentRoute ? prerequisites.map(item => {
+        const score = item.value.match(/^Published minimum score: (\d+)$/i);
+        if (item.title === 'Minimum IBDP score' && score) {
+          return { ...item, title:'Diploma entry score', value:score[1] + ' / 45 \u00b7 catalogue value' };
+        }
+        if (item.title === 'Prerequisites' && /mathematics preparation/i.test(item.value)) {
+          return { ...item, title:'Grade 12 subject prerequisites', value:'Mathematics preparation guidance \u00b7 needs review' };
+        }
+        return item;
+      }) : prerequisites;
       const teachingMonth = archive.length ? intake.label.split(' \u00b7 ').at(-1) : '';
       dates.push(row('teaching','Teaching starts',teachingMonth,teachingMonth ? 'Exact date unverified' : ''));
-      return { route:'ibdp', intake:intake.id, dates, prerequisites, steps, apply };
+      return { route:'ibdp', intake:intake.id, dates, prerequisites:prerequisitesForIntake, steps, apply,
+        ...(knownAdelaideAgentRoute ? { prerequisiteNote:'2027 applicability needs review' } : {}) };
     }),
   };
 }

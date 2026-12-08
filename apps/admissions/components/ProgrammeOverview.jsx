@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { ExternalLink } from './ui';
 
 const sections = { dates:'Key dates', prerequisites:'Prerequisites', steps:'How to apply' };
@@ -14,6 +14,32 @@ function calendarValue(value) {
   return Number.isNaN(timestamp) ? '' : new Date(timestamp).toISOString().slice(0,10);
 }
 const displayDate = value => exactDate(value) ? formatDate.format(new Date(value)) : value || 'Exact date unverified';
+
+/*
+ * Lucide icons, ISC License
+ * Copyright (c) 2026 Lucide Icons and Contributors
+ *
+ * Permission to use, copy, modify, and/or distribute this software for any
+ * purpose with or without fee is hereby granted, provided that the above
+ * copyright notice and this permission notice appear in all copies.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+ * WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+ * MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ * ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+ * WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+ * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+ */
+function SectionIcon({ section }) {
+  const paths = {
+    dates: <><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 2v3M16 2v3M3 9h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></>,
+    prerequisites: <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>,
+    steps: <path d="M13 5h8M13 12h8M13 19h8m-18-2 2 2 4-4M3 7l2 2 4-4"/>,
+  };
+  return <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"
+    strokeLinejoin="round" aria-hidden="true">{paths[section]}</svg>;
+}
 
 function NewEntry({ section, onSave, onCancel, busy }) {
   const option = section === 'routes' || section === 'intakes';
@@ -49,6 +75,7 @@ function CalendarInput({ value, title, onSave, onCancel }) {
 }
 
 export default function ProgrammeOverview({ course, editor, actions, onDetails }) {
+  const groupId = useId();
   const model = course.overview;
   const overrides = course.overviewEdit ? JSON.parse(course.overviewEdit) : emptyEdits;
   const routes = [...model.routes, ...overrides.routes];
@@ -108,16 +135,20 @@ export default function ProgrammeOverview({ course, editor, actions, onDetails }
     return editor?.active && work?.section === section && work.adding &&
       <NewEntry section={section} onSave={(title,value) => add(section,title,value)} onCancel={cancel} busy={busy}/>;
   }
-  function options(items, selected, choose, label) {
-    return <div className="overview-chips" role="group" aria-label={label}>
-      {items.map(item => <button type="button" key={item.id} aria-pressed={selected === item.id} disabled={busy || Boolean(work)}
-        onClick={() => choose(item.id)}>{item.label}</button>)}
-    </div>;
+  function options(items, selected, choose, label, name) {
+    return <fieldset className="overview-chips" aria-label={label}>
+      {items.map(item => <label key={item.id}><input type="radio" name={groupId + name} checked={selected === item.id}
+        disabled={busy || Boolean(work)} onChange={() => choose(item.id)}/><span>{item.label}</span></label>)}
+    </fieldset>;
   }
   function inline(section, row, field) {
     const value = row[field];
     const isDate = section === 'dates' && field === 'value';
-    const display = isDate ? displayDate(value) : value;
+    const display = isDate ? (
+      application.type === 'agent' && row.id === 'application' && !value ? 'Ask your agent' :
+        row.id === 'teaching' && value && row.status === 'Exact date unverified'
+          ? value + ' \u00b7 unverified' : displayDate(value)
+    ) : value;
     const label = field === 'title' ? 'Edit label for ' + row.title : 'Edit ' + row.title;
     if (editor?.active && work?.section === section && work.id === row.id && work.field === field) {
       const update = next => {
@@ -140,7 +171,7 @@ export default function ProgrammeOverview({ course, editor, actions, onDetails }
         if (!drag || drag.section !== section || drag.id === row.id) return;
         event.preventDefault();
         const rect = event.currentTarget.getBoundingClientRect();
-        const horizontal = section === 'dates' && !window.matchMedia('(max-width:720px)').matches;
+        const horizontal = section === 'dates' && getComputedStyle(event.currentTarget.parentElement).gridTemplateColumns.split(' ').length > 1;
         const before = horizontal ? event.clientX < rect.left + rect.width / 2 : event.clientY < rect.top + rect.height / 2;
         setDrop({ id:row.id, edge:before ? 'before' : 'after' });
       },
@@ -170,34 +201,34 @@ export default function ProgrammeOverview({ course, editor, actions, onDetails }
       onDragEnd={() => { setDrag(null); setDrop(null); }}>⠿</span>;
   }
   function sectionHead(section, extra) {
-    return <header className="overview-section-head"><h4>{sections[section]}</h4>{extra}
+    return <header className="overview-section-head"><h4><SectionIcon section={section}/>{sections[section]}</h4>{extra}
       {addButton(section,section === 'steps' ? 'Add an application step' : section === 'dates' ? 'Add a key date' : 'Add a prerequisite')}</header>;
   }
 
   return <article className="programme-overview admissions-overview">
-    <h3><button type="button" className="name-review" onClick={onDetails}>{course.n}</button></h3>
-    {model.language && <p className="muted">Taught in {model.language}</p>}
-    {actions}
-    <section className="overview-block">
+    <header className="overview-programme-head">
+      <p className="muted">Admissions Atlas / Programme overview</p>
+      <h3><button type="button" onClick={onDetails}>{course.n}</button></h3>
+      <p>{[course.u, course.country, model.language && 'Taught in ' + model.language].filter(Boolean).join(' \u00b7 ')}</p>
+    </header>
+    <section className="overview-block overview-route">
       <header className="overview-section-head"><h4>Applicant route</h4>{addButton('routes','Add an applicant route')}</header>
       <p className="muted">{application.type === 'agent' ? 'International · Indian citizen' : application.type === 'direct' ? 'International · Completing IB outside Australia' : 'International'}</p>
-      <fieldset className="overview-routes" aria-label="Curriculum">
-        {routes.map(option => <label key={option.id}><input type="radio" checked={route === option.id} disabled={busy || Boolean(work)}
-          onChange={() => setRoute(option.id)}/>{option.label}</label>)}
-      </fieldset>
+      {options(routes,route,setRoute,'Curriculum','route')}
       {form('routes')}
     </section>
-    <section className="overview-block">
+    <section className="overview-block overview-intake">
       <header className="overview-section-head"><h4>Intake</h4>{addButton('intakes','Add an intake')}</header>
-      {options(intakes,intake,setIntake,'Intake')}{form('intakes')}
+      {options(intakes,intake,setIntake,'Intake','intake')}{form('intakes')}
     </section>
     <section className="overview-block">
       {sectionHead('dates')}
-      {rows('dates').length ? <ol className="overview-timeline" aria-label="Admission milestones">
-        {rows('dates').map(row => <li key={row.id} {...draggableRow('dates',row)} data-exact={exactDate(row.value) || undefined}>
+      {rows('dates').length ? <ol className="overview-timeline" data-stack={rows('dates').length > 4 || undefined}
+        style={{'--milestones':rows('dates').length}} aria-label="Admission milestones">
+        {rows('dates').map(row => <li key={row.id} {...draggableRow('dates',row)} data-exact={exactDate(row.value) || undefined} data-deadline={row.id === 'application' || undefined}>
           <strong>{inline('dates',row,'value')}</strong>
           <span>{inline('dates',row,'title')}{grip('dates',row)}</span>
-          {row.status && <small>{row.status}</small>}
+          {row.status && row.status !== 'Exact date unverified' && <small>{row.status}</small>}
         </li>)}
       </ol> : <p className="muted">No dates recorded for this route and intake.</p>}
       {form('dates')}
@@ -206,23 +237,25 @@ export default function ProgrammeOverview({ course, editor, actions, onDetails }
       <section className="overview-block">
         {sectionHead('prerequisites',<span className="muted">{routes.find(item => item.id === route)?.label}</span>)}
         {rows('prerequisites').length ? <dl className="overview-requirements">{rows('prerequisites').map(row => <div key={row.id}>
-          <dt>{inline('prerequisites',row,'title')}</dt><dd>{inline('prerequisites',row,'value')}{row.status && <small>{row.status}</small>}</dd>
+          <dt>{inline('prerequisites',row,'title')}</dt><dd>{inline('prerequisites',row,'value')}{row.status && !base?.prerequisiteNote && <small>{row.status}</small>}</dd>
         </div>)}</dl> : <p className="muted">Prerequisites to be verified.</p>}
+        {base?.prerequisiteNote && rows('prerequisites').some(row => row.status) && <p className="muted">{base.prerequisiteNote}</p>}
         {form('prerequisites')}
       </section>
       <section className="overview-block">
         {sectionHead('steps',application.type === 'agent' ? <strong className="overview-agent">Authorised agent required</strong> : null)}
-        {application.type === 'agent' && <p className="muted">Applies to Indian citizens regardless of where they live.</p>}
+        {application.type === 'agent' && <p className="muted overview-step-note">Applies to Indian citizens regardless of where they live.</p>}
         {rows('steps').length ? <ol className="overview-steps">{rows('steps').map(row => <li key={row.id} {...draggableRow('steps',row)}>
           <strong>{inline('steps',row,'title')}</strong>{grip('steps',row)}<div>{inline('steps',row,'value')}</div>
           {row.status && <small>{row.status}</small>}
         </li>)}</ol> : <p className="muted">Application steps to be verified.</p>}
         {form('steps')}
-        <div className="links">
-          {application.url && <ExternalLink url={application.url}>{application.type === 'agent' ? 'Find an authorised agent' : application.type === 'direct' ? 'Open Sydney Student' : 'Official programme page'}</ExternalLink>}
+        <div className="overview-source-links">
+          {application.url && <ExternalLink url={application.url} className={application.type === 'agent' ? 'overview-agent' : undefined}>{application.type === 'agent' ? 'Find an authorised agent' : application.type === 'direct' ? 'Open Sydney Student' : 'Official programme page'}</ExternalLink>}
           {application.instructions && <ExternalLink url={application.instructions}>Application instructions</ExternalLink>}
         </div>
       </section>
     </div>
+    {actions}
   </article>;
 }
