@@ -28,3 +28,15 @@ test('overview edit schema accepts scoped rows and rejects unexpected fields and
   assert.equal(validOverview(JSON.stringify({...edits, scopes:[{...scope, dates:[item,item]}]})),false);
   assert.equal(validOverview(JSON.stringify({...edits, scopes:[{...scope, apply:{type:'direct'}}]})),false);
 });
+
+test('Monash Economics shows the applicable English Level 1 and Maths Level 3 tables', () => {
+  const monash = catalogue.courses.find(course => course.id === 'programme-58');
+  assert.deepEqual(monash.overview.intakes.map(intake => intake.id),['2027-02','2027-07']);
+  for (const scope of monash.overview.scopes) {
+    const english = scope.prerequisites.find(row => row.title === 'English Level 1');
+    const maths = scope.prerequisites.find(row => row.title.startsWith('Maths Level 3'));
+    assert.match(english.value,/English B \| \*\*4\*\* \| \*\*3\*\*/);
+    assert.match(maths.value,/Interpretations \(AI\) \| . \| \*\*3\*\*/u);
+    assert.ok(scope.prerequisites.some(row => row.value.startsWith('31 / 45')));
+  }
+});

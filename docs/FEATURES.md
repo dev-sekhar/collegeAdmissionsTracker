@@ -150,3 +150,5 @@ Manual review at http://127.0.0.1:4180/ then compare an original Australian or C
 - **Entrance exams** appears under Prerequisites for each route and intake. It uses programme evidence where available and otherwise displays **Not verified**. Editors can update the field inline.
 
 - Editors can choose **Text**, **Bulleted list**, or **Table** when adding or editing prerequisites and application steps, or editing detail table values. Paste a Markdown table or enter columns and rows manually. A live preview shows the result. Choose **Add** to create an entry, or leave an existing field to save an edit to YAML.
+
+- The Monash Bachelor of Economics record uses the 2027 guide for its published intakes, entry scores and applicable prerequisite levels. Narrow tables show the IB subject once, with compact SL and HL grade columns.

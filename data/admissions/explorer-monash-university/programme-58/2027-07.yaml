@@ -1,0 +1,64 @@
+programId: programme-58
+dataType: real
+cycle: 2027
+intake:
+  month: 7
+  year: 2027
+sources:
+  - id: intakes
+    url: https://www.monash.edu/__data/assets/pdf_file/0005/3941744/undergraduate-international-course-guide.pdf#page=12
+    passage: The B2031 programme entry lists February and July starts. It does not
+      list an application closing date or exact teaching day.
+    checkedAt: 2026-12-08
+routes:
+  - id: programme-route
+    label: International applicants
+    stages:
+      - type: opening
+        status: not-verified
+        deadline: null
+        wording: No exact date for this stage was verified from the programme guide.
+        sourceIds:
+          - intakes
+      - type: application
+        status: not-verified
+        deadline: null
+        wording: No exact date for this stage was verified from the programme guide.
+        sourceIds:
+          - intakes
+      - type: documents
+        status: not-verified
+        deadline: null
+        wording: No exact date for this stage was verified from the programme guide.
+        sourceIds:
+          - intakes
+      - type: tests
+        status: not-verified
+        deadline: null
+        wording: No exact date for this stage was verified from the programme guide.
+        sourceIds:
+          - intakes
+      - type: interview
+        status: not-verified
+        deadline: null
+        wording: No exact date for this stage was verified from the programme guide.
+        sourceIds:
+          - intakes
+      - type: acceptance
+        status: not-verified
+        deadline: null
+        wording: No exact date for this stage was verified from the programme guide.
+        sourceIds:
+          - intakes
+      - type: deposit
+        status: not-verified
+        deadline: null
+        wording: No exact date for this stage was verified from the programme guide.
+        sourceIds:
+          - intakes
+      - type: enrolment
+        status: not-verified
+        deadline: null
+        wording: No exact date for this stage was verified from the programme guide.
+        sourceIds:
+          - intakes

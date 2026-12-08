@@ -10,9 +10,10 @@ requirements:
     status: needs-review
     sourceIds: []
   - label: Duration
-    text: 3 years full-time
-    status: needs-review
-    sourceIds: []
+    text: Three years full-time, Clayton campus.
+    status: extracted
+    sourceIds:
+      - guide-course
   - label: Degree structure
     text: Standalone Bachelor of Economics.
     status: needs-review
@@ -22,9 +23,10 @@ requirements:
     status: needs-review
     sourceIds: []
   - label: Teaching intake
-    text: To be verified
-    status: needs-review
-    sourceIds: []
+    text: February and July 2027.
+    status: extracted
+    sourceIds:
+      - guide-course
   - label: Application opening (summary)
     text: To be verified
     status: needs-review
@@ -38,29 +40,61 @@ requirements:
     status: needs-review
     sourceIds: []
   - label: English requirements
-    text: To be verified
-    status: needs-review
-    sourceIds: []
+    text: |-
+      | IB English subject | SL | HL |
+      | --- | --- | --- |
+      | English A: Literature | **4** | **3** |
+      | English A: Language and Literature | **4** | **3** |
+      | Literature and Performance | **4** | — |
+      | English AB | **4** | — |
+      | English B | **4** | **3** |
+    status: extracted
+    sourceIds:
+      - guide-ib-subjects
+      - guide-course
   - label: Mathematics
-    text: To be verified
-    status: needs-review
-    sourceIds: []
+    text: |-
+      | IB mathematics subject | SL | HL |
+      | --- | --- | --- |
+      | Analysis and Approaches (AA) | **4** | **3** |
+      | Applications and Interpretations (AI) | — | **3** |
+    status: extracted
+    sourceIds:
+      - guide-ib-subjects
+      - guide-course
   - label: CBSE requirements
-    text: To be verified
-    status: needs-review
-    sourceIds: []
+    text: 81% in the All India Senior School Certificate, as listed in the 2027
+      guide.
+    status: extracted
+    sourceIds:
+      - guide-course
   - label: Minimum IBDP score
-    text: To be verified
-    status: needs-review
-    sourceIds: []
+    text: 31 / 45, the guide’s published 2027 entry score.
+    status: extracted
+    sourceIds:
+      - guide-course
   - label: Scholarships
     text: To be verified
     status: needs-review
     sourceIds: []
   - label: Tuition
-    text: To be verified
-    status: needs-review
-    sourceIds: []
+    text: AUD 55,900 per standard full-time year at the quoted 2026 rate. The 2027 fee is subject to change.
+    status: extracted
+    sourceIds:
+      - guide-course
+  - label: CISCE requirements
+    text: 76% in the Indian School Certificate Examination, as listed in the 2027
+      guide.
+    status: extracted
+    sourceIds:
+      - guide-course
+  - label: English test requirement
+    text: Level A. If using IELTS Academic, the guide lists 6.5 overall and at least
+      6.0 in each component.
+    status: extracted
+    sourceIds:
+      - guide-english-test
+      - guide-course
 sources:
   - id: programme-page
     url: https://www.monash.edu/study/courses/find-a-course/economics-b2031
@@ -69,3 +103,28 @@ sources:
     updatedAt: null
     applicability: Bachelor of Economics
     passage: Programme page recorded in the original explorer research.
+  - id: guide-course
+    url: https://www.monash.edu/__data/assets/pdf_file/0005/3941744/undergraduate-international-course-guide.pdf#page=12
+    linkedFrom: null
+    checkedAt: 2026-12-08
+    updatedAt: null
+    applicability: 2027 Bachelor of Economics (B2031)
+    passage: B2031 lists Clayton, three years, February and July, English Level 1,
+      Maths Level 3 assumed knowledge, and English test Level A. The Economics
+      entry-score column lists IB 31, CBSE 81%, and ISC 76%.
+  - id: guide-ib-subjects
+    url: https://www.monash.edu/__data/assets/pdf_file/0005/3941744/undergraduate-international-course-guide.pdf#page=21
+    linkedFrom: null
+    checkedAt: 2026-12-08
+    updatedAt: null
+    applicability: 2027 Bachelor of Economics (B2031)
+    passage: The English and mathematics tables give the approved IB subjects and
+      minimum SL/HL grades for each prerequisite level.
+  - id: guide-english-test
+    url: https://www.monash.edu/__data/assets/pdf_file/0005/3941744/undergraduate-international-course-guide.pdf#page=22
+    linkedFrom: null
+    checkedAt: 2026-12-08
+    updatedAt: null
+    applicability: 2027 Bachelor of Economics (B2031)
+    passage: The Level A IELTS Academic benchmark is 6.5 overall and 6.0 in each
+      component.
