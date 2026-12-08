@@ -1,5 +1,6 @@
 import { readdir, readFile, writeFile, rename } from 'node:fs/promises';
 import { parseDocument } from 'yaml';
+import { parseMarkdownTable } from './field-format.mjs';
 import { buildOverview } from './build-overview.mjs';
 import { compileCatalogue, intakeLabel, statusLabels } from '../../../src/catalogue-model.js';
 
@@ -39,7 +40,7 @@ for (const programme of yaml.programs.filter(p => p.degree === 'Bachelor’s')) 
   const cycles = yaml.admissions.filter(a => a.programId === programme.id && a.dataType === 'real');
   if (!cycles.length) continue;
   const sources = new Map();
-  const requirements = (details?.requirements ?? []).map(r => [r.label, r.text + ' (' + r.status + ')', 'YAML']);
+  const requirements = (details?.requirements ?? []).map(r => [r.label, parseMarkdownTable(r.text) ? r.text : r.text + ' (' + r.status + ')', 'YAML']);
   for (const source of details?.sources ?? []) sources.set(source.url, 'Requirements source · ' + source.checkedAt);
   const stages = [];
   const summaryDates = { opening: [], application: [] };
@@ -100,6 +101,8 @@ for (const programme of yaml.programs.filter(p => p.degree === 'Bachelor’s')) 
     course.summary.links = [...course.summary.links, ...links.map(({ label, url }) => [label, url])]
       .filter((item,index,all) => all.findIndex(other => other[1] === item[1]) === index);
   }
+  const publishedIb = details?.requirements.find(item => item.label === 'Minimum IBDP score' && item.status === 'extracted');
+  if (publishedIb && course.summary.ib === 'To be verified') course.summary.ib = publishedIb.text;
   if (!existing) {
     course.summary.start = summaryDates.opening.join('; ') || course.summary.start;
     course.summary.end = summaryDates.application.join('; ') || course.summary.end;

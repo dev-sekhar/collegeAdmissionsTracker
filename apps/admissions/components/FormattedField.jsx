@@ -10,7 +10,7 @@ function emphasis(value) {
 }
 
 export function FieldContent({ data }) {
-  if (data.format === 'table') return <table className="formatted-field-table">
+  if (data.format === 'table') return <table className="formatted-field-table" data-grade-columns={data.headers.length === 3 && data.headers[1] === 'SL' && data.headers[2] === 'HL' || undefined}>
     <thead><tr>{data.headers.map((header,index) => <th scope="col" key={index}>{emphasis(header)}</th>)}</tr></thead>
     <tbody>{data.rows.map((row,index) => <tr key={index}>{row.map((cell,column) =>
       column === 0 ? <th scope="row" key={column}>{emphasis(cell)}</th> : <td key={column}>{emphasis(cell)}</td>)}</tr>)}</tbody>

@@ -23,10 +23,12 @@ export function buildOverview(programme, details, cycles, sourceCourse) {
       ? 'Semester ' + (cycle.intake.month === 2 ? 1 : 2) + ' \u00b7 ' + intakeLabel(cycle.intake)
       : intakeLabel(cycle.intake), cycle,
   }));
-  const preferences = requirements.filter(item => /^(minimum IBDP score|mathematics|prerequisites(?: \(.+\))?)$/i.test(item.label) &&
+  const preferences = requirements.filter(item => /^(minimum IBDP score|English requirements|English test requirement|mathematics|prerequisites(?: \(.+\))?)$/i.test(item.label) &&
     !/^(to be verified|not extracted)$/i.test(item.text.trim()));
   const prerequisites = preferences.map((item,index) => row('prerequisite-' + index,
-    item.label === 'Minimum IBDP score' && /indicative|reference/i.test(item.text) ? 'IB Diploma entry score' : item.label,
+    item.label === 'Minimum IBDP score' ? 'IB Diploma entry score'
+      : programme.id === 'programme-58' && item.label === 'English requirements' ? 'English Level 1'
+      : programme.id === 'programme-58' && item.label === 'Mathematics' ? 'Maths Level 3 (required for IB applicants)' : item.label,
     item.text, item.status === 'extracted' ? '' : 'Needs review'));
   if (!prerequisites.some(item => /IBDP|IB Diploma/i.test(item.title))) {
     const score = sourceCourse.summary?.ib;

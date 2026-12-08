@@ -163,3 +163,7 @@ section.hidden-view-status p { margin:5px 0 0; white-space:pre-wrap; }
 .field-format-preview { border-top:1px solid #d4e2dc; margin-top:7px; padding-top:5px; }
 .field-format-preview > strong { display:block; margin-bottom:4px; }
 .formatted-field-editor [role=alert] { color:#772e2d; }
+
+.formatted-field-table[data-grade-columns] th:first-child { width:auto; }
+.formatted-field-table[data-grade-columns] th:not(:first-child),
+.formatted-field-table[data-grade-columns] td { width:42px; text-align:center; padding-inline:3px; }
