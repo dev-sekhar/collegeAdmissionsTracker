@@ -5,11 +5,11 @@ import ProgrammeDetailRows from './ProgrammeDetailRows';
 import {metadataFields, sourceLinks} from '../lib/editorial.mjs';
 
 const blocked=new Set(['Adelaide University','The University of Queensland','Bond University','Macquarie University']);
-export default function ProgrammeDetails({course,sectionTitles,field,actions}) {
+export default function ProgrammeDetails({course,sectionTitles,field,actions,hideControl}) {
   const [review,setReview]=useState(false);
   const sources=[{url:course.official,label:'University programme page'},...sourceLinks(course)]
     .filter((link,index,list)=>link.url&&list.findIndex(other=>other.url===link.url)===index);
-  return <div className={review?'review-layout':''}><article className="programme-further-details"><details open><summary><button className="name-review" onClick={()=>setReview(true)}>{course.n}</button></summary>{actions}<button className="edit-control" onClick={()=>setReview(true)}>Review university page</button>
+  return <div className={review?'review-layout':''}><article className="programme-further-details"><details open><summary><span className="programme-title-row"><button className="name-review" onClick={()=>setReview(true)}>{course.n}</button>{hideControl}</span></summary>{actions}<button className="edit-control" onClick={()=>setReview(true)}>Review university page</button>
     <dl className="overview-facts">{metadataFields.map(([key,label]) =>
       <div key={key}><dt>{label}</dt><dd>{field(key,label)}</dd></div>)}</dl>
     {sectionTitles.map((title,index)=><section className="detail-section" key={title}><h4>{title}</h4>{index<4?<ProgrammeDetailRows course={course} section={index} field={field}/>:<><p className="muted">{course.universityDetails.access===200?'University page checked '+course.universityDetails.checked:'Details from university pages could not be extracted. Study Australia information retained.'}</p><div className="links">{sources.map(x=><ExternalLink key={x.url} url={x.url}>{x.label}</ExternalLink>)}</div></>}</section>)}
