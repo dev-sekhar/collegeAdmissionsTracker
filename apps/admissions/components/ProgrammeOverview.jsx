@@ -74,7 +74,7 @@ function CalendarInput({ value, title, onSave, onCancel }) {
     onKeyDown={event => { if (event.key === 'Escape') onCancel(); }}/>;
 }
 
-export default function ProgrammeOverview({ course, editor, actions, onDetails }) {
+export default function ProgrammeOverview({ course, editor, actions, hideControl, onDetails }) {
   const groupId = useId();
   const model = course.overview;
   const overrides = course.overviewEdit ? JSON.parse(course.overviewEdit) : emptyEdits;
@@ -208,7 +208,7 @@ export default function ProgrammeOverview({ course, editor, actions, onDetails }
   return <article className="programme-overview admissions-overview">
     <header className="overview-programme-head">
       <p className="muted">Admissions Atlas / Programme overview</p>
-      <h3><button type="button" onClick={onDetails}>{course.n}</button></h3>
+      <div className="programme-title-row"><h3><button type="button" onClick={onDetails}>{course.n}</button></h3>{hideControl}</div>
       <p>{[course.u, course.country, model.language && 'Taught in ' + model.language].filter(Boolean).join(' \u00b7 ')}</p>
     </header>
     <section className="overview-block overview-route">

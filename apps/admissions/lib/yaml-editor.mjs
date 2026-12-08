@@ -34,6 +34,9 @@ function read(file) {
 export function currentCatalogue(catalogue) {
   const live = editorEnabled();
   const files = new Map();
+  const hidden = new Map();
+  const hiddenCourses = [];
+  const universityKey = course => JSON.stringify([course.country, course.u]);
   const courses = catalogue.courses.flatMap(course => {
     const { editorial, yamlFile, ...publicCourse } = course;
     let overrides = editorial;
@@ -44,9 +47,20 @@ export function currentCatalogue(catalogue) {
       overrides = record?.editorial;
     }
     const updated = applyEditorial(publicCourse, overrides, catalogue.pathwayLabels);
+    if (live && !updated) {
+      const hiddenCourse = applyEditorial(publicCourse, { fields:overrides.fields }, catalogue.pathwayLabels);
+      hiddenCourses.push({ ...hiddenCourse, hiddenReason:overrides.hiddenReason });
+      const key = universityKey(hiddenCourse);
+      if (!hidden.has(key)) hidden.set(key, { country:hiddenCourse.country, university:hiddenCourse.u, programmes:[] });
+      hidden.get(key).programmes.push({ id:hiddenCourse.id, name:hiddenCourse.n });
+    }
     return updated ? [updated] : [];
   });
-  return { ...catalogue, courses, catalogueCountries: [...new Set(courses.map(c => c.country))].sort() };
+  const visibleUniversities = new Set(courses.map(universityKey));
+  const hiddenUniversities = [...hidden].map(([key, university]) => ({
+    ...university, fullyHidden:!visibleUniversities.has(key),
+  })).sort((a,b) => a.country.localeCompare(b.country) || a.university.localeCompare(b.university));
+  return { ...catalogue, courses, hiddenUniversities, hiddenCourses, catalogueCountries: [...new Set(courses.map(c => c.country))].sort() };
 }
 
 export function editProgramme(catalogue, request) {
@@ -57,8 +71,10 @@ export function editProgramme(catalogue, request) {
   const lease = leases.get(file);
   if (lease?.expires <= now) leases.delete(file);
   const active = leases.get(file);
-  if (request.action === 'acquire' && active) throw fail(423, 'This YAML file is locked by another user for editing.');
-  if (request.action !== 'acquire' && (!active || active.token !== request.token || active.id !== course.id)) {
+  const unhide = request.action === 'unhide';
+  const requiresFreeFile = request.action === 'acquire' || unhide;
+  if (requiresFreeFile && active) throw fail(423, 'This YAML file is locked by another user for editing.');
+  if (!requiresFreeFile && (!active || active.token !== request.token || active.id !== course.id)) {
     throw fail(409, 'Your edit lock expired. Reopen editing to try again.');
   }
   if (request.action === 'release') {
@@ -72,21 +88,24 @@ export function editProgramme(catalogue, request) {
   const { doc, data, revision } = read(file);
   const index = data.programs.findIndex(p => p.id === course.yamlProgrammeId);
   const record = data.programs[index];
-  if (!record || record.editorial?.hiddenReason) throw fail(404, 'Programme unavailable.');
+  if (!record || (!unhide && record.editorial?.hiddenReason)) throw fail(404, 'Programme unavailable.');
+  if (unhide && !record.editorial?.hiddenReason) return {};
   if (request.action === 'acquire') {
     const token = randomUUID();
     const current = applyEditorial(course, record.editorial, catalogue.pathwayLabels);
     leases.set(file, { token, revision, id: course.id, expires: now + duration });
     return { token, values: editableFields(current, catalogue.pathwayLabels) };
   }
-  if (!['save', 'hide', 'revert'].includes(request.action)) throw fail(400, 'Unknown edit action.');
-  if (revision !== active.revision) {
+  if (!['save', 'hide', 'revert', 'unhide'].includes(request.action)) throw fail(400, 'Unknown edit action.');
+  if (!unhide && revision !== active.revision) {
     leases.delete(file);
     throw fail(409, 'The YAML changed during editing. Reopen editing to review the latest version.');
   }
   const editorial = { ...record.editorial };
   let undo;
-  if (request.action === 'hide') {
+  if (unhide) {
+    delete editorial.hiddenReason;
+  } else if (request.action === 'hide') {
     const reason = typeof request.reason === 'string' ? request.reason.trim() : '';
     if (!reason || reason.length > 1600) throw fail(400, 'Enter a reason of up to 1,600 characters.');
     editorial.hiddenReason = reason;

@@ -11,6 +11,9 @@
 .inline-field:hover, .inline-field:focus-visible { text-decoration: underline dotted; text-underline-offset: 3px; }
 .programme-actions form { width: 100%; }
 .programme-actions form button + button { margin-inline-start: 8px; }
+.programme-title-row,.programme-further-details summary .programme-title-row { display:inline-flex; align-items:baseline; gap:8px; margin:0; color:inherit; font:inherit; }
+.hide-programme-icon { display:inline-grid; flex:none; align-self:center; place-items:center; width:30px; height:30px; padding:0; color:#772e2d; background:#fbefee; border:1px solid #e5c1bf; border-radius:6px; }
+@media (pointer:coarse) { .hide-programme-icon { width:44px; height:44px; } }
 
 
 .admissions-overview {
@@ -22,8 +25,8 @@
 }
 .admissions-overview header,.admissions-overview p { margin:0; line-height:inherit; }
 .admissions-overview .overview-programme-head h3 { margin:3px 0; font-size:clamp(21px,3.5vw,31px); font-weight:650; }
-.overview-programme-head button { color:inherit; background:none; border:0; padding:0; font:inherit; text-align:left; }
-.overview-programme-head button:hover { text-decoration:underline; }
+.overview-programme-head h3 button { color:inherit; background:none; border:0; padding:0; font:inherit; text-align:left; }
+.overview-programme-head h3 button:hover { text-decoration:underline; }
 .admissions-overview .muted,.overview-requirements dt { color:var(--overview-quiet); font-size:13px; }
 .overview-block { border:1px solid var(--overview-line); border-radius:9px; padding:14px; margin-top:12px; min-width:0; }
 .overview-section-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 24px; }
@@ -90,3 +93,27 @@
   .overview-timeline li:not(:last-child)::after { top:9px; bottom:-5px; left:4px; right:auto; height:auto; width:2px; }
 }
 @media (pointer:coarse) { .overview-add { width:44px; height:44px; } }
+
+.university-sidebar { min-width:0; }
+.hidden-programmes { margin-top:12px; padding:12px 16px; border-color:#e5c1bf; border-radius:12px; background:#fbefee; color:#772e2d; font-size:.875rem; }
+.hidden-programmes summary { font-weight:600; }
+.hidden-programmes p { margin:6px 0; color:#754c4a; }
+.hidden-countries { display:grid; gap:8px; margin-top:8px; }
+.hidden-country,.hidden-university { padding:0; border:1px solid #e5c1bf; border-radius:7px; color:inherit; }
+.hidden-country { background:#f7e3e2; }
+.hidden-university { background:#f9e9e8; margin:0 7px 7px; }
+.hidden-country > summary,.hidden-university > summary { display:flex; align-items:baseline; gap:6px; padding:6px 8px; }
+.hidden-country > summary::before,.hidden-university > summary::before { content:"\25b8"; flex:0 0 .75em; }
+.hidden-country[open] > summary::before,.hidden-university[open] > summary::before { content:"\25be"; }
+.hidden-programmes summary span { color:inherit; margin:0; }
+.hidden-programmes summary .hidden-count { margin-inline-start:auto; text-align:right; font-weight:500; }
+.hidden-university > p { padding:0 8px; font-size:.8rem; }
+.hidden-programme-list { list-style:none; display:grid; gap:4px; margin:0; padding:0 7px 7px; }
+.hidden-programme-list li { background:#fff3f2; border-radius:4px; padding:5px 7px; overflow-wrap:anywhere; }
+
+.hidden-programme-list li { padding:0; }
+.hidden-programme-list button { display:block; width:100%; padding:5px 7px; border:1px solid transparent; border-radius:4px; background:transparent; color:inherit; overflow-wrap:anywhere; }
+.hidden-programme-list button:hover,.hidden-programme-list button[aria-pressed=true] { background:#f7d9d7; border-color:#e5c1bf; }
+.hidden-view-status { color:#772e2d; }
+section.hidden-view-status { background:#fbefee; border:1px solid #e5c1bf; border-radius:8px; padding:10px 12px; overflow-wrap:anywhere; }
+section.hidden-view-status p { margin:5px 0 0; white-space:pre-wrap; }

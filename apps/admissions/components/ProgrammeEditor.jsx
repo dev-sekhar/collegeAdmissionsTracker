@@ -3,15 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { editableFields } from '../lib/editorial.mjs';
 
-async function editRequest(id, action, payload = {}, keepalive = false) {
-  const response = await fetch('/api/programme-editor', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ id, action, ...payload }), keepalive,
-  });
-  const result = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(result.error || 'Shared editing is unavailable.');
-  return result;
-}
+import ProgrammeVisibilityButton from './ProgrammeVisibilityButton';
+import { editRequest } from '../lib/edit-request.mjs';
 
 export default function ProgrammeEditor({ course, pathwayLabels, editable, overviewVisible, onStatus, children }) {
   const router = useRouter();
@@ -141,7 +134,13 @@ export default function ProgrammeEditor({ course, pathwayLabels, editable, overv
     setError('');
   }
 
-  const actions = editable && <div className="review-controls programme-actions">
+  const hideControl = editable && !hiding &&
+    <ProgrammeVisibilityButton disabled={pending} onClick={() => {
+      if (lease) setHiding(true);
+      else perform('acquire');
+    }}/>;
+
+  const actions = editable && (hiding || undo || error) && <div className="review-controls programme-actions">
     {hiding ? <form onSubmit={event => { event.preventDefault(); perform('hide'); }}>
       <label>Reason for hiding<textarea autoFocus className="inline-value" required maxLength={1600}
         value={reason} readOnly={pending} onChange={event => setReason(event.target.value)}/></label>
@@ -149,7 +148,7 @@ export default function ProgrammeEditor({ course, pathwayLabels, editable, overv
       <button type="button" disabled={pending} onClick={cancel}>Cancel</button>
     </form> : <>
       {undo && <button type="button" disabled={pending || Boolean(lease)} onClick={() => perform('revert')}>Revert last change</button>}
-      <button type="button" disabled={pending} onClick={() => lease ? setHiding(true) : perform('acquire')}>Hide programme</button>
+
     </>}
     {error && <p role="status">{error}</p>}
   </div>;
@@ -159,5 +158,5 @@ export default function ProgrammeEditor({ course, pathwayLabels, editable, overv
     begin: () => perform('acquire', 'overview'),
     save: value => perform('save', 'overview', JSON.stringify(value)),
     cancel,
-  } : null);
+  } : null, hideControl);
 }

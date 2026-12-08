@@ -39,4 +39,16 @@ export function filterCourses(courses, filters, combinations=false) {
 export function displayValue(value) {
   return typeof value!=='string'||!value.trim()||/^(not verified|not confirmed|not inspected|not extracted|not listed|not stated|not available|not provided)\.?$/i.test(value.trim()) ? 'To be verified' : value;
 }
+export const countLabel = (count, singular, plural = singular + 's') => count + ' ' + (count === 1 ? singular : plural);
+
+export function groupByCountry(courses) {
+  const countries = new Map();
+  for (const course of courses) {
+    if (!countries.has(course.country)) countries.set(course.country, new Map());
+    const universities = countries.get(course.country);
+    if (!universities.has(course.u)) universities.set(course.u, { country:course.country, name:course.u, courses:[] });
+    universities.get(course.u).courses.push(course);
+  }
+  return countries;
+}
 export const fieldKey = (course,key) => course.u+'|'+course.n+'|'+key;

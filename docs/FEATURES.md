@@ -121,7 +121,7 @@ Manual review at http://127.0.0.1:4180/ then compare an original Australian or C
 - Open **All programmes** and choose a university. In **Overview** or **Further details**, click a value to edit it in place. Other values stay in reading mode until selected. The university and programme names are fixed.
 - A single preview server allows only one editor per university YAML file. Other editors see a lock message, including when selecting another programme in the same file. Saving, cancelling or leaving releases the lock. An abandoned lock expires within five minutes.
 - Saved entries are stored as editorial overrides in the existing programme YAML record. Reload the preview in another browser to see them.
-- **Hide programme** is available in both tabs and requires a reason. The programme is excluded from summaries and lists, and its YAML record is retained with the reason.
+- The crossed-out eye beside the programme name opens **Hide programme** in both tabs and requires a reason. The programme is excluded from summaries and lists, and its YAML record is retained with the reason.
 - The no-login editor is available on the loopback preview only. To run it, set `ADMISSIONS_YAML_EDITOR=1` before starting the Next app. Use `ADMISSIONS_YAML_ROOT` to point to a separate copy of the data for testing. The hosted app reads the YAML included in its build.
 
 - When several admission stages share the same missing-date placeholder, Further details shows one expandable message per intake and applicant route. Open it to view or edit the stages.
@@ -135,3 +135,8 @@ Manual review at http://127.0.0.1:4180/ then compare an original Australian or C
 - Use **+** to add a curriculum, intake, milestone, prerequisite or application step. Click displayed text to edit it. Drag the grips to reorder dates or steps.
 - Overview changes use the existing YAML edit lock and can be reverted. For Adelaide's Advanced Analysis programme, the Indian citizen route includes the official authorised-agent directory.
 - The hosted site displays the Overview from its build data. Editing uses the writable local preview.
+
+- The local editing preview has a collapsed **View hidden universities and programmes** section under the university list. A university is marked fully hidden once every listed programme is hidden. Hidden entries stay out of standard browse and summary views.
+- Country badges count visible universities, university badges count visible programmes, and the page totals use the same filtered results.
+
+- Select a hidden programme to review its Overview or Further details. The saved reason for hiding appears above both tabs. Use the eye beside its name to return it to the main catalogue with its saved edits.
