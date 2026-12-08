@@ -27,8 +27,9 @@ export function validOverview(value) {
     return keys(model, ['routes', 'intakes', 'scopes']) && list(model.routes, option) && list(model.intakes, option) &&
       Array.isArray(model.scopes) && model.scopes.length <= 60 &&
       new Set(model.scopes.map(scope => JSON.stringify([scope?.route, scope?.intake]))).size === model.scopes.length &&
-      model.scopes.every(scope => keys(scope, ['route', 'intake', 'dates', 'prerequisites', 'steps']) &&
+      model.scopes.every(scope => keys(scope, ['route', 'intake', 'dates', 'prerequisites', 'steps', 'prerequisiteSourceUrl']) &&
         id(scope.route) && id(scope.intake) &&
+        validSource(scope.prerequisiteSourceUrl) &&
         ['dates', 'prerequisites', 'steps'].every(key => scope[key] === undefined || list(scope[key], row)));
   } catch {
     return false;
