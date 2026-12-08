@@ -94,6 +94,12 @@ for (const programme of yaml.programs.filter(p => p.degree === 'Bachelor’s')) 
     }
   }
   course.relatedLinks = [...(course.relatedLinks ?? []), ...links];
+  if (programme.id === 'programme-3') {
+    course.summary.start = summaryDates.opening.join('; ') || course.summary.start;
+    course.summary.end = (details?.requirements.find(item => item.label === 'Application deadline (summary)')?.text) || course.summary.end;
+    course.summary.links = [...course.summary.links, ...links.map(({ label, url }) => [label, url])]
+      .filter((item,index,all) => all.findIndex(other => other[1] === item[1]) === index);
+  }
   if (!existing) {
     course.summary.start = summaryDates.opening.join('; ') || course.summary.start;
     course.summary.end = summaryDates.application.join('; ') || course.summary.end;

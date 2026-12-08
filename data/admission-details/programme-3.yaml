@@ -34,22 +34,28 @@ requirements:
     status: needs-review
     sourceIds: []
   - label: Application opening (summary)
-    text: Generally 2 years before classes; exact date To be verified
-    status: needs-review
-    sourceIds: []
+    text: Generally two years before the semester starts. Confirm availability in
+      the course portal.
+    status: extracted
+    sourceIds:
+      - calendar
   - label: Application deadline (summary)
     text: 1 Dec 2026 (Semester 1); 29 May 2027 (Semester 2), standard direct dates;
-      may close earlier
-    status: needs-review
-    sourceIds: []
+      may close earlier.
+    status: extracted
+    sourceIds:
+      - calendar
   - label: Teaching starts
     text: February / August 2027
-    status: needs-review
-    sourceIds: []
+    status: extracted
+    sourceIds:
+      - international-guide
   - label: Application closing dates
-    text: Not verified from the course page or admission guide
-    status: needs-review
-    sourceIds: []
+    text: Standard direct dates are 1 December 2026 for February 2027 and 29 May
+      2027 for August 2027. Confirm course availability.
+    status: extracted
+    sourceIds:
+      - calendar
   - label: Application options available
     text: Sydney Student currently lists Semester 1 and Semester 2 for 2027 and 2028
       at Camperdown/Darlington. Checked 1 December 2026; availability may
@@ -64,12 +70,13 @@ requirements:
     status: needs-review
     sourceIds: []
   - label: Application route
-    text: Domestic applicants apply through UAC. International students currently
-      completing Australian Year 12 (in Australia or overseas), or IB in
-      Australia, also apply through UAC. Other international applicants use the
-      appropriate Sydney Student route.
-    status: needs-review
-    sourceIds: []
+    text: International students completing the IB Diploma in India can apply
+      directly through Sydney Student or via an authorised agent. Sydney directs
+      students currently taking the IB in Australia or Australian Year 12 to
+      UAC.
+    status: extracted
+    sourceIds:
+      - international-apply
   - label: International applicant category
     text: Separate routes are provided for applicants exempt and not exempt from the
       Australian Government enrolment limit. A new international student
@@ -84,21 +91,35 @@ requirements:
     status: needs-review
     sourceIds: []
   - label: Application deadline
-    text: Not extracted
-    status: needs-review
-    sourceIds: []
+    text: The published direct undergraduate cutoffs are 1 December 2026 and 29 May
+      2027 for the February and August 2027 intakes respectively. Courses can
+      close early.
+    status: extracted
+    sourceIds:
+      - calendar
   - label: Admissions tests
-    text: To be verified
-    status: needs-review
-    sourceIds: []
+    text: No separate entrance examination is listed for standard entry in the
+      reviewed Bachelor of Economics admission rules. English-language
+      requirements still apply.
+    status: extracted
+    sourceIds:
+      - entry-resolutions
+      - international-guide
   - label: Mathematics
-    text: To be verified
-    status: needs-review
-    sourceIds: []
+    text: Sydney assumes knowledge equivalent to NSW HSC Mathematics Advanced Band
+      4. Its published IB HL/SL prerequisite grades apply to IB completed in
+      Australia. Sydney recommends ECON1003 for students without the assumed
+      knowledge.
+    status: extracted
+    sourceIds:
+      - economics-handbook
+      - maths-policy
   - label: English
-    text: IELTS 7.0 overall; minimum 6.0 in each component
-    status: needs-review
-    sourceIds: []
+    text: IELTS Academic 7.0 overall and 6.0 in each component, where a test is
+      needed.
+    status: extracted
+    sourceIds:
+      - international-guide
   - label: India · CBSE
     text: 87 — indicative 2027 guide score; score calculation rules apply
     status: needs-review
@@ -108,10 +129,11 @@ requirements:
     status: needs-review
     sourceIds: []
   - label: Minimum IBDP score
-    text: 31 — indicative IB Diploma entry score in the 2027 international admission
-      guide; other admission criteria and places apply.
-    status: needs-review
-    sourceIds: []
+    text: 31 / 45, indicative for 2027. Meeting the guide score does not guarantee
+      an offer.
+    status: extracted
+    sourceIds:
+      - international-guide
   - label: Scholarships
     text: To be verified
     status: needs-review
@@ -127,6 +149,29 @@ requirements:
       Eligibility and required evidence must be checked.
     status: needs-review
     sourceIds: []
+  - label: Teaching starts (February 2027)
+    text: 2027-02-22
+    status: extracted
+    sourceIds:
+      - calendar
+  - label: Teaching starts (August 2027)
+    text: 2027-08-02
+    status: extracted
+    sourceIds:
+      - calendar
+  - label: Predicted grades
+    text: Acceptance of predicted IB grades for this programme and route is
+      unconfirmed. Ask Sydney before relying on predicted results.
+    status: needs-review
+    sourceIds:
+      - international-apply
+  - label: Final IB results
+    text: No fixed final-IB-results deadline for this route was confirmed. If you
+      receive a conditional offer, follow the evidence requirements in the offer
+      letter.
+    status: needs-review
+    sourceIds:
+      - conditional-offers
 sources:
   - id: programme-page
     url: https://www.sydney.edu.au/courses/courses/uc/bachelor-of-economics.html
@@ -135,3 +180,60 @@ sources:
     updatedAt: null
     applicability: Bachelor of Economics
     passage: Programme page recorded in the original explorer research.
+  - id: calendar
+    url: https://www.sydney.edu.au/study/applying/application-dates.html
+    linkedFrom: null
+    checkedAt: 2026-12-08
+    updatedAt: null
+    applicability: Bachelor of Economics, 2027 international admissions
+    passage: Standard 2027 coursework calendar and international direct
+      undergraduate deadline rules.
+  - id: international-guide
+    url: https://www.sydney.edu.au/dam/corporate/documents/study/how-to-apply/international-admission-guide.pdf
+    linkedFrom: null
+    checkedAt: 2026-12-08
+    updatedAt: null
+    applicability: Bachelor of Economics, 2027 international admissions
+    passage: The Bachelor of Economics entry lists February and August commencement,
+      an indicative IB Diploma score of 31, and English entry scores.
+  - id: economics-handbook
+    url: https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/economics.html
+    linkedFrom: null
+    checkedAt: 2026-12-08
+    updatedAt: null
+    applicability: Bachelor of Economics, 2027 international admissions
+    passage: The Bachelor of Economics handbook states assumed mathematics knowledge
+      and suggests ECON1003 for students without it.
+  - id: maths-policy
+    url: https://www.sydney.edu.au/study/applying/how-to-apply/undergraduate/mathematics-prerequisite.html
+    linkedFrom: null
+    checkedAt: 2026-12-08
+    updatedAt: null
+    applicability: Bachelor of Economics, 2027 international admissions
+    passage: The IB subject and grade prerequisite table applies to students taking
+      the IB in Australia.
+  - id: entry-resolutions
+    url: https://www.sydney.edu.au/handbooks/2027/arts/undergraduate/coursework/economics/course-resolutions.html
+    linkedFrom: null
+    checkedAt: 2026-12-08
+    updatedAt: null
+    applicability: Bachelor of Economics, 2027 international admissions
+    passage: The admissions section describes admission on recognised secondary or
+      other eligible qualifications.
+  - id: international-apply
+    url: https://www.sydney.edu.au/study/applying/how-to-apply/international-students.html
+    linkedFrom: null
+    checkedAt: 2026-12-08
+    updatedAt: null
+    applicability: Bachelor of Economics, 2027 international admissions
+    passage: Applicants using overseas qualifications can generally apply directly
+      or via an authorised agent. The guide describes application documents and
+      conditional offers.
+  - id: conditional-offers
+    url: https://www.sydney.edu.au/study/applying/accepting-your-offer.html
+    linkedFrom: null
+    checkedAt: 2026-12-08
+    updatedAt: null
+    applicability: Bachelor of Economics, 2027 international admissions
+    passage: Applicants with conditional offers must provide evidence requested in
+      the offer letter.

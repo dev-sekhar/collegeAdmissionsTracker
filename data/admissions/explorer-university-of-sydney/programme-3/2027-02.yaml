@@ -1,0 +1,67 @@
+programId: programme-3
+dataType: real
+cycle: 2027
+intake:
+  month: 2
+  year: 2027
+sources:
+  - id: application-dates
+    url: https://www.sydney.edu.au/study/applying/application-dates.html
+    checkedAt: 2026-12-08
+    passage: Sydney lists a general opening rule of two years before the semester
+      start, and standard closing dates for direct international undergraduate
+      applications. Course dates can vary, and applications may close when
+      capacity is reached.
+routes:
+  - id: ibdp-india-direct
+    label: International direct applicants completing the IB Diploma in India
+    stages:
+      - type: opening
+        status: verified
+        deadline:
+          kind: relative
+          rule: Generally two years before teaching starts
+        wording: Sydney publishes a general opening rule. Check the programme portal for
+          availability.
+        sourceIds:
+          - application-dates
+      - type: application
+        status: verified
+        deadline:
+          kind: date
+          date: 2026-12-01
+        wording: Standard direct international undergraduate cutoff for Semester 1.
+          Confirm availability on the programme page because applications can
+          close earlier.
+        sourceIds:
+          - application-dates
+      - type: documents
+        status: not-verified
+        deadline: null
+        wording: No programme-specific date was verified for this applicant route.
+        sourceIds: []
+      - type: tests
+        status: not-verified
+        deadline: null
+        wording: No programme-specific date was verified for this applicant route.
+        sourceIds: []
+      - type: interview
+        status: not-verified
+        deadline: null
+        wording: No programme-specific date was verified for this applicant route.
+        sourceIds: []
+      - type: acceptance
+        status: not-verified
+        deadline: null
+        wording: No programme-specific date was verified for this applicant route.
+        sourceIds: []
+      - type: deposit
+        status: not-verified
+        deadline: null
+        wording: No programme-specific date was verified for this applicant route.
+        sourceIds: []
+      - type: enrolment
+        status: not-verified
+        deadline: null
+        wording: No programme-specific date was verified for this applicant route.
+        sourceIds: []
