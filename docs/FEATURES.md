@@ -143,3 +143,5 @@ Manual review at http://127.0.0.1:4180/ then compare an original Australian or C
 - Hidden countries and universities start collapsed. **Collapse all hidden programmes** closes the hidden groups and the selected programme's details.
 
 - In **All programmes** and **Economics combinations**, Overview starts with the programme cards collapsed. Select a programme name to open that card, or use **Expand all programmes** to open the displayed cards together. **Collapse all programmes** returns them to titles.
+
+- Each expanded programme card has its own **Overview** and **Further details** tabs. Switching tabs affects only that card, including when viewing a hidden programme.

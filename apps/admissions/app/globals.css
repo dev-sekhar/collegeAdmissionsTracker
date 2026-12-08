@@ -125,6 +125,10 @@ section.hidden-view-status p { margin:5px 0 0; white-space:pre-wrap; }
 .programme-disclosure { display:inline-flex; align-items:baseline; gap:7px; padding:0; border:0; background:none; color:inherit; font:inherit; overflow-wrap:anywhere; }
 .programme-disclosure::before { content:"\25b8"; flex:none; font-size:.75em; color:#236259; }
 .programme-disclosure[aria-expanded=true]::before { content:"\25be"; }
-.programme-further-details summary:has(.programme-disclosure) { display:block; }
-.programme-further-details summary:has(.programme-disclosure)::-webkit-details-marker { display:none; }
 .programme-collapsed .programme-actions { margin:8px 0 0; }
+
+.programme-tabs { display:flex; gap:16px; margin:12px 0; border-bottom:1px solid #d4e2dc; }
+.programme-tabs [role=tab] { appearance:none; border:0; border-bottom:2px solid transparent; background:none;
+  color:#51696b; padding:6px 2px; margin-bottom:-1px; font-size:.875rem; font-weight:550; }
+.programme-tabs [role=tab][aria-selected=true] { color:#19554e; border-bottom-color:#236259; font-weight:700; }
+.programme-tabs [role=tab]:hover { color:#19554e; }

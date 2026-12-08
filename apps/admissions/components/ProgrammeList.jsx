@@ -3,12 +3,13 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import ProgrammeDetails from './ProgrammeDetails';
 import ProgrammeEditor from './ProgrammeEditor';
 import ProgrammeOverview from './ProgrammeOverview';
+import ProgrammeTabs from './ProgrammeTabs';
 
-export default function ProgrammeList({ programmes, sectionTitles, pathwayLabels, editable, view, onStatus }) {
+export default function ProgrammeList({ programmes, sectionTitles, pathwayLabels, editable, onStatus }) {
   const [expandedOverrides,setExpandedOverrides] = useState(() => new Map());
   const list = useRef(null);
   const focusAfterToggle = useRef(null);
-  const isExpanded = id => expandedOverrides.get(id) ?? view !== 'overview';
+  const isExpanded = id => expandedOverrides.get(id) ?? false;
   const anyExpanded = programmes.some(course => isExpanded(course.id));
   const anyCollapsed = programmes.some(course => !isExpanded(course.id));
 
@@ -40,8 +41,9 @@ export default function ProgrammeList({ programmes, sectionTitles, pathwayLabels
     <div className="programmes" ref={list}>{programmes.map(course => {
       const expanded = isExpanded(course.id);
       const collapse = () => toggleCard(course.id,true);
-      return <ProgrammeEditor key={course.id} course={course} pathwayLabels={pathwayLabels} editable={editable}
-        overviewVisible={view === 'overview'} cardExpanded={expanded} onStatus={onStatus}>
+      return <ProgrammeTabs key={course.id} programme={course.n}>{({active,navigation,panel}) =>
+      <ProgrammeEditor course={course} pathwayLabels={pathwayLabels} editable={editable}
+        overviewVisible={active === 'overview'} cardExpanded={expanded} onStatus={onStatus}>
         {(field, actions, editor, hideControl) => !expanded
           ? <article className="programme-overview programme-collapsed">
             <div className="programme-title-row">
@@ -51,12 +53,13 @@ export default function ProgrammeList({ programmes, sectionTitles, pathwayLabels
             </div>
             {actions}
           </article>
-          : view === 'overview'
+          : active === 'overview'
             ? <ProgrammeOverview course={course} editor={editor} actions={actions} hideControl={hideControl}
-              onCollapse={collapse}/>
+              onCollapse={collapse} navigation={navigation} panel={panel}/>
             : <ProgrammeDetails course={course} sectionTitles={sectionTitles} field={field} actions={actions}
-              hideControl={hideControl} onCollapse={collapse}/>}
-      </ProgrammeEditor>;
+              hideControl={hideControl} onCollapse={collapse} navigation={navigation} panel={panel}/>}
+      </ProgrammeEditor>
+      }</ProgrammeTabs>;
     })}</div>
   </>;
 }
