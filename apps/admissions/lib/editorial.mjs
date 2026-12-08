@@ -17,6 +17,7 @@ export function editableFields(course, pathwayLabels) {
     sources: sourceLinks(course).map(({ label, url }) => `${label} | ${url}`).join('\n'),
   };
   return Object.fromEntries([
+    ...(course.overview ? [['overview', course.overviewEdit ?? '']] : []),
     ...metadataFields.map(([key]) => [key, values[key] ?? '']),
     ...course.groups.slice(0, 4).flatMap((rows, section) =>
       rows.map(([label, value], index) => [detailKey(section, index, label), String(value ?? '')])),
@@ -64,6 +65,7 @@ export function applyEditorial(course, editorial, pathwayLabels) {
   for (const key of ['start', 'end', 'ib']) {
     if (Object.hasOwn(fields, key)) updated.summary[key] = fields[key];
   }
+  if (fields.overview) updated.overviewEdit = fields.overview;
   updated.groups = course.groups.map((rows, section) => rows.map(([label, value, source], index) =>
     [label, fields[detailKey(section, index, label)] ?? value, source]));
   return updated;
