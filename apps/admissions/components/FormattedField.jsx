@@ -32,7 +32,7 @@ export function FormattedValue({ value, label, onEdit, disabled }) {
   </div>;
 }
 
-export default function FormattedFieldEditor({ value, label, limit, onSave, onCancel, disabled }) {
+export default function FormattedFieldEditor({ value, label, limit, onSave, onCancel, onDraftChange, disabled }) {
   const id = useId();
   const root = useRef(null);
   const [draft,setDraft] = useState(() => readField(value));
@@ -44,14 +44,26 @@ export default function FormattedFieldEditor({ value, label, limit, onSave, onCa
   const pasteInvalid = useRef(false);
 
   useEffect(() => {
-    root.current?.querySelector('textarea, input:not([type=radio])')?.focus();
+    if (!onDraftChange) root.current?.querySelector('textarea, input:not([type=radio])')?.focus();
   }, []);
 
+  function serialise(data) {
+    if (data.format !== 'table') return saveField(data);
+    return saveField({ ...data, rows:data.rows.filter(row=>row.some(cell=>cell.trim())) });
+  }
   function update(next) {
     changed.current = true;
     latest.current = next;
     setDraft(next);
     setError('');
+    if (onDraftChange) {
+      const encoded = serialise(next);
+      const problem = next.format === 'table' && next.headers.some(header => !header.trim())
+        ? 'Enter a name for every table column.'
+        : encoded.length > limit ? 'This field exceeds the maximum length of ' + limit + ' characters.' : '';
+      setError(problem);
+      onDraftChange(problem ? null : encoded);
+    }
   }
   function choose(format) {
     setPaste('');
@@ -72,7 +84,7 @@ export default function FormattedFieldEditor({ value, label, limit, onSave, onCa
       root.current?.querySelector('.format-table-headers input')?.focus();
       return;
     }
-    const next = saveField(data.format === 'table' ? { ...data, rows:data.rows.filter(row=>row.some(cell=>cell.trim())) } : data);
+    const next = serialise(data);
     if (next.length > limit) {
       setError('This field exceeds the maximum length of ' + limit + ' characters.');
       root.current?.querySelector('textarea, input:not([type=radio])')?.focus();
@@ -88,12 +100,15 @@ export default function FormattedFieldEditor({ value, label, limit, onSave, onCa
     const parsed = parseMarkdownTable(value);
     pasteInvalid.current = Boolean(value.trim() && !parsed);
     if (parsed) update(parsed);
-    else if (pasteInvalid.current) setError('Paste a Markdown table with a header and separator row.');
+    else if (pasteInvalid.current) {
+      setError('Paste a Markdown table with a header and separator row.');
+      onDraftChange?.(null);
+    } else if (onDraftChange) update(latest.current);
     else setError('');
   }
 
   return <div className="formatted-field-editor" ref={root} role="group" aria-label={'Format ' + label}
-    onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) finish(); }}
+    onBlur={event => { if (!onDraftChange && !event.currentTarget.contains(event.relatedTarget)) finish(); }}
     onKeyDown={event => { if (event.key === 'Escape' && !finishing.current) { event.preventDefault(); onCancel(); } }}>
     <fieldset disabled={disabled}>
       <legend>Display as</legend>

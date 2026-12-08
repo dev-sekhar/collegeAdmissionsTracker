@@ -46,11 +46,14 @@ function SectionIcon({ section }) {
 function NewEntry({ section, onSave, onCancel, busy }) {
   const option = section === 'routes' || section === 'intakes';
   const date = section === 'dates';
+  const formatted = section === 'prerequisites' || section === 'steps';
+  const [details,setDetails] = useState('');
   return <form className="overview-add-form" onSubmit={event => {
     event.preventDefault();
     const values = new FormData(event.currentTarget);
     const title = String(values.get('title') ?? '').trim();
-    const value = String(values.get('value') ?? '').trim();
+    if (formatted && details === null) return;
+    const value = formatted ? details : String(values.get('value') ?? '').trim();
     if ((section === 'intakes' ? !value : !title) || (date && !value)) return;
     onSave(title, value);
   }}>
@@ -58,8 +61,10 @@ function NewEntry({ section, onSave, onCancel, busy }) {
     <label>{({ routes:'Curriculum', intakes:'University label (optional)', dates:'Milestone', prerequisites:'Requirement', steps:'Step' })[section]}
       <input autoFocus={section !== 'intakes'} name="title" maxLength={option ? 60 : 160} required={section !== 'intakes'}/>
     </label>
-    {!option && <label>{date ? 'Date' : 'Details'}<input type={date ? 'date' : 'text'} name="value" maxLength={1600} required={date}/></label>}
-    <div className="review-controls"><button type="submit" disabled={busy}>Add</button><button type="button" disabled={busy} onClick={onCancel}>Cancel</button></div>
+    {date && <label>Date<input type="date" name="value" required/></label>}
+    {formatted && <FormattedFieldEditor value="" label="Details" limit={1600} disabled={busy}
+      onDraftChange={setDetails} onCancel={onCancel}/>}
+    <div className="review-controls"><button type="submit" disabled={busy || details === null}>Add</button><button type="button" disabled={busy} onClick={onCancel}>Cancel</button></div>
   </form>;
 }
 
