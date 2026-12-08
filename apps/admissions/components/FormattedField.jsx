@@ -2,6 +2,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { fieldAs, parseMarkdownTable, readField, saveField } from '../lib/field-format.mjs';
 
+import { validLink } from '../lib/editorial.mjs';
+
 const formats = [['text','Text'],['list','Bulleted list'],['table','Table']];
 
 function emphasis(value) {
@@ -32,10 +34,11 @@ export function FormattedValue({ value, label, onEdit, disabled }) {
   </div>;
 }
 
-export default function FormattedFieldEditor({ value, label, limit, onSave, onCancel, onDraftChange, disabled }) {
+export default function FormattedFieldEditor({ value, label, limit, onSave, onCancel, onDraftChange, sourceUrl, disabled }) {
   const id = useId();
   const root = useRef(null);
   const [draft,setDraft] = useState(() => readField(value));
+  const [link,setLink] = useState(sourceUrl ?? '');
   const [paste,setPaste] = useState('');
   const [error,setError] = useState('');
   const changed = useRef(false);
@@ -77,21 +80,26 @@ export default function FormattedFieldEditor({ value, label, limit, onSave, onCa
       root.current?.querySelector('[data-markdown-paste]')?.focus();
       return;
     }
-    if (!changed.current) { onCancel(); return; }
+    if (link.trim() && !validLink(link.trim())) {
+      setError('Enter a valid HTTP or HTTPS source URL.');
+      root.current?.querySelector('input[type=url]')?.focus();
+      return;
+    }
+    if (!changed.current && link.trim() === (sourceUrl ?? '')) { onCancel(); return; }
     const data = latest.current;
     if (data.format === 'table' && data.headers.some(header => !header.trim())) {
       setError('Enter a name for every table column.');
       root.current?.querySelector('.format-table-headers input')?.focus();
       return;
     }
-    const next = serialise(data);
+    const next = changed.current ? serialise(data) : value;
     if (next.length > limit) {
       setError('This field exceeds the maximum length of ' + limit + ' characters.');
       root.current?.querySelector('textarea, input:not([type=radio])')?.focus();
       return;
     }
     finishing.current = true;
-    try { await onSave(next); }
+    try { await onSave(next,link.trim()); }
     finally { finishing.current = false; }
   }
   function updateTable(updateData) { update(updateData(latest.current)); }
@@ -146,6 +154,11 @@ export default function FormattedFieldEditor({ value, label, limit, onSave, onCa
             ? { format:'list', items:event.target.value.split('\n') }
             : { format:'text', text:event.target.value })}/>
       </label>}
+      {sourceUrl !== undefined && <label>Source URL (optional)<input type="url" value={link} maxLength={2000}
+        placeholder="https://university.edu/guide.pdf#page=12" onChange={event => {
+          setLink(event.target.value);
+          setError('');
+        }}/></label>}
       <div className="field-format-preview" aria-label="Preview"><strong>Preview</strong><FieldContent data={draft}/></div>
       {error && <p role="alert">{error}</p>}
     </fieldset>
