@@ -1,6 +1,7 @@
 import { createHash, createHmac, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { lstatSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { validOverview, overviewLimit } from './overview-schema.mjs';
 import { parseDocument } from 'yaml';
 import { applyEditorial, editableFields, parseSources, validLink } from './editorial.mjs';
 
@@ -93,7 +94,7 @@ export function editProgramme(catalogue, request) {
     const { key, value, previous, signature } = request.undo ?? {};
     const allowed = editableFields(course, catalogue.pathwayLabels);
     if (!Object.hasOwn(allowed, key) || typeof value !== 'string' ||
-      (previous !== null && (typeof previous !== 'string' || previous.length > 4000))) {
+      (previous !== null && (typeof previous !== 'string' || previous.length > (key === 'overview' ? overviewLimit : 4000)))) {
       throw fail(400, 'Invalid change to revert.');
     }
     if (typeof signature !== 'string' || !/^[0-9a-f]{64}$/.test(signature) ||
@@ -109,7 +110,8 @@ export function editProgramme(catalogue, request) {
     const fields = request.fields;
     if (!fields || Array.isArray(fields) || typeof fields !== 'object') throw fail(400, 'Invalid details.');
     for (const [key, value] of Object.entries(fields)) {
-      if (!Object.hasOwn(allowed, key) || typeof value !== 'string' || value.length > 4000) throw fail(400, 'Invalid detail field.');
+      if (!Object.hasOwn(allowed, key) || typeof value !== 'string' || value.length > (key === 'overview' ? overviewLimit : 4000)) throw fail(400, 'Invalid detail field.');
+      if (key === 'overview' && !validOverview(value)) throw fail(400, 'Invalid programme overview.');
       if (key === 'official' && !validLink(value)) throw fail(400, 'Enter an HTTP or HTTPS programme URL.');
       if (key === 'pathway' && !catalogue.pathwayLabels.includes(value)) throw fail(400, 'Choose a listed pathway.');
       if (key === 'country' && !value.trim()) throw fail(400, 'Enter a country of study.');

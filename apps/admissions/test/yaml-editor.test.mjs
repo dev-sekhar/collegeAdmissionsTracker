@@ -22,7 +22,7 @@ test('shared YAML lock, durable edits and hiding preserve both programme records
       courses: ['first', 'second'].map(id => ({
         id, yamlProgrammeId: 'demo-' + id, yamlFile: 'test.yaml', country: 'Australia', u: 'Sample University',
         n: id, pathway: 0, subjects: ['Economics'], groups: [[], [], [], [], []],
-        summary: { links: [], end: 'To be verified' },
+        summary: { links: [], end: 'To be verified' }, overview: { routes: [], intakes: [], scopes: [] },
       })),
     };
     const edit = (id, action, payload) => editProgramme(catalogue, {id, action, ...payload});
@@ -41,6 +41,13 @@ test('shared YAML lock, durable edits and hiding preserve both programme records
     edit('first', 'save', {token: editAgain.token, fields: {end:'15 January 2028'}});
     assert.equal(currentCatalogue(catalogue).courses[0].summary.end, '15 January 2028');
     assert.equal(currentCatalogue(catalogue).courses[0].n, 'first');
+    const overviewLock = edit('first', 'acquire');
+    const overview = JSON.stringify({ routes:[{id:'ibdp',label:'IBDP'}], intakes:[], scopes:[] });
+    const overviewChange = edit('first', 'save', {token:overviewLock.token,fields:{overview}});
+    assert.equal(currentCatalogue(catalogue).courses[0].overviewEdit,overview);
+    const revertOverview = edit('first', 'acquire');
+    edit('first', 'revert', {token:revertOverview.token,undo:overviewChange.undo});
+    assert.equal(currentCatalogue(catalogue).courses[0].overviewEdit,undefined);
     const second = edit('second', 'acquire');
     assert.throws(() => edit('second', 'hide', {token:second.token, reason:'   '}), {status: 400});
     edit('second', 'hide', {token:second.token, reason:'Requires a completed degree'});

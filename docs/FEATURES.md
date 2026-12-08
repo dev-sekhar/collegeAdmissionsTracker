@@ -127,3 +127,11 @@ Manual review at http://127.0.0.1:4180/ then compare an original Australian or C
 - When several admission stages share the same missing-date placeholder, Further details shows one expandable message per intake and applicant route. Open it to view or edit the stages.
 
 - An inline change saves when you leave the field. Press Escape to discard the open edit, or use **Revert last change** to restore the previous saved value while the programme card stays open.
+
+## Programme admissions overview
+
+- The Overview groups key dates, prerequisites and application steps by applicant curriculum and intake. The intake chips use the university label when it is recorded.
+- Dates sit above the timeline and event labels below. Clicking a date opens the calendar in the editor. Dates entered by an editor display as dates without an unverified label.
+- Use **+** to add a curriculum, intake, milestone, prerequisite or application step. Click displayed text to edit it. Drag the grips to reorder dates or steps.
+- Overview changes use the existing YAML edit lock and can be reverted. For Adelaide's Advanced Analysis programme, the Indian citizen route includes the official authorised-agent directory.
+- The hosted site displays the Overview from its build data. Editing uses the writable local preview.

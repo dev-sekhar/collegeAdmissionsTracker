@@ -1,5 +1,6 @@
 import { readdir, readFile, writeFile, rename } from 'node:fs/promises';
 import { parseDocument } from 'yaml';
+import { buildOverview } from './build-overview.mjs';
 import { compileCatalogue, intakeLabel, statusLabels } from '../../../src/catalogue-model.js';
 
 const universityFiles = new Map();
@@ -71,6 +72,7 @@ for (const programme of yaml.programs.filter(p => p.degree === 'Bachelor’s')) 
   course.yamlProgrammeId = programme.id;
   course.yamlFile = universityFiles.get(programme.universityId);
   if (programme.editorial) course.editorial = programme.editorial;
+  course.overview = buildOverview(programme, details, cycles, course);
   sourceProgrammeIds.add(programme.id);
   if (existing && programme.id === existing.id) {
     Object.assign(course, { u: university.name, n: programme.name, country: university.country,

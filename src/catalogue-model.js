@@ -1,3 +1,5 @@
+import { validOverview } from '../apps/admissions/lib/overview-schema.mjs';
+
 export const stageTypes = [
   ['opening','Applications open'],['application','Submit application'],['documents','Supporting documents'],
   ['tests','Tests / scores'],['interview','Interview'],['acceptance','Accept offer'],['deposit','Pay deposit'],['enrolment','Enrolment'],
@@ -31,6 +33,7 @@ function validateEditorial(editorial) {
   requireThat(editorial.fields && typeof editorial.fields === 'object' && !Array.isArray(editorial.fields), 'editorial.fields: expected a mapping');
   const fields = ['country', 's', 'd', 'mode', 'pathway', 'subjects', 'crimPsychTogether', 'official', 'start', 'end', 'ib', 'sources'];
   for (const [key, value] of Object.entries(editorial.fields)) {
+    if (key === 'overview') { requireThat(validOverview(value), 'editorial.fields: invalid programme overview'); continue; }
     requireThat((fields.includes(key) || /^row:[0-3]:[0-9]+:.+$/u.test(key)) && typeof value === 'string' && value.length <= 4000, 'editorial.fields: invalid editable field');
   }
 }

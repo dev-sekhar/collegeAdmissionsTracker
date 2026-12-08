@@ -13,7 +13,7 @@ async function editRequest(id, action, payload = {}, keepalive = false) {
   return result;
 }
 
-export default function ProgrammeEditor({ course, pathwayLabels, editable, onStatus, children }) {
+export default function ProgrammeEditor({ course, pathwayLabels, editable, overviewVisible, onStatus, children }) {
   const router = useRouter();
   const [lease, setLease] = useState(null);
   const [draft, setDraft] = useState({});
@@ -41,7 +41,11 @@ export default function ProgrammeEditor({ course, pathwayLabels, editable, onSta
     };
   }, [course.id, token]);
 
-  async function perform(action, target) {
+  useEffect(() => {
+    if (!overviewVisible && activeField === 'overview' && !pending) cancel();
+  }, [overviewVisible, activeField, pending]);
+
+  async function perform(action, target, nextValue) {
     if (writing.current) return;
     writing.current = true;
     setPending(true);
@@ -53,11 +57,15 @@ export default function ProgrammeEditor({ course, pathwayLabels, editable, onSta
           await editRequest(course.id, 'release', { token: result.token }, true);
           return;
         }
+        if (target === 'overview' && result.values.overview !== (course.overviewEdit ?? '')) {
+          await editRequest(course.id, 'release', { token: result.token }, true);
+          throw new Error('The overview has changed. Review the latest version before editing.');
+        }
         setLease(result);
         setActiveField(target ?? null);
         setHiding(target === undefined);
         setDraft(result.values);
-        return;
+        return true;
       }
       if (action === 'revert') {
         const lock = await editRequest(course.id, 'acquire');
@@ -71,7 +79,7 @@ export default function ProgrammeEditor({ course, pathwayLabels, editable, onSta
         router.refresh();
         return;
       }
-      const value = draft[target];
+      const value = nextValue ?? draft[target];
       const unchanged = action === 'save' && value === lease.values[target];
       const fields = action === 'save' ? { [target]: value } : undefined;
       const result = await editRequest(course.id, unchanged ? 'release' : action, { token, fields, reason }, true);
@@ -81,6 +89,7 @@ export default function ProgrammeEditor({ course, pathwayLabels, editable, onSta
         onStatus(action === 'save' ? 'Change saved to YAML.' : 'Programme hidden from the catalogue.');
         router.refresh();
       }
+      return true;
     } catch (error) {
       if (!mounted.current && token) await editRequest(course.id, 'release', { token }, true).catch(() => {});
       setError(error.message);
@@ -145,5 +154,10 @@ export default function ProgrammeEditor({ course, pathwayLabels, editable, onSta
     {error && <p role="status">{error}</p>}
   </div>;
 
-  return children(field, actions);
+  return children(field, actions, editable ? {
+    active: activeField === 'overview' && Boolean(lease), busy:pending,
+    begin: () => perform('acquire', 'overview'),
+    save: value => perform('save', 'overview', JSON.stringify(value)),
+    cancel,
+  } : null);
 }
