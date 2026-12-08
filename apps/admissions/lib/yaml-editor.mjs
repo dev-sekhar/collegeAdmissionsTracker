@@ -49,7 +49,7 @@ export function currentCatalogue(catalogue) {
     const updated = applyEditorial(publicCourse, overrides, catalogue.pathwayLabels);
     if (live && !updated) {
       const hiddenCourse = applyEditorial(publicCourse, { fields:overrides.fields }, catalogue.pathwayLabels);
-      hiddenCourses.push(hiddenCourse);
+      hiddenCourses.push({ ...hiddenCourse, hiddenReason:overrides.hiddenReason });
       const key = universityKey(hiddenCourse);
       if (!hidden.has(key)) hidden.set(key, { country:hiddenCourse.country, university:hiddenCourse.u, programmes:[] });
       hidden.get(key).programmes.push({ id:hiddenCourse.id, name:hiddenCourse.n });

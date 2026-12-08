@@ -139,4 +139,4 @@ Manual review at http://127.0.0.1:4180/ then compare an original Australian or C
 - The local editing preview has a collapsed **View hidden universities and programmes** section under the university list. A university is marked fully hidden once every listed programme is hidden. Hidden entries stay out of standard browse and summary views.
 - Country badges count visible universities, university badges count visible programmes, and the page totals use the same filtered results.
 
-- Select a hidden programme to review its Overview or Further details. Use the eye beside its name to return it to the main catalogue with its saved edits.
+- Select a hidden programme to review its Overview or Further details. The saved reason for hiding appears above both tabs. Use the eye beside its name to return it to the main catalogue with its saved edits.

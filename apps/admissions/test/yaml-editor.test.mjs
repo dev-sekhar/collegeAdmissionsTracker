@@ -72,8 +72,10 @@ test('shared YAML lock, durable edits and hiding preserve both programme records
     assert.equal(currentCatalogue(catalogue).hiddenUniversities[0].fullyHidden,true);
     assert.equal(currentCatalogue(catalogue).hiddenCourses[0].summary.end,'15 January 2028');
     assert.equal(currentCatalogue(catalogue).hiddenCourses[0].editorial,undefined);
+    assert.equal(currentCatalogue(catalogue).hiddenCourses[0].hiddenReason,'Also hidden');
     edit('first', 'unhide');
     assert.equal(currentCatalogue(catalogue).courses[0].summary.end,'15 January 2028');
+    assert.equal(currentCatalogue(catalogue).courses[0].hiddenReason,undefined);
     assert.deepEqual(currentCatalogue(catalogue).hiddenCourses.map(course => course.id),['second']);
     const hideAgain = edit('first', 'acquire');
     edit('first', 'hide', {token:hideAgain.token, reason:'Also hidden'});

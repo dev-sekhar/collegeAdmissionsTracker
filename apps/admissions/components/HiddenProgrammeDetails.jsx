@@ -31,7 +31,11 @@ export default function HiddenProgrammeDetails({ course, sectionTitles, pathwayL
   const control = <ProgrammeVisibilityButton hidden disabled={pending} onClick={unhide}/>;
   return <>
     <h2>{course.u}</h2>
-    <p className="hidden-view-status" role="status">{error || 'Hidden programme'}</p>
+    <section className="hidden-view-status" aria-label="Visibility">
+      <strong>Hidden programme</strong>
+      <p><strong>Reason for hiding</strong><br/>{course.hiddenReason}</p>
+    </section>
+    {error && <p className="hidden-view-status" role="alert">{error}</p>}
     <div className="atlas-views" role="group" aria-label="Hidden programme views">
       <ViewButton active={overview} onClick={() => setOverview(true)}>Overview</ViewButton>
       <ViewButton active={!overview} onClick={() => setOverview(false)}>Further details</ViewButton>

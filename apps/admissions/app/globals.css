@@ -115,3 +115,5 @@
 .hidden-programme-list button { display:block; width:100%; padding:5px 7px; border:1px solid transparent; border-radius:4px; background:transparent; color:inherit; overflow-wrap:anywhere; }
 .hidden-programme-list button:hover,.hidden-programme-list button[aria-pressed=true] { background:#f7d9d7; border-color:#e5c1bf; }
 .hidden-view-status { color:#772e2d; }
+section.hidden-view-status { background:#fbefee; border:1px solid #e5c1bf; border-radius:8px; padding:10px 12px; overflow-wrap:anywhere; }
+section.hidden-view-status p { margin:5px 0 0; white-space:pre-wrap; }
