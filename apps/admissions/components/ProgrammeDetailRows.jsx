@@ -34,7 +34,7 @@ export default function ProgrammeDetailRows({ course, section, field }) {
 
   const row = ({ key, label, value }) => <tr key={key}>
     <th scope="row">{label}</th>
-    <td>{field(key, label, displayValue(value))}
+    <td>{field(key, label, displayValue(value), true)}
       {course.editorialFields?.includes(key) && <span className="saved-note"> {'\u00b7'} Manual {'\u00b7'} unverified</span>}
     </td>
   </tr>;

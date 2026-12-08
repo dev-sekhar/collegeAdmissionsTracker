@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { editableFields } from '../lib/editorial.mjs';
 
 import ProgrammeVisibilityButton from './ProgrammeVisibilityButton';
+import FormattedFieldEditor, { FormattedValue } from './FormattedField';
 import { editRequest } from '../lib/edit-request.mjs';
 
 export default function ProgrammeEditor({ course, pathwayLabels, editable, overviewVisible, cardExpanded, onStatus, children }) {
@@ -94,14 +95,16 @@ export default function ProgrammeEditor({ course, pathwayLabels, editable, overv
   }
 
   const values = editableFields(course, pathwayLabels);
-  function field(key, label, display = values[key]) {
-    if (!editable) return display;
+  function field(key, label, display = values[key], formatted = false) {
+    if (!editable) return formatted ? <FormattedValue value={display} label={label}/> : display;
     const value = lease ? draft[key] : values[key];
     const update = event => {
       const next = event.target.value;
       setDraft(previous => ({ ...previous, [key]: next }));
     };
     if (lease && activeField === key && !hiding) {
+      if (formatted) return <FormattedFieldEditor value={value} label={label} limit={4000} disabled={pending}
+        onSave={next => perform('save',key,next)} onCancel={cancel}/>;
       const events = {
         onBlur: () => perform('save', key),
         onKeyDown: event => {
@@ -118,6 +121,8 @@ export default function ProgrammeEditor({ course, pathwayLabels, editable, overv
         : <textarea autoFocus className="inline-value" aria-label={label} maxLength={4000}
           value={value} readOnly={pending} onChange={update} {...events}/>;
     }
+    if (formatted) return <FormattedValue value={display} label={label} disabled={pending || hiding}
+      onEdit={() => lease ? setActiveField(key) : perform('acquire', key)}/>;
     return <button type="button" className="inline-field" aria-label={'Edit ' + label}
       disabled={pending || hiding} onClick={() => lease ? setActiveField(key) : perform('acquire', key)}>
       {lease && value !== lease.values[key] ? value || 'Add value' : display || 'Add value'}
