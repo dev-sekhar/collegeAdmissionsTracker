@@ -4,6 +4,7 @@ import { ExternalLink } from './ui';
 
 const sections = { dates:'Key dates', prerequisites:'Prerequisites', steps:'How to apply' };
 const emptyEdits = { routes:[], intakes:[], scopes:[] };
+const unknownExam = { id:'entrance-exams', title:'Entrance exams', value:'', status:'' };
 const formatDate = new Intl.DateTimeFormat('en-GB', { day:'numeric', month:'long', year:'numeric', timeZone:'UTC' });
 const formatMonth = new Intl.DateTimeFormat('en-GB', { month:'long', year:'numeric', timeZone:'UTC' });
 const exactDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
@@ -108,7 +109,16 @@ export default function ProgrammeOverview({ course, editor, actions, hideControl
       return saved;
     } finally { committing.current = false; }
   }
-  function rows(section) { return scope?.[section] ?? base?.[section] ?? []; }
+  function rows(section) {
+    const items = scope?.[section] ?? base?.[section] ?? [];
+    return section === 'prerequisites' && !items.some(row => row.id === unknownExam.id) ? [...items,unknownExam] : items;
+  }
+  function source(section, row) {
+    const url = base?.evidence?.[row.id];
+    const recorded = base?.[section].find(item => item.id === row.id);
+    if (!url || recorded?.value !== row.value) return null;
+    return <ExternalLink className="overview-evidence" url={url}>Official source</ExternalLink>;
+  }
   function writeRows(section, next) {
     const updated = { ...scope, route, intake, [section]:next };
     return save({ ...overrides, scopes:[...overrides.scopes.filter(item => item !== scope), updated] });
@@ -148,7 +158,7 @@ export default function ProgrammeOverview({ course, editor, actions, hideControl
       application.type === 'agent' && row.id === 'application' && !value ? 'Ask your agent' :
         row.id === 'teaching' && value && row.status === 'Exact date unverified'
           ? value + ' \u00b7 unverified' : displayDate(value)
-    ) : value;
+    ) : row.id === unknownExam.id && field === 'value' ? value || 'Not verified' : value;
     const label = field === 'title' ? 'Edit label for ' + row.title : 'Edit ' + row.title;
     if (editor?.active && work?.section === section && work.id === row.id && work.field === field) {
       const update = next => {
@@ -217,7 +227,8 @@ export default function ProgrammeOverview({ course, editor, actions, hideControl
     <div {...panel}>
     <section className="overview-block overview-route">
       <header className="overview-section-head"><h4>Applicant route</h4>{addButton('routes','Add an applicant route')}</header>
-      <p className="muted">{application.type === 'agent' ? 'International · Indian citizen' : application.type === 'direct' ? 'International · Completing IB outside Australia' : 'International'}</p>
+      {model.schooling ? <p className="muted">International · Country of schooling: {model.schooling} · Citizenship: not specified</p>
+        : <p className="muted">{application.type === 'agent' ? 'International · Indian citizen' : 'International'}</p>}
       {options(routes,route,setRoute,'Curriculum','route')}
       {form('routes')}
     </section>
@@ -233,6 +244,7 @@ export default function ProgrammeOverview({ course, editor, actions, hideControl
           <strong>{inline('dates',row,'value')}</strong>
           <span>{inline('dates',row,'title')}{grip('dates',row)}</span>
           {row.status && row.status !== 'Exact date unverified' && <small>{row.status}</small>}
+          {source('dates',row)}
         </li>)}
       </ol> : <p className="muted">No dates recorded for this route and intake.</p>}
       {form('dates')}
@@ -240,9 +252,10 @@ export default function ProgrammeOverview({ course, editor, actions, hideControl
     <div className="overview-columns">
       <section className="overview-block">
         {sectionHead('prerequisites',<span className="muted">{routes.find(item => item.id === route)?.label}</span>)}
-        {rows('prerequisites').length ? <dl className="overview-requirements">{rows('prerequisites').map(row => <div key={row.id}>
+        <dl className="overview-requirements">{rows('prerequisites').map(row => <div key={row.id}>
           <dt>{inline('prerequisites',row,'title')}</dt><dd>{inline('prerequisites',row,'value')}{row.status && !base?.prerequisiteNote && <small>{row.status}</small>}</dd>
-        </div>)}</dl> : <p className="muted">Prerequisites to be verified.</p>}
+          {source('prerequisites',row)}
+        </div>)}</dl>
         {base?.prerequisiteNote && rows('prerequisites').some(row => row.status) && <p className="muted">{base.prerequisiteNote}</p>}
         {form('prerequisites')}
       </section>
@@ -252,6 +265,7 @@ export default function ProgrammeOverview({ course, editor, actions, hideControl
         {rows('steps').length ? <ol className="overview-steps">{rows('steps').map(row => <li key={row.id} {...draggableRow('steps',row)}>
           <strong>{inline('steps',row,'title')}</strong>{grip('steps',row)}<div>{inline('steps',row,'value')}</div>
           {row.status && <small>{row.status}</small>}
+          {source('steps',row)}
         </li>)}</ol> : <p className="muted">Application steps to be verified.</p>}
         {form('steps')}
         <div className="overview-source-links">

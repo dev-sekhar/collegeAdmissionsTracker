@@ -132,3 +132,4 @@ section.hidden-view-status p { margin:5px 0 0; white-space:pre-wrap; }
   color:#51696b; padding:6px 2px; margin-bottom:-1px; font-size:.875rem; font-weight:550; }
 .programme-tabs [role=tab][aria-selected=true] { color:#19554e; border-bottom-color:#236259; font-weight:700; }
 .programme-tabs [role=tab]:hover { color:#19554e; }
+.overview-evidence { display:inline-block; color:var(--overview-accent); font-size:12px; }

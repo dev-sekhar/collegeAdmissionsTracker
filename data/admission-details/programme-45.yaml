@@ -105,6 +105,12 @@ requirements:
     text: To be verified
     status: needs-review
     sourceIds: []
+  - label: Admissions tests
+    text: TMUA (Test of Mathematics for University Admission) is required for 2027
+      entry.
+    status: extracted
+    sourceIds:
+      - tmua-policy
 sources:
   - id: programme-page
     url: https://www.ucl.ac.uk/study/prospective-students/undergraduate/courses/economics-bsc-econ
@@ -113,3 +119,10 @@ sources:
     updatedAt: null
     applicability: Economics BSc (Econ)
     passage: Programme page recorded in the original explorer research.
+  - id: tmua-policy
+    url: https://www.ucl.ac.uk/study/prospective-students/undergraduate/courses/economics-bsc-econ
+    linkedFrom: null
+    checkedAt: 2026-12-08
+    updatedAt: null
+    applicability: Economics undergraduate entry, 2027
+    passage: The university course page lists the TMUA as a required admissions test.

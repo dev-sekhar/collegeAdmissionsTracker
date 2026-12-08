@@ -145,3 +145,6 @@ Manual review at http://127.0.0.1:4180/ then compare an original Australian or C
 - In **All programmes** and **Economics combinations**, Overview starts with the programme cards collapsed. Select a programme name to open that card, or use **Expand all programmes** to open the displayed cards together. **Collapse all programmes** returns them to titles.
 
 - Each expanded programme card has its own **Overview** and **Further details** tabs. Switching tabs affects only that card, including when viewing a hidden programme.
+
+- The Sydney Bachelor of Economics Overview now follows an international applicant completing the IBDP in India. The two 2027 intakes show Sydney's standard deadlines and start dates, sourced IB score and assumed mathematics, and separate guidance on predicted grades and final results.
+- **Entrance exams** appears under Prerequisites for each route and intake. It uses programme evidence where available and otherwise displays **Not verified**. Editors can update the field inline.
