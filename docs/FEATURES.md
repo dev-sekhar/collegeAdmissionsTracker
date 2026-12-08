@@ -140,3 +140,6 @@ Manual review at http://127.0.0.1:4180/ then compare an original Australian or C
 - Country badges count visible universities, university badges count visible programmes, and the page totals use the same filtered results.
 
 - Select a hidden programme to review its Overview or Further details. The saved reason for hiding appears above both tabs. Use the eye beside its name to return it to the main catalogue with its saved edits.
+- Hidden countries and universities start collapsed. **Collapse all hidden programmes** closes the hidden groups and the selected programme's details.
+
+- In **All programmes** and **Economics combinations**, Overview starts with the programme cards collapsed. Select a programme name to open that card, or use **Expand all programmes** to open the displayed cards together. **Collapse all programmes** returns them to titles.

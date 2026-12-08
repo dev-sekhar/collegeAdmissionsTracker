@@ -113,7 +113,18 @@
 
 .hidden-programme-list li { padding:0; }
 .hidden-programme-list button { display:block; width:100%; padding:5px 7px; border:1px solid transparent; border-radius:4px; background:transparent; color:inherit; overflow-wrap:anywhere; }
-.hidden-programme-list button:hover,.hidden-programme-list button[aria-pressed=true] { background:#f7d9d7; border-color:#e5c1bf; }
+.hidden-programme-list button:hover,.hidden-programme-list button[aria-expanded=true] { background:#f7d9d7; border-color:#e5c1bf; }
+.collapse-hidden-programmes { padding:5px 8px; border:1px solid #e5c1bf; border-radius:6px; color:inherit; background:#fff3f2; font-size:inherit; }
 .hidden-view-status { color:#772e2d; }
 section.hidden-view-status { background:#fbefee; border:1px solid #e5c1bf; border-radius:8px; padding:10px 12px; overflow-wrap:anywhere; }
 section.hidden-view-status p { margin:5px 0 0; white-space:pre-wrap; }
+
+.programme-list-controls { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.programme-list-controls button { padding:6px 9px; border:1px solid #b9d2ca; border-radius:7px; background:#f3f7f5; color:#163e43; font-size:.875rem; }
+.programme-list-controls button:disabled { opacity:.55; cursor:default; }
+.programme-disclosure { display:inline-flex; align-items:baseline; gap:7px; padding:0; border:0; background:none; color:inherit; font:inherit; overflow-wrap:anywhere; }
+.programme-disclosure::before { content:"\25b8"; flex:none; font-size:.75em; color:#236259; }
+.programme-disclosure[aria-expanded=true]::before { content:"\25be"; }
+.programme-further-details summary:has(.programme-disclosure) { display:block; }
+.programme-further-details summary:has(.programme-disclosure)::-webkit-details-marker { display:none; }
+.programme-collapsed .programme-actions { margin:8px 0 0; }

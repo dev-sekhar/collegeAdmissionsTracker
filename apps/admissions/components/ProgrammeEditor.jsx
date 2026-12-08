@@ -6,7 +6,7 @@ import { editableFields } from '../lib/editorial.mjs';
 import ProgrammeVisibilityButton from './ProgrammeVisibilityButton';
 import { editRequest } from '../lib/edit-request.mjs';
 
-export default function ProgrammeEditor({ course, pathwayLabels, editable, overviewVisible, onStatus, children }) {
+export default function ProgrammeEditor({ course, pathwayLabels, editable, overviewVisible, cardExpanded, onStatus, children }) {
   const router = useRouter();
   const [lease, setLease] = useState(null);
   const [draft, setDraft] = useState({});
@@ -35,8 +35,8 @@ export default function ProgrammeEditor({ course, pathwayLabels, editable, overv
   }, [course.id, token]);
 
   useEffect(() => {
-    if (!overviewVisible && activeField === 'overview' && !pending) cancel();
-  }, [overviewVisible, activeField, pending]);
+    if ((!overviewVisible && activeField === 'overview' || !cardExpanded && lease && !hiding) && !pending) cancel();
+  }, [overviewVisible, cardExpanded, activeField, pending, lease, hiding]);
 
   async function perform(action, target, nextValue) {
     if (writing.current) return;
