@@ -90,3 +90,12 @@
   .overview-timeline li:not(:last-child)::after { top:9px; bottom:-5px; left:4px; right:auto; height:auto; width:2px; }
 }
 @media (pointer:coarse) { .overview-add { width:44px; height:44px; } }
+
+.university-sidebar { min-width:0; }
+.hidden-programmes { margin-top:12px; padding:12px 16px; border-color:#e5c1bf; border-radius:12px; background:#fbefee; color:#772e2d; font-size:.875rem; }
+.hidden-programmes summary { font-weight:600; }
+.hidden-programmes p { margin:6px 0; color:#754c4a; }
+.hidden-universities { list-style:none; padding:0; margin:8px 0 0; }
+.hidden-universities > li { padding:8px 0; border-top:1px solid #e5c1bf; }
+.hidden-universities > li p { margin:2px 0 4px; }
+.hidden-universities ul { padding-inline-start:18px; }

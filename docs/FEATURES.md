@@ -135,3 +135,6 @@ Manual review at http://127.0.0.1:4180/ then compare an original Australian or C
 - Use **+** to add a curriculum, intake, milestone, prerequisite or application step. Click displayed text to edit it. Drag the grips to reorder dates or steps.
 - Overview changes use the existing YAML edit lock and can be reverted. For Adelaide's Advanced Analysis programme, the Indian citizen route includes the official authorised-agent directory.
 - The hosted site displays the Overview from its build data. Editing uses the writable local preview.
+
+- The local editing preview has a collapsed **View hidden universities and programmes** section under the university list. A university is marked fully hidden once every listed programme is hidden. Hidden entries stay out of standard browse and summary views.
+- Country badges count visible universities, university badges count visible programmes, and the page totals use the same filtered results.

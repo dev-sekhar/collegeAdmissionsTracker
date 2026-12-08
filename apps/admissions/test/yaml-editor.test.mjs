@@ -52,6 +52,10 @@ test('shared YAML lock, durable edits and hiding preserve both programme records
     assert.throws(() => edit('second', 'hide', {token:second.token, reason:'   '}), {status: 400});
     edit('second', 'hide', {token:second.token, reason:'Requires a completed degree'});
     assert.deepEqual(currentCatalogue(catalogue).courses.map(c => c.id), ['first']);
+    assert.deepEqual(currentCatalogue(catalogue).hiddenUniversities, [{
+      country: 'Australia', university: 'Sample University', fullyHidden: false,
+      programmes: [{id:'second',name:'second'}],
+    }]);
     const {programs} = parse(readFileSync(file, 'utf8'));
     assert.equal(programs[0].editorial.fields.end, '15 January 2028');
     assert.equal(programs[1].name, 'Second');
@@ -62,6 +66,15 @@ test('shared YAML lock, durable edits and hiding preserve both programme records
     const stale = edit('first', 'acquire');
     writeFileSync(file, readFileSync(file, 'utf8') + '\n# external edit\n');
     assert.throws(() => edit('first', 'save', {token: stale.token, fields: {end:'stale'}}), {status: 409});
+    const final = edit('first', 'acquire');
+    edit('first', 'hide', {token:final.token, reason:'Also hidden'});
+    assert.equal(currentCatalogue(catalogue).hiddenUniversities[0].fullyHidden,true);
+    delete process.env.ADMISSIONS_YAML_EDITOR;
+    const built = {...catalogue, courses:catalogue.courses.map((course,index) => ({
+      ...course, editorial:parse(readFileSync(file,'utf8')).programs[index].editorial,
+    }))};
+    assert.deepEqual(currentCatalogue(built).courses,[]);
+    assert.deepEqual(currentCatalogue(built).hiddenUniversities,[]);
   } finally {
     if (oldRoot === undefined) delete process.env.ADMISSIONS_YAML_ROOT;
     else process.env.ADMISSIONS_YAML_ROOT = oldRoot;

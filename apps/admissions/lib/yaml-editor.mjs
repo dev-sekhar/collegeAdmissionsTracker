@@ -34,6 +34,8 @@ function read(file) {
 export function currentCatalogue(catalogue) {
   const live = editorEnabled();
   const files = new Map();
+  const hidden = new Map();
+  const universityKey = course => JSON.stringify([course.country, course.u]);
   const courses = catalogue.courses.flatMap(course => {
     const { editorial, yamlFile, ...publicCourse } = course;
     let overrides = editorial;
@@ -44,9 +46,18 @@ export function currentCatalogue(catalogue) {
       overrides = record?.editorial;
     }
     const updated = applyEditorial(publicCourse, overrides, catalogue.pathwayLabels);
+    if (live && !updated) {
+      const key = universityKey(course);
+      if (!hidden.has(key)) hidden.set(key, { country:course.country, university:course.u, programmes:[] });
+      hidden.get(key).programmes.push({ id:course.id, name:course.n });
+    }
     return updated ? [updated] : [];
   });
-  return { ...catalogue, courses, catalogueCountries: [...new Set(courses.map(c => c.country))].sort() };
+  const visibleUniversities = new Set(courses.map(universityKey));
+  const hiddenUniversities = [...hidden].map(([key, university]) => ({
+    ...university, fullyHidden:!visibleUniversities.has(key),
+  })).sort((a,b) => a.country.localeCompare(b.country) || a.university.localeCompare(b.university));
+  return { ...catalogue, courses, hiddenUniversities, catalogueCountries: [...new Set(courses.map(c => c.country))].sort() };
 }
 
 export function editProgramme(catalogue, request) {
