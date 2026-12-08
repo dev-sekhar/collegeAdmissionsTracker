@@ -1,0 +1,63 @@
+programId: programme-29
+dataType: real
+cycle: 2027
+intake:
+  month: 8
+  year: 2027
+sources:
+- id: official-deadline
+  url: https://www.nus.edu.sg/oam/admissions/important-dates
+  checkedAt: '2026-12-08'
+  passage: Common 2027/28 admission window. Follow the separate requirements and deadlines
+    for submitting final IB results.
+routes:
+- id: published-applicant-route
+  label: IB Diploma applicants
+  stages:
+  - type: opening
+    status: verified
+    deadline:
+      kind: date
+      date: '2026-12-16'
+    wording: Official opening for this application route.
+    sourceIds:
+    - official-deadline
+  - type: application
+    status: verified
+    deadline:
+      kind: date
+      date: '2027-02-17'
+    wording: Common 2027/28 admission window. Follow the separate requirements and deadlines
+      for submitting final IB results.
+    sourceIds:
+    - official-deadline
+  - type: documents
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: tests
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: interview
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: acceptance
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: deposit
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: enrolment
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []

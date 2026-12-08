@@ -1,0 +1,60 @@
+programId: programme-49
+dataType: real
+cycle: 2027
+intake:
+  month: 9
+  year: 2027
+sources:
+- id: official-deadline
+  url: https://admissions.carleton.ca/deadlines/
+  checkedAt: '2026-12-08'
+  passage: Main international Fall 2027 application deadline for the base degree. The Criminology
+    and Criminal Justice minor is not a separate entrance application.
+routes:
+- id: published-applicant-route
+  label: International applicants with transcripts from outside Canada and the US
+  stages:
+  - type: opening
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: application
+    status: verified
+    deadline:
+      kind: date
+      date: '2027-04-01'
+    wording: Main international Fall 2027 application deadline for the base degree. The Criminology
+      and Criminal Justice minor is not a separate entrance application.
+    sourceIds:
+    - official-deadline
+  - type: documents
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: tests
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: interview
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: acceptance
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: deposit
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: enrolment
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []

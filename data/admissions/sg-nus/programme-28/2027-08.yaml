@@ -1,0 +1,63 @@
+programId: programme-28
+dataType: real
+cycle: 2027
+intake:
+  month: 8
+  year: 2027
+sources:
+- id: official-deadline
+  url: https://www.nus.edu.sg/oam/admissions/important-dates
+  checkedAt: '2026-12-08'
+  passage: This is the window for the base degree. It does not verify that Economics students
+    can take the Criminal Justice minor.
+routes:
+- id: published-applicant-route
+  label: IB Diploma applicants to the underlying NUS degree
+  stages:
+  - type: opening
+    status: verified
+    deadline:
+      kind: date
+      date: '2026-12-16'
+    wording: Official opening for this application route.
+    sourceIds:
+    - official-deadline
+  - type: application
+    status: verified
+    deadline:
+      kind: date
+      date: '2027-02-17'
+    wording: This is the window for the base degree. It does not verify that Economics students
+      can take the Criminal Justice minor.
+    sourceIds:
+    - official-deadline
+  - type: documents
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: tests
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: interview
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: acceptance
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: deposit
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: enrolment
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []

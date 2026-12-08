@@ -148,3 +148,9 @@ Manual review at http://127.0.0.1:4180/ then compare an original Australian or C
 
 - The Sydney Bachelor of Economics Overview now follows an international applicant completing the IBDP in India. The two 2027 intakes show Sydney's standard deadlines and start dates, sourced IB score and assumed mathematics, and separate guidance on predicted grades and final results.
 - **Entrance exams** appears under Prerequisites for each route and intake. It uses programme evidence where available and otherwise displays **Not verified**. Editors can update the field inline.
+
+### 2027 application dates verified against official sources
+
+- Added published dates to the Summary where they were missing and to the structured Overview, using UCAS for its routes, otherwise the university or teaching partner. UK rows distinguish starting the form, submitting it and equal consideration, with a separate earlier Oxford/Cambridge deadline.
+- Verified stages carry their source and check date. Post-entry minor registration, application rounds, and international versus local deadlines remain separate. Unconfirmed dates were not filled with aggregator figures.
+- Manual preview: compare Warwick EPP, Oxford Economics and Management, Utrecht with a minor, and SIM Buffalo May versus August. Verify the source opens, the deadline belongs to the same route in both views, and an unresolved route such as Luxembourg is still marked unverified.

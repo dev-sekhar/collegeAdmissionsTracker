@@ -3742,6 +3742,10 @@
           [
             "UCAS key dates",
             "https://www.ucas.com/discover/advice-for-parents-carers-and-guardians/key-dates-and-the-application-journey"
+          ],
+          [
+            "UCAS programme and deadline",
+            "https://www.ucas.com/explore/courses/36c42408-b039-2b54-d78d-d02082847b5a/combined-honours-in-social-sciences?studyYear=2027"
           ]
         ]
       },
@@ -4549,6 +4553,10 @@
           [
             "UCAS key dates",
             "https://www.ucas.com/discover/advice-for-parents-carers-and-guardians/key-dates-and-the-application-journey"
+          ],
+          [
+            "UCAS programme and deadline",
+            "https://www.ucas.com/explore/courses/03befa56-2089-6f11-a2b3-4653a943c017/economicspsychology?studyYear=2027"
           ]
         ]
       },
@@ -4679,6 +4687,10 @@
           [
             "IB entry requirements",
             "https://www.strath.ac.uk/courses/undergraduate/economicspsychology/"
+          ],
+          [
+            "UCAS programme and deadline",
+            "https://www.ucas.com/explore/courses/6ac819cd-194d-f544-eaa4-891329b979c5/course?studyYear=2027"
           ]
         ]
       },
@@ -4810,6 +4822,10 @@
           [
             "IB entry requirements",
             "https://warwick.ac.uk/study/undergraduate/courses/ba-bsc-economics-psychology-philosophy/"
+          ],
+          [
+            "UCAS programme and deadline",
+            "https://www.ucas.com/explore/courses/df16bfac-ba5c-41d1-bf82-316750f2dc65/course?studyYear=2027"
           ]
         ]
       },
@@ -5177,7 +5193,7 @@
       "id": "programme-28",
       "summary": {
         "start": "16 Dec 2026",
-        "end": "17 Feb 2027 (IB Diploma route)",
+        "end": "17 Feb 2027 (IB Diploma, base degree only; minor declared after entry)",
         "ib": "To be verified",
         "links": [
           [
@@ -5222,7 +5238,7 @@
           ],
           [
             "Application deadline (summary)",
-            "17 Feb 2027 (IB Diploma route)",
+            "17 Feb 2027 (IB Diploma, base degree only; minor declared after entry)",
             "Summary"
           ]
         ],
@@ -5874,7 +5890,7 @@
       "id": "programme-34",
       "summary": {
         "start": "16 Nov 2026",
-        "end": "19 Mar 2027 (IB Diploma route)",
+        "end": "19 Mar 2027, 23:59 Singapore time (IB Diploma route)",
         "ib": "To be verified",
         "links": [
           [
@@ -5919,7 +5935,7 @@
           ],
           [
             "Application deadline (summary)",
-            "19 Mar 2027 (IB Diploma route)",
+            "19 Mar 2027, 23:59 Singapore time (IB Diploma route)",
             "Summary"
           ]
         ],
@@ -5991,7 +6007,7 @@
       "id": "programme-35",
       "summary": {
         "start": "16 Nov 2026",
-        "end": "19 Mar 2027 (IB Diploma route)",
+        "end": "19 Mar 2027, 23:59 Singapore time (IB Diploma route)",
         "ib": "To be verified",
         "links": [
           [
@@ -6036,7 +6052,7 @@
           ],
           [
             "Application deadline (summary)",
-            "19 Mar 2027 (IB Diploma route)",
+            "19 Mar 2027, 23:59 Singapore time (IB Diploma route)",
             "Summary"
           ]
         ],
@@ -6222,10 +6238,15 @@
       "relatedLinks": [],
       "id": "programme-37",
       "summary": {
-        "start": "To be verified",
-        "end": "To be verified",
+        "start": "Open; exact opening date To be verified",
+        "end": "1 Feb 2027 (Aug/Sep SIM intake)",
         "ib": "To be verified",
-        "links": []
+        "links": [
+          [
+            "Official application dates",
+            "https://www.sim.edu.sg/degrees-diplomas/programmes/programme-listing/bachelor-of-science-honours-economics-and-politics"
+          ]
+        ]
       },
       "groups": [
         [
@@ -6258,12 +6279,12 @@
           ],
           [
             "Application opening (summary)",
-            "To be verified",
+            "Open; exact opening date To be verified",
             "Summary"
           ],
           [
             "Application deadline (summary)",
-            "To be verified",
+            "1 Feb 2027 (Aug/Sep SIM intake)",
             "Summary"
           ]
         ],
@@ -6333,10 +6354,15 @@
       "relatedLinks": [],
       "id": "programme-38",
       "summary": {
-        "start": "To be verified",
-        "end": "To be verified",
+        "start": "Open; exact opening date To be verified",
+        "end": "1 Feb 2027 (Aug/Sep SIM intake)",
         "ib": "To be verified",
-        "links": []
+        "links": [
+          [
+            "Official application dates",
+            "https://www.sim.edu.sg/degrees-diplomas/programmes/programme-listing/bachelor-of-science-honours-economics-and-management"
+          ]
+        ]
       },
       "groups": [
         [
@@ -6369,12 +6395,12 @@
           ],
           [
             "Application opening (summary)",
-            "To be verified",
+            "Open; exact opening date To be verified",
             "Summary"
           ],
           [
             "Application deadline (summary)",
-            "To be verified",
+            "1 Feb 2027 (Aug/Sep SIM intake)",
             "Summary"
           ]
         ],
@@ -6444,10 +6470,15 @@
       "relatedLinks": [],
       "id": "programme-39",
       "summary": {
-        "start": "To be verified",
-        "end": "To be verified",
+        "start": "Open; exact opening date To be verified",
+        "end": "1 Feb 2027 (Aug/Sep SIM intake)",
         "ib": "To be verified",
-        "links": []
+        "links": [
+          [
+            "Official application dates",
+            "https://www.sim.edu.sg/degrees-diplomas/programmes/programme-listing/bachelor-of-science-honours-economics-and-finance"
+          ]
+        ]
       },
       "groups": [
         [
@@ -6480,12 +6511,12 @@
           ],
           [
             "Application opening (summary)",
-            "To be verified",
+            "Open; exact opening date To be verified",
             "Summary"
           ],
           [
             "Application deadline (summary)",
-            "To be verified",
+            "1 Feb 2027 (Aug/Sep SIM intake)",
             "Summary"
           ]
         ],
@@ -6555,10 +6586,15 @@
       "relatedLinks": [],
       "id": "programme-40",
       "summary": {
-        "start": "To be verified",
-        "end": "To be verified",
+        "start": "15 Dec 2026 (May intake); August opening To be verified",
+        "end": "29 Mar 2027 (May); 28 Jun 2027 (August), international",
         "ib": "To be verified",
-        "links": []
+        "links": [
+          [
+            "Official application dates",
+            "https://www.sim.edu.sg/degrees-diplomas/programmes/programme-listing/bachelor-of-arts-economics"
+          ]
+        ]
       },
       "groups": [
         [
@@ -6591,12 +6627,12 @@
           ],
           [
             "Application opening (summary)",
-            "To be verified",
+            "15 Dec 2026 (May intake); August opening To be verified",
             "Summary"
           ],
           [
             "Application deadline (summary)",
-            "To be verified",
+            "29 Mar 2027 (May); 28 Jun 2027 (August), international",
             "Summary"
           ]
         ],
@@ -6666,10 +6702,15 @@
       "relatedLinks": [],
       "id": "programme-41",
       "summary": {
-        "start": "To be verified",
-        "end": "To be verified",
+        "start": "15 Dec 2026 (May intake); August opening To be verified",
+        "end": "29 Mar 2027 (May); 28 Jun 2027 (August), international",
         "ib": "To be verified",
-        "links": []
+        "links": [
+          [
+            "Official application dates",
+            "https://www.sim.edu.sg/degrees-diplomas/programmes/programme-listing/bachelor-of-science-business-administration-and-bachelor-of-arts-economics"
+          ]
+        ]
       },
       "groups": [
         [
@@ -6702,12 +6743,12 @@
           ],
           [
             "Application opening (summary)",
-            "To be verified",
+            "15 Dec 2026 (May intake); August opening To be verified",
             "Summary"
           ],
           [
             "Application deadline (summary)",
-            "To be verified",
+            "29 Mar 2027 (May); 28 Jun 2027 (August), international",
             "Summary"
           ]
         ],
@@ -7036,6 +7077,10 @@
           [
             "UCAS key dates",
             "https://www.ucas.com/discover/advice-for-parents-carers-and-guardians/key-dates-and-the-application-journey"
+          ],
+          [
+            "UCAS programme and deadline",
+            "https://www.ucas.com/explore/courses/c8f2b8e9-b288-929f-3acb-38a03b0402d4/course?studyYear=2027"
           ]
         ]
       },
@@ -7206,6 +7251,10 @@
           [
             "UCAS key dates",
             "https://www.ucas.com/discover/advice-for-parents-carers-and-guardians/key-dates-and-the-application-journey"
+          ],
+          [
+            "UCAS programme and deadline",
+            "https://www.ucas.com/explore/courses/a93e2a20-d59e-5f48-9c21-c9c4360fd6b3/course?studyYear=2027"
           ]
         ]
       },
@@ -7357,6 +7406,10 @@
           [
             "UCAS key dates",
             "https://www.ucas.com/discover/advice-for-parents-carers-and-guardians/key-dates-and-the-application-journey"
+          ],
+          [
+            "UCAS programme and deadline",
+            "https://www.ucas.com/explore/courses/1d473335-b65a-014a-6026-edb59a338199/economics?studyYear=2027"
           ]
         ]
       },
@@ -7473,6 +7526,10 @@
           [
             "UCAS key dates",
             "https://www.ucas.com/discover/advice-for-parents-carers-and-guardians/key-dates-and-the-application-journey"
+          ],
+          [
+            "UCAS programme and deadline",
+            "https://www.ucas.com/explore/courses/5fab4bcb-b22e-abfc-ce4f-815c5a640676/economics-and-management?studyYear=2027"
           ]
         ]
       },
@@ -7593,6 +7650,10 @@
           [
             "IB entry requirements",
             "https://warwick.ac.uk/study/undergraduate/courses/bsc-economics/"
+          ],
+          [
+            "UCAS programme and deadline",
+            "https://www.ucas.com/explore/courses/c438134f-960b-8271-1e93-a78c1fe7d58e/economics?studyYear=2027"
           ]
         ]
       },
@@ -7709,9 +7770,14 @@
       "id": "programme-49",
       "summary": {
         "start": "To be verified",
-        "end": "To be verified",
+        "end": "1 Apr 2027 (Fall; international transcripts outside Canada/US)",
         "ib": "To be verified",
-        "links": []
+        "links": [
+          [
+            "Official application dates",
+            "https://admissions.carleton.ca/deadlines/"
+          ]
+        ]
       },
       "groups": [
         [
@@ -7749,7 +7815,7 @@
           ],
           [
             "Application deadline (summary)",
-            "To be verified",
+            "1 Apr 2027 (Fall; international transcripts outside Canada/US)",
             "Summary"
           ]
         ],
@@ -7942,10 +8008,15 @@
       ],
       "id": "programme-51",
       "summary": {
-        "start": "To be verified",
-        "end": "To be verified",
+        "start": "1 Oct 2026",
+        "end": "31 Jan 2027 (Fall high-school application)",
         "ib": "To be verified",
-        "links": []
+        "links": [
+          [
+            "Official application dates",
+            "https://www.sfu.ca/students/admission/parents-guardians.html"
+          ]
+        ]
       },
       "groups": [
         [
@@ -7978,12 +8049,12 @@
           ],
           [
             "Application opening (summary)",
-            "To be verified",
+            "1 Oct 2026",
             "Summary"
           ],
           [
             "Application deadline (summary)",
-            "To be verified",
+            "31 Jan 2027 (Fall high-school application)",
             "Summary"
           ]
         ],
@@ -8054,9 +8125,14 @@
       "id": "programme-52",
       "summary": {
         "start": "To be verified",
-        "end": "To be verified",
+        "end": "15 Jan 2027 (Sep start; Winter Session)",
         "ib": "To be verified",
-        "links": []
+        "links": [
+          [
+            "Official application dates",
+            "https://you.ubc.ca/applying-ubc/dates-deadlines/"
+          ]
+        ]
       },
       "groups": [
         [
@@ -8094,7 +8170,7 @@
           ],
           [
             "Application deadline (summary)",
-            "To be verified",
+            "15 Jan 2027 (Sep start; Winter Session)",
             "Summary"
           ]
         ],
@@ -8503,9 +8579,14 @@
       "id": "programme-56",
       "summary": {
         "start": "To be verified",
-        "end": "To be verified",
+        "end": "1 Apr 2027 (non-EEA); 1 May 2027 (EEA), September intake",
         "ib": "To be verified",
-        "links": []
+        "links": [
+          [
+            "Official application dates",
+            "https://www.tilburguniversity.edu/education/bachelors-programs/economics/application"
+          ]
+        ]
       },
       "groups": [
         [
@@ -8543,7 +8624,7 @@
           ],
           [
             "Application deadline (summary)",
-            "To be verified",
+            "1 Apr 2027 (non-EEA); 1 May 2027 (EEA), September intake",
             "Summary"
           ]
         ],
@@ -8836,9 +8917,14 @@
       "id": "programme-59",
       "summary": {
         "start": "To be verified",
-        "end": "To be verified",
+        "end": "8 Dec 2026 (Semester One BCom); Semester Two availability To be verified",
         "ib": "To be verified",
-        "links": []
+        "links": [
+          [
+            "Official application dates",
+            "https://www.auckland.ac.nz/en/study/applications-and-admissions/how-to-apply/undergraduate-application-closing-dates.html"
+          ]
+        ]
       },
       "groups": [
         [
@@ -8876,7 +8962,7 @@
           ],
           [
             "Application deadline (summary)",
-            "To be verified",
+            "8 Dec 2026 (Semester One BCom); Semester Two availability To be verified",
             "Summary"
           ]
         ],
@@ -9082,5 +9168,5 @@
     "Tuition and scholarships",
     "Official sources"
   ],
-  "sourceSha256": "e4fd9b2df5a4fc86ed56667d587fef7e271e5fa81ab898333547b302af2f81e4"
+  "sourceSha256": "ff66df7ea31457105ea91165edd81c2f8110bccc88e24cd077e5ee80dda17875"
 }

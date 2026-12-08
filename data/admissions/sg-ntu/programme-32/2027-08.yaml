@@ -1,0 +1,65 @@
+programId: programme-32
+dataType: real
+cycle: 2027
+intake:
+  month: 8
+  year: 2027
+sources:
+- id: official-deadline
+  url: https://www.ntu.edu.sg/admissions/undergraduate/admissions/general-admission-requirements
+  checkedAt: '2026-12-08'
+  passage: AY 2027–28. Final IB results and restrictions for May exam candidates are separate.
+- id: official-opening
+  url: https://www.ntu.edu.sg/undergraduate/admissions
+  checkedAt: '2026-12-08'
+  passage: The official page gives the application opening date.
+routes:
+- id: published-applicant-route
+  label: IB Diploma applicants
+  stages:
+  - type: opening
+    status: verified
+    deadline:
+      kind: date
+      date: '2026-10-15'
+    wording: Official opening for this application route.
+    sourceIds:
+    - official-opening
+  - type: application
+    status: verified
+    deadline:
+      kind: date
+      date: '2027-03-19'
+    wording: AY 2027–28. Final IB results and restrictions for May exam candidates are separate.
+    sourceIds:
+    - official-deadline
+  - type: documents
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: tests
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: interview
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: acceptance
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: deposit
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
+  - type: enrolment
+    status: not-verified
+    deadline: null
+    wording: No applicable date was verified for this stage.
+    sourceIds: []
