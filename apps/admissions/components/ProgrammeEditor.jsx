@@ -149,7 +149,13 @@ export default function ProgrammeEditor({ course, pathwayLabels, editable, overv
       <button type="button" disabled={pending} onClick={cancel}>Cancel</button>
     </form> : <>
       {undo && <button type="button" disabled={pending || Boolean(lease)} onClick={() => perform('revert')}>Revert last change</button>}
-      <button type="button" disabled={pending} onClick={() => lease ? setHiding(true) : perform('acquire')}>Hide programme</button>
+      <button type="button" className="hide-programme-icon" aria-label="Hide programme" title="Hide programme"
+        disabled={pending} onClick={() => lease ? setHiding(true) : perform('acquire')}>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+          strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m3 3 18 18M10 10a3 3 0 0 0 4 4M9 5.5a11 11 0 0 1 3-.5c5 0 8.5 4.1 10 7a16 16 0 0 1-2.4 3.4M6 6.8A17 17 0 0 0 2 12c1.5 2.9 5 7 10 7 1.7 0 3.2-.5 4.6-1.2"/>
+        </svg>
+      </button>
     </>}
     {error && <p role="status">{error}</p>}
   </div>;

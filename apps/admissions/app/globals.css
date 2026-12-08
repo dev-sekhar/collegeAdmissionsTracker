@@ -11,6 +11,8 @@
 .inline-field:hover, .inline-field:focus-visible { text-decoration: underline dotted; text-underline-offset: 3px; }
 .programme-actions form { width: 100%; }
 .programme-actions form button + button { margin-inline-start: 8px; }
+.programme-actions .hide-programme-icon { display:inline-grid; place-items:center; width:30px; height:30px; padding:0; color:#772e2d; background:#fbefee; border-color:#e5c1bf; }
+@media (pointer:coarse) { .programme-actions .hide-programme-icon { width:44px; height:44px; } }
 
 
 .admissions-overview {
