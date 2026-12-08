@@ -5,19 +5,17 @@ import ProgrammeEditor from './ProgrammeEditor';
 import ProgrammeOverview from './ProgrammeOverview';
 
 export default function ProgrammeList({ programmes, sectionTitles, pathwayLabels, editable, view, onStatus }) {
-  const [collapsed,setCollapsed] = useState(() => new Set());
+  const [expandedOverrides,setExpandedOverrides] = useState(() => new Map());
   const list = useRef(null);
   const focusAfterToggle = useRef(null);
-  const anyExpanded = programmes.some(course => !collapsed.has(course.id));
-  const anyCollapsed = programmes.some(course => collapsed.has(course.id));
+  const isExpanded = id => expandedOverrides.get(id) ?? view !== 'overview';
+  const anyExpanded = programmes.some(course => isExpanded(course.id));
+  const anyCollapsed = programmes.some(course => !isExpanded(course.id));
 
   function setCards(ids, collapse) {
-    setCollapsed(previous => {
-      const next = new Set(previous);
-      for (const id of ids) {
-        if (collapse) next.add(id);
-        else next.delete(id);
-      }
+    setExpandedOverrides(previous => {
+      const next = new Map(previous);
+      for (const id of ids) next.set(id,!collapse);
       return next;
     });
   }
@@ -32,7 +30,7 @@ export default function ProgrammeList({ programmes, sectionTitles, pathwayLabels
     if (!id) return;
     focusAfterToggle.current = null;
     list.current?.querySelector(`[data-programme-disclosure="${CSS.escape(id)}"]`)?.focus({preventScroll:true});
-  }, [collapsed]);
+  }, [expandedOverrides]);
 
   return <>
     <div className="programme-list-controls" role="group" aria-label="Programme cards">
@@ -40,7 +38,7 @@ export default function ProgrammeList({ programmes, sectionTitles, pathwayLabels
       <button type="button" disabled={!anyCollapsed} onClick={() => setCards(programmes.map(course => course.id),false)}>Expand all programmes</button>
     </div>
     <div className="programmes" ref={list}>{programmes.map(course => {
-      const expanded = !collapsed.has(course.id);
+      const expanded = isExpanded(course.id);
       const collapse = () => toggleCard(course.id,true);
       return <ProgrammeEditor key={course.id} course={course} pathwayLabels={pathwayLabels} editable={editable}
         overviewVisible={view === 'overview'} cardExpanded={expanded} onStatus={onStatus}>
