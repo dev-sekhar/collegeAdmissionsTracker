@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';
 import { ExternalLink } from './ui';
+import FormattedFieldEditor, { FormattedValue } from './FormattedField';
 
 const sections = { dates:'Key dates', prerequisites:'Prerequisites', steps:'How to apply' };
 const emptyEdits = { routes:[], intakes:[], scopes:[] };
@@ -45,11 +46,14 @@ function SectionIcon({ section }) {
 function NewEntry({ section, onSave, onCancel, busy }) {
   const option = section === 'routes' || section === 'intakes';
   const date = section === 'dates';
+  const formatted = section === 'prerequisites' || section === 'steps';
+  const [details,setDetails] = useState('');
   return <form className="overview-add-form" onSubmit={event => {
     event.preventDefault();
     const values = new FormData(event.currentTarget);
     const title = String(values.get('title') ?? '').trim();
-    const value = String(values.get('value') ?? '').trim();
+    if (formatted && details === null) return;
+    const value = formatted ? details : String(values.get('value') ?? '').trim();
     if ((section === 'intakes' ? !value : !title) || (date && !value)) return;
     onSave(title, value);
   }}>
@@ -57,8 +61,10 @@ function NewEntry({ section, onSave, onCancel, busy }) {
     <label>{({ routes:'Curriculum', intakes:'University label (optional)', dates:'Milestone', prerequisites:'Requirement', steps:'Step' })[section]}
       <input autoFocus={section !== 'intakes'} name="title" maxLength={option ? 60 : 160} required={section !== 'intakes'}/>
     </label>
-    {!option && <label>{date ? 'Date' : 'Details'}<input type={date ? 'date' : 'text'} name="value" maxLength={1600} required={date}/></label>}
-    <div className="review-controls"><button type="submit" disabled={busy}>Add</button><button type="button" disabled={busy} onClick={onCancel}>Cancel</button></div>
+    {date && <label>Date<input type="date" name="value" required/></label>}
+    {formatted && <FormattedFieldEditor value="" label="Details" limit={1600} disabled={busy}
+      onDraftChange={setDetails} onCancel={onCancel}/>}
+    <div className="review-controls"><button type="submit" disabled={busy || details === null}>Add</button><button type="button" disabled={busy} onClick={onCancel}>Cancel</button></div>
   </form>;
 }
 
@@ -154,6 +160,7 @@ export default function ProgrammeOverview({ course, editor, actions, hideControl
   function inline(section, row, field) {
     const value = row[field];
     const isDate = section === 'dates' && field === 'value';
+    const formatted = section !== 'dates' && field === 'value';
     const display = isDate ? (
       application.type === 'agent' && row.id === 'application' && !value ? 'Ask your agent' :
         row.id === 'teaching' && value && row.status === 'Exact date unverified'
@@ -163,13 +170,17 @@ export default function ProgrammeOverview({ course, editor, actions, hideControl
     if (editor?.active && work?.section === section && work.id === row.id && work.field === field) {
       const update = next => {
         if (next === value) { cancel(); return; }
-        writeRows(section,rows(section).map(item => item.id === row.id ? { ...item, [field]:next, status:field === 'value' ? '' : item.status } : item));
+        return writeRows(section,rows(section).map(item => item.id === row.id ? { ...item, [field]:next, status:field === 'value' ? '' : item.status } : item));
       };
+      if (formatted) return <FormattedFieldEditor value={value} label={label.replace(/^Edit /,'')} limit={1600}
+        onSave={update} onCancel={cancel} disabled={busy}/>;
       if (isDate) return <CalendarInput value={value} title={label} onSave={update} onCancel={cancel}/>;
       return <input className="overview-input" autoFocus defaultValue={value} aria-label={label} maxLength={field === 'title' ? 160 : 1600}
         onBlur={event => { const next = event.target.value.trim(); if (field === 'title' && !next) cancel(); else update(next); }}
         onKeyDown={event => { if (event.key === 'Escape') cancel(); if (event.key === 'Enter') event.currentTarget.blur(); }}/>;
     }
+    if (formatted) return <FormattedValue value={display} label={row.title} disabled={busy}
+      onEdit={editor ? () => start({section,id:row.id,field}) : undefined}/>;
     return editor ? <button type="button" className="inline-field" aria-label={label} disabled={busy}
       onClick={() => start({section,id:row.id,field})}>{display || 'Add value'}</button> : display;
   }

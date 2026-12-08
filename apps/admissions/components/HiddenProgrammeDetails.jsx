@@ -5,6 +5,7 @@ import ProgrammeOverview from './ProgrammeOverview';
 import ProgrammeDetails from './ProgrammeDetails';
 import ProgrammeVisibilityButton from './ProgrammeVisibilityButton';
 import ProgrammeTabs from './ProgrammeTabs';
+import { FormattedValue } from './FormattedField';
 import { editableFields } from '../lib/editorial.mjs';
 import { editRequest } from '../lib/edit-request.mjs';
 
@@ -38,7 +39,7 @@ export default function HiddenProgrammeDetails({ course, sectionTitles, pathwayL
     <ProgrammeTabs programme={course.n}>{({active,navigation,panel}) => active === 'overview'
       ? <ProgrammeOverview course={course} hideControl={control} navigation={navigation} panel={panel}/>
       : <ProgrammeDetails course={course} sectionTitles={sectionTitles}
-        field={(key,label,display = values[key]) => display} hideControl={control} navigation={navigation} panel={panel}/>}
+        field={(key,label,display = values[key], formatted) => formatted ? <FormattedValue value={display} label={label}/> : display} hideControl={control} navigation={navigation} panel={panel}/>}
     </ProgrammeTabs>
   </>;
 }

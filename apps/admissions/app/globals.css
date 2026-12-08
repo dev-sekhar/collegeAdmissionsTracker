@@ -71,7 +71,7 @@
 .overview-step-note { margin-top:8px !important; }
 .overview-add-form { display:grid; gap:8px; margin:12px 0 0; padding-top:8px; border-top:1px solid var(--overview-line); }
 .overview-add-form label { display:grid; gap:3px; font-size:13px; }
-.overview-input,.overview-add-form input { width:100%; min-width:0; padding:5px; border-radius:4px;
+.overview-input,.overview-add-form input:not([type=radio]) { width:100%; min-width:0; padding:5px; border-radius:4px;
   border:1px solid var(--overview-accent); font:inherit; color:inherit; background:var(--overview-paper); }
 .overview-grip { display:inline-block; margin-inline-start:5px; cursor:grab; }
 .admissions-overview [data-drop=before] { outline:2px solid var(--overview-accent); }
@@ -133,3 +133,33 @@ section.hidden-view-status p { margin:5px 0 0; white-space:pre-wrap; }
 .programme-tabs [role=tab][aria-selected=true] { color:#19554e; border-bottom-color:#236259; font-weight:700; }
 .programme-tabs [role=tab]:hover { color:#19554e; }
 .overview-evidence { display:inline-block; color:var(--overview-accent); font-size:12px; }
+
+.formatted-field-value { position:relative; }
+.formatted-field-hit-area { position:absolute; inset:0; width:100%; border:0; padding:0; background:transparent; }
+.formatted-field-value:has(.formatted-field-hit-area:hover) { outline:1px dotted #529488; outline-offset:2px; }
+.formatted-field-text { white-space:pre-wrap; }
+.formatted-field-list { margin:4px 0; padding-inline-start:18px; }
+.formatted-field-list li + li { margin-top:3px; }
+.formatted-field-table { width:100%; table-layout:fixed; border-collapse:collapse; text-align:left; overflow-wrap:anywhere; font-weight:400; }
+.formatted-field-table th,.formatted-field-table td { vertical-align:top; padding:6px 8px; }
+.formatted-field-table thead { background:#edf5f1; }
+.formatted-field-table thead th:first-child { width:26%; }
+.formatted-field-table tbody tr + tr { border-top:1px solid #d4e2dc; }
+.formatted-field-table tbody th { font-weight:600; color:#51696b; }
+.formatted-field-editor { background:white; border:1px solid #d4e2dc; border-radius:8px; padding:9px; font:400 13px/1.45 system-ui,sans-serif; color:#14383c; }
+.formatted-field-editor fieldset { border:0; margin:0; padding:0; min-width:0; }
+.formatted-field-editor legend { font-weight:600; }
+.formatted-field-editor label { display:block; }
+.formatted-field-editor textarea,.formatted-field-editor input:not([type=radio]) { width:100%; min-width:0; margin:3px 0; padding:5px; background:#fff; color:inherit; border:1px solid #b9d2ca; border-radius:5px; font:inherit; }
+.formatted-field-editor textarea { resize:vertical; }
+.field-format-choices { display:flex; align-items:center; flex-wrap:wrap; gap:5px 9px; margin:4px 0 7px; }
+.field-format-choices label { display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
+.field-format-choices input[type=radio] { flex:none; width:auto; margin:0; accent-color:#236259; }
+.field-format-choices button,.format-table-row button { background:#edf5f1; color:#236259; border:1px solid #d4e2dc; border-radius:5px; font:inherit; padding:3px 5px; }
+.format-table-headers,.format-table-row { display:flex; align-items:start; gap:5px; }
+.format-table-headers label,.format-table-row textarea { flex:1; min-width:0; }
+.format-table-row { flex-wrap:wrap; }
+.format-table-row textarea { min-width:min(100%,65px); }
+.field-format-preview { border-top:1px solid #d4e2dc; margin-top:7px; padding-top:5px; }
+.field-format-preview > strong { display:block; margin-bottom:4px; }
+.formatted-field-editor [role=alert] { color:#772e2d; }
