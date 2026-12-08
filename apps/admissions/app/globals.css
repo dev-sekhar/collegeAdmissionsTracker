@@ -110,3 +110,8 @@
 .hidden-university > p { padding:0 8px; font-size:.8rem; }
 .hidden-programme-list { list-style:none; display:grid; gap:4px; margin:0; padding:0 7px 7px; }
 .hidden-programme-list li { background:#fff3f2; border-radius:4px; padding:5px 7px; overflow-wrap:anywhere; }
+
+.hidden-programme-list li { padding:0; }
+.hidden-programme-list button { display:block; width:100%; padding:5px 7px; border:1px solid transparent; border-radius:4px; background:transparent; color:inherit; overflow-wrap:anywhere; }
+.hidden-programme-list button:hover,.hidden-programme-list button[aria-pressed=true] { background:#f7d9d7; border-color:#e5c1bf; }
+.hidden-view-status { color:#772e2d; }

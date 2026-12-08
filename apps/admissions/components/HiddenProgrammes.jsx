@@ -1,6 +1,6 @@
 import { countLabel } from '../lib/model.mjs';
 
-export default function HiddenProgrammes({ universities = [] }) {
+export default function HiddenProgrammes({ universities = [], selected, onSelect }) {
   const programmeCount = universities.reduce((count, university) => count + university.programmes.length, 0);
   const universityCount = universities.filter(university => university.fullyHidden).length;
   const countries = new Map();
@@ -18,7 +18,9 @@ export default function HiddenProgrammes({ universities = [] }) {
           {group.map(({ university, fullyHidden, programmes }) => <details key={university} className="hidden-university">
             <summary><span>{university}</span><span className="hidden-count">{countLabel(programmes.length,'programme')}</span></summary>
             {fullyHidden && <p>All programmes hidden</p>}
-            <ul className="hidden-programme-list">{programmes.map(({id,name}) => <li key={id}>{name}</li>)}</ul>
+            <ul className="hidden-programme-list">{programmes.map(({id,name}) => <li key={id}>
+              <button type="button" aria-pressed={id === selected} onClick={() => onSelect(id)}>{name}</button>
+            </li>)}</ul>
           </details>)}
         </details>)}
       </div>

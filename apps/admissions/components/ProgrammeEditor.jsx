@@ -3,15 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { editableFields } from '../lib/editorial.mjs';
 
-async function editRequest(id, action, payload = {}, keepalive = false) {
-  const response = await fetch('/api/programme-editor', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ id, action, ...payload }), keepalive,
-  });
-  const result = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(result.error || 'Shared editing is unavailable.');
-  return result;
-}
+import ProgrammeVisibilityButton from './ProgrammeVisibilityButton';
+import { editRequest } from '../lib/edit-request.mjs';
 
 export default function ProgrammeEditor({ course, pathwayLabels, editable, overviewVisible, onStatus, children }) {
   const router = useRouter();
@@ -142,17 +135,10 @@ export default function ProgrammeEditor({ course, pathwayLabels, editable, overv
   }
 
   const hideControl = editable && !hiding &&
-    <button type="button" className="hide-programme-icon" aria-label="Hide programme" title="Hide programme"
-        disabled={pending} onClick={event => {
-          event.preventDefault();
-          if (lease) setHiding(true);
-          else perform('acquire');
-        }}>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
-          strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="m3 3 18 18M10 10a3 3 0 0 0 4 4M9 5.5a11 11 0 0 1 3-.5c5 0 8.5 4.1 10 7a16 16 0 0 1-2.4 3.4M6 6.8A17 17 0 0 0 2 12c1.5 2.9 5 7 10 7 1.7 0 3.2-.5 4.6-1.2"/>
-        </svg>
-      </button>;
+    <ProgrammeVisibilityButton disabled={pending} onClick={() => {
+      if (lease) setHiding(true);
+      else perform('acquire');
+    }}/>;
 
   const actions = editable && (hiding || undo || error) && <div className="review-controls programme-actions">
     {hiding ? <form onSubmit={event => { event.preventDefault(); perform('hide'); }}>
